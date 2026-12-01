@@ -49,6 +49,13 @@ class RTG_Theme_Render {
             'image'       => '',
         ) );
 
+        // Every virtual page needs its own canonical: without one, AIOSEO
+        // uses the newest post's URL (the compare, review and saved tires
+        // pages pointed theirs at the latest article). Default to this path.
+        if ( ! self::$active['canonical'] ) {
+            self::$active['canonical'] = self::default_canonical();
+        }
+
         global $wp_query;
 
         $post = new WP_Post( (object) array(
@@ -146,6 +153,17 @@ class RTG_Theme_Render {
         }
 
         add_action( 'wp_head', array( __CLASS__, 'output_head' ), 1 );
+    }
+
+    /**
+     * The request's own path on this site, no query string.
+     *
+     * @return string Absolute URL.
+     */
+    public static function default_canonical() {
+        global $wp;
+        $path = ( isset( $wp ) && is_object( $wp ) && isset( $wp->request ) ) ? trim( (string) $wp->request, '/' ) : '';
+        return '' === $path ? home_url( '/' ) : home_url( user_trailingslashit( '/' . $path ) );
     }
 
     /**
