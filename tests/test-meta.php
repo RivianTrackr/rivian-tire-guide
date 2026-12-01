@@ -119,7 +119,12 @@ class Test_RTG_Meta extends WP_UnitTestCase {
         $graphs = array(
             array( '@type' => 'BreadcrumbList', '@id' => $news . '#breadcrumblist' ),
             array( '@type' => 'NewsArticle', '@id' => $news . '#newsarticle', 'headline' => 'Latest story' ),
-            array( '@type' => 'Organization', '@id' => 'https://example.org/#organization' ),
+            array(
+                '@type' => 'Organization',
+                '@id'   => 'https://example.org/#organization',
+                'logo'  => array( '@id' => $news . '#organizationLogo' ),
+                'image' => array( '@id' => $news . '#organizationLogo' ),
+            ),
             array( '@type' => 'Person', '@id' => 'https://example.org/author/a/#author' ),
             array(
                 '@type'         => 'WebPage',
@@ -137,6 +142,9 @@ class Test_RTG_Meta extends WP_UnitTestCase {
         $types = array_column( $out, '@type' );
         $this->assertSame( array( 'Organization', 'WebPage', 'WebSite' ), $types );
         $this->assertStringNotContainsString( 'latest-story', wp_json_encode( $out ) );
+        $this->assertSame( 'https://example.org/tires/some-tire/#organizationLogo', $out[0]['logo']['@id'] );
+        $this->assertSame( 'https://example.org/#organization', $out[0]['@id'], 'site-wide ids stay' );
+        $this->assertFalse( has_action( 'wp_head', 'wp_oembed_add_discovery_links' ) );
         $page = $out[1];
         $this->assertSame( 'https://example.org/tires/some-tire/#webpage', $page['@id'] );
         $this->assertSame( 'https://example.org/tires/some-tire/', $page['url'] );

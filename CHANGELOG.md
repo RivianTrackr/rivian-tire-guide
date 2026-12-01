@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.3] - 2026-12-01
+
+Nothing visible to owners.
+
+### Fixed
+- **Last traces of the newest article on virtual pages.** After 2.18.2, AIOSEO's site logo node still took its `@id` from the newest article's URL, and core's oEmbed discovery links still advertised that article. `RTG_Theme_Render::filter_aioseo_schema()` now swaps any `@id` built on the borrowed URL for the page's canonical URL, and `render()` removes `wp_oembed_add_discovery_links` for the request.
+- Tests: `tests/test-meta.php`.
+
 ## [2.18.2] - 2026-12-01
 
 Nothing visible to owners. Search engines now see each tire page as itself.
