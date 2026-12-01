@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.2] - 2026-12-01
+
+Nothing visible to owners. Search engines now see each tire page as itself.
+
+### Fixed
+- **Tire pages borrowed the newest article's SEO data.** All in One SEO builds its schema and social tags from the global `$post`, which on the plugin's virtual pages is still the newest post from the original query. Every tire page (and compare, review, saved tires, changelog) printed that article's NewsArticle, Person and BreadcrumbList schema, a WebPage pointing at the article's URL, `og:type` article with its `article:*` dates and author, and its "Written by" and reading time Twitter labels. `RTG_Theme_Render` now filters `aioseo_schema_output` (drops the article, author and AIOSEO breadcrumb, points the WebPage at the page's canonical URL with its own title and description), sets `og:type` to website and removes `article:*` tags, and removes the Twitter labels. The plugin's own Product, BreadcrumbList and VideoObject schema are unchanged.
+- Tests: `tests/test-meta.php`.
+
 ## [2.18.1] - 2026-11-24
 
 Nothing visible to owners.
