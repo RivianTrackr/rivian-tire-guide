@@ -183,7 +183,7 @@ class Test_RTG_Meta extends WP_UnitTestCase {
             'noindex' => true,
             'content' => function () {},
         ) );
-        $this->assertSame( home_url( '/tire-compare/' ), RTG_Theme_Render::filter_canonical( 'https://example.org/news/latest-story/' ) );
+        $this->assertSame( home_url( user_trailingslashit( '/tire-compare' ) ), RTG_Theme_Render::filter_canonical( 'https://example.org/news/latest-story/' ) );
         $wp->request = '';
     }
 }
