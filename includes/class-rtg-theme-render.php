@@ -126,10 +126,12 @@ class RTG_Theme_Render {
 
         // Core's oEmbed discovery links come from the same global post, so
         // they would advertise the newest article as this page's embed.
-        // Its priority has changed across WordPress versions, so ask for it.
+        // Core hooks it twice (priority 4, plus 10 for back-compat), so
+        // remove it at every priority it is on.
         $oembed_priority = has_action( 'wp_head', 'wp_oembed_add_discovery_links' );
-        if ( false !== $oembed_priority ) {
+        while ( false !== $oembed_priority ) {
             remove_action( 'wp_head', 'wp_oembed_add_discovery_links', $oembed_priority );
+            $oembed_priority = has_action( 'wp_head', 'wp_oembed_add_discovery_links' );
         }
 
         // The social image. A virtual post has no featured image, so every
