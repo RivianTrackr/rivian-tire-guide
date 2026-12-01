@@ -173,4 +173,17 @@ class Test_RTG_Meta extends WP_UnitTestCase {
         ) );
         $this->assertSame( array( 'twitter:card' => 'summary_large_image' ), $tw );
     }
+
+    public function test_a_virtual_page_without_a_canonical_gets_its_own_path() {
+        global $wp;
+        $wp->request = 'tire-compare';
+        RTG_Theme_Render::render( array(
+            'title'   => 'Tire Comparison — Rivian Tire Guide',
+            'slug'    => 'tire-compare',
+            'noindex' => true,
+            'content' => function () {},
+        ) );
+        $this->assertSame( home_url( '/tire-compare/' ), RTG_Theme_Render::filter_canonical( 'https://example.org/news/latest-story/' ) );
+        $wp->request = '';
+    }
 }

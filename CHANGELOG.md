@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.4] - 2026-12-01
+
+Nothing visible to owners.
+
+### Fixed
+- **Compare, review and saved tires pages pointed their canonical at the newest article.** They pass no canonical, so AIOSEO fell back to the global post's URL (and `og:url` with it). These pages are noindex, but a canonical to an unrelated article is a mixed signal. `RTG_Theme_Render::render()` now defaults the canonical to the request's own path (`default_canonical()`, no query string), which also lets the 2.18.3 `@id` remap run on them.
+- Tests: `tests/test-meta.php`.
+
 ## [2.18.3] - 2026-12-01
 
 Nothing visible to owners.
