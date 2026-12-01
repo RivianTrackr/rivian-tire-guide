@@ -124,6 +124,16 @@ class RTG_Theme_Render {
         add_filter( 'aioseo_facebook_tags', array( __CLASS__, 'filter_aioseo_facebook_tags' ), 20 );
         add_filter( 'aioseo_twitter_tags', array( __CLASS__, 'filter_aioseo_twitter_tags' ), 20 );
 
+        // Core's oEmbed discovery links come from the same global post, so
+        // they would advertise the newest article as this page's embed.
+        // Core hooks it twice (priority 4, plus 10 for back-compat), so
+        // remove it at every priority it is on.
+        $oembed_priority = has_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+        while ( false !== $oembed_priority ) {
+            remove_action( 'wp_head', 'wp_oembed_add_discovery_links', $oembed_priority );
+            $oembed_priority = has_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+        }
+
         // The social image. A virtual post has no featured image, so every
         // SEO plugin would fall back to its site default or nothing; hand each
         // the page's image through its own filter, and print the tags
@@ -267,6 +277,18 @@ class RTG_Theme_Render {
         $url  = self::$active['canonical'];
         $out  = array();
 
+        // AIOSEO keys some site-wide nodes (the logo) off the post's URL too.
+        // The WebPage's original @id tells us that URL; swap it for ours below.
+        $borrowed = '';
+        foreach ( $graphs as $graph ) {
+            if ( is_array( $graph ) && in_array( 'WebPage', (array) ( $graph['@type'] ?? array() ), true ) ) {
+                $id       = (string) ( $graph['@id'] ?? '' );
+                $hash     = strpos( $id, '#' );
+                $borrowed = false === $hash ? '' : substr( $id, 0, $hash );
+                break;
+            }
+        }
+
         foreach ( $graphs as $graph ) {
             if ( ! is_array( $graph ) ) {
                 continue;
@@ -298,7 +320,30 @@ class RTG_Theme_Render {
             $out[] = $graph;
         }
 
+        if ( $borrowed && $url && $borrowed !== $url ) {
+            $out = self::swap_ids( $out, $borrowed . '#', $url . '#' );
+        }
+
         return $out;
+    }
+
+    /**
+     * Point every "@id" that starts with $from at $to instead, at any depth.
+     *
+     * @param array  $data Schema data.
+     * @param string $from Prefix to replace.
+     * @param string $to   Replacement prefix.
+     * @return array
+     */
+    private static function swap_ids( $data, $from, $to ) {
+        foreach ( $data as $key => $value ) {
+            if ( is_array( $value ) ) {
+                $data[ $key ] = self::swap_ids( $value, $from, $to );
+            } elseif ( '@id' === $key && is_string( $value ) && 0 === strpos( $value, $from ) ) {
+                $data[ $key ] = $to . substr( $value, strlen( $from ) );
+            }
+        }
+        return $data;
     }
 
     public static function filter_robots_noindex( $robots ) {
