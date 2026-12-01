@@ -105,4 +105,64 @@ class Test_RTG_Meta extends WP_UnitTestCase {
         $this->assertStringContainsString( '<meta name="twitter:card" content="summary_large_image" />', $head );
         $this->assertStringContainsString( '<meta property="og:url" content="https://example.org/tires/some-tire/" />', $head );
     }
+
+    public function test_the_renderer_strips_the_newest_posts_article_data_from_aioseo() {
+        RTG_Theme_Render::render( array(
+            'title'       => 'Some Tire — Rivian Tire Guide',
+            'slug'        => 'some-tire',
+            'canonical'   => 'https://example.org/tires/some-tire/',
+            'description' => 'A tire.',
+            'content'     => function () {},
+        ) );
+
+        $news   = 'https://example.org/news/latest-story/';
+        $graphs = array(
+            array( '@type' => 'BreadcrumbList', '@id' => $news . '#breadcrumblist' ),
+            array( '@type' => 'NewsArticle', '@id' => $news . '#newsarticle', 'headline' => 'Latest story' ),
+            array( '@type' => 'Organization', '@id' => 'https://example.org/#organization' ),
+            array( '@type' => 'Person', '@id' => 'https://example.org/author/a/#author' ),
+            array(
+                '@type'         => 'WebPage',
+                '@id'           => $news . '#webpage',
+                'url'           => $news,
+                'name'          => 'Some Tire — Rivian Tire Guide',
+                'breadcrumb'    => array( '@id' => $news . '#breadcrumblist' ),
+                'author'        => array( '@id' => 'https://example.org/author/a/#author' ),
+                'datePublished' => '2026-12-01T10:55:38-05:00',
+            ),
+            array( '@type' => 'WebSite', '@id' => 'https://example.org/#website' ),
+        );
+
+        $out   = RTG_Theme_Render::filter_aioseo_schema( $graphs );
+        $types = array_column( $out, '@type' );
+        $this->assertSame( array( 'Organization', 'WebPage', 'WebSite' ), $types );
+        $this->assertStringNotContainsString( 'latest-story', wp_json_encode( $out ) );
+        $page = $out[1];
+        $this->assertSame( 'https://example.org/tires/some-tire/#webpage', $page['@id'] );
+        $this->assertSame( 'https://example.org/tires/some-tire/', $page['url'] );
+        $this->assertSame( 'A tire.', $page['description'] );
+        $this->assertArrayNotHasKey( 'datePublished', $page );
+        $this->assertArrayNotHasKey( 'author', $page );
+        $this->assertArrayNotHasKey( 'breadcrumb', $page );
+
+        $fb = RTG_Theme_Render::filter_aioseo_facebook_tags( array(
+            'og:type'                => 'article',
+            'og:image'               => 'https://example.org/site.jpg',
+            'article:published_time' => '2026-12-01T15:55:38+00:00',
+            'article:author'         => 'https://www.facebook.com/someone',
+        ) );
+        $this->assertSame( 'website', $fb['og:type'] );
+        $this->assertArrayNotHasKey( 'article:published_time', $fb );
+        $this->assertArrayNotHasKey( 'article:author', $fb );
+        $this->assertSame( 'https://example.org/site.jpg', $fb['og:image'], 'no page image: keep the site default' );
+
+        $tw = RTG_Theme_Render::filter_aioseo_twitter_tags( array(
+            'twitter:card'   => 'summary_large_image',
+            'twitter:label1' => 'Written by',
+            'twitter:data1'  => 'Someone',
+            'twitter:label2' => 'Est. reading time',
+            'twitter:data2'  => '1 minute',
+        ) );
+        $this->assertSame( array( 'twitter:card' => 'summary_large_image' ), $tw );
+    }
 }

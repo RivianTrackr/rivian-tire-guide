@@ -115,13 +115,20 @@ class RTG_Theme_Render {
             add_filter( 'aioseo_robots_meta', array( __CLASS__, 'filter_aioseo_robots_noindex' ), 20 );
         }
 
+        // AIOSEO reads the global $post, which on these routes is still the
+        // newest post from the original query, not the virtual page. Left
+        // alone it prints that article's NewsArticle, Person and breadcrumb
+        // schema, its og:type article and article:* times, and its reading
+        // time. Strip all of that so the page describes itself.
+        add_filter( 'aioseo_schema_output', array( __CLASS__, 'filter_aioseo_schema' ), 20 );
+        add_filter( 'aioseo_facebook_tags', array( __CLASS__, 'filter_aioseo_facebook_tags' ), 20 );
+        add_filter( 'aioseo_twitter_tags', array( __CLASS__, 'filter_aioseo_twitter_tags' ), 20 );
+
         // The social image. A virtual post has no featured image, so every
         // SEO plugin would fall back to its site default or nothing; hand each
         // the page's image through its own filter, and print the tags
         // ourselves when no plugin is present.
         if ( self::$active['image'] ) {
-            add_filter( 'aioseo_facebook_tags', array( __CLASS__, 'filter_aioseo_facebook_tags' ), 20 );
-            add_filter( 'aioseo_twitter_tags', array( __CLASS__, 'filter_aioseo_twitter_tags' ), 20 );
             add_filter( 'wpseo_opengraph_image', array( __CLASS__, 'filter_image' ), 20 );
             add_filter( 'wpseo_twitter_image', array( __CLASS__, 'filter_image' ), 20 );
             add_filter( 'rank_math/opengraph/facebook/image', array( __CLASS__, 'filter_image' ), 20 );
@@ -198,24 +205,100 @@ class RTG_Theme_Render {
         return self::$active && self::$active['image'] ? self::$active['image'] : $url;
     }
 
-    /** AIOSEO hands over its Open Graph tags as one array keyed by property. */
+    /**
+     * AIOSEO hands over its Open Graph tags as one array keyed by property.
+     * The page is not an article: og:type website, no article:* tags (they
+     * would carry the newest post's dates and author).
+     */
     public static function filter_aioseo_facebook_tags( $tags ) {
-        if ( ! self::$active || ! self::$active['image'] || ! is_array( $tags ) ) {
+        if ( ! self::$active || ! is_array( $tags ) ) {
             return $tags;
         }
-        $tags['og:image']            = self::$active['image'];
-        $tags['og:image:secure_url'] = self::$active['image'];
-        unset( $tags['og:image:width'], $tags['og:image:height'] );
+        $tags['og:type'] = 'website';
+        foreach ( array_keys( $tags ) as $key ) {
+            if ( 0 === strpos( (string) $key, 'article:' ) ) {
+                unset( $tags[ $key ] );
+            }
+        }
+        if ( self::$active['image'] ) {
+            $tags['og:image']            = self::$active['image'];
+            $tags['og:image:secure_url'] = self::$active['image'];
+            unset( $tags['og:image:width'], $tags['og:image:height'] );
+        }
         return $tags;
     }
 
+    /**
+     * Twitter tags: drop the "Written by" and "Est. reading time" labels,
+     * which describe the newest post, then set the page's image.
+     */
     public static function filter_aioseo_twitter_tags( $tags ) {
-        if ( ! self::$active || ! self::$active['image'] || ! is_array( $tags ) ) {
+        if ( ! self::$active || ! is_array( $tags ) ) {
             return $tags;
         }
-        $tags['twitter:image'] = self::$active['image'];
-        $tags['twitter:card']  = 'summary_large_image';
+        foreach ( array_keys( $tags ) as $key ) {
+            if ( preg_match( '/^twitter:(label|data)\d+$/', (string) $key ) ) {
+                unset( $tags[ $key ] );
+            }
+        }
+        if ( self::$active['image'] ) {
+            $tags['twitter:image'] = self::$active['image'];
+            $tags['twitter:card']  = 'summary_large_image';
+        }
         return $tags;
+    }
+
+    /**
+     * AIOSEO's JSON-LD graph for a virtual page. It is built from the newest
+     * post, so drop the article, its author and its breadcrumb (pages that
+     * need a breadcrumb print their own through the head callback), and point
+     * the WebPage at this page with nothing borrowed from the post. The
+     * Organization and WebSite nodes are site-wide and stay.
+     *
+     * @param array $graphs AIOSEO schema graphs.
+     * @return array
+     */
+    public static function filter_aioseo_schema( $graphs ) {
+        if ( ! self::$active || ! is_array( $graphs ) ) {
+            return $graphs;
+        }
+
+        $drop = array( 'Article', 'NewsArticle', 'BlogPosting', 'Person', 'BreadcrumbList' );
+        $url  = self::$active['canonical'];
+        $out  = array();
+
+        foreach ( $graphs as $graph ) {
+            if ( ! is_array( $graph ) ) {
+                continue;
+            }
+            $types = (array) ( $graph['@type'] ?? array() );
+            if ( array_intersect( $types, $drop ) ) {
+                continue;
+            }
+            if ( in_array( 'WebPage', $types, true ) ) {
+                if ( $url ) {
+                    $graph['@id'] = $url . '#webpage';
+                    $graph['url'] = $url;
+                }
+                $graph['name'] = self::$active['title'];
+                if ( self::$active['description'] ) {
+                    $graph['description'] = self::$active['description'];
+                }
+                unset(
+                    $graph['breadcrumb'],
+                    $graph['author'],
+                    $graph['creator'],
+                    $graph['image'],
+                    $graph['primaryImageOfPage'],
+                    $graph['datePublished'],
+                    $graph['dateModified'],
+                    $graph['mainEntityOfPage']
+                );
+            }
+            $out[] = $graph;
+        }
+
+        return $out;
     }
 
     public static function filter_robots_noindex( $robots ) {
