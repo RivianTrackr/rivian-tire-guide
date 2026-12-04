@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.5] - 2026-12-04
+
+### Fixed
+- **The Saved chip did nothing.** Tapping Saved lit the chip and put `saved=1` in the address, but every tire stayed on screen until some other filter changed. `filterSaved` was never added to `inputsToWatch` in `frontend/js/rivian-tires.js` when saved tires shipped in 2.14.0, so its `input` event had no listener. It is listed now.
+- Tests: `tests/test-filter-wiring.mjs` checks that every filter checkbox in the guide template is in `inputsToWatch`, and runs with `npm test`.
+
 ## [2.18.4] - 2026-12-01
 
 Nothing visible to owners.
