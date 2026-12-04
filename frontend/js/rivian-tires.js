@@ -222,6 +222,7 @@ function initializeUI() {
     { id: "filter3pms", listener: filterFn },
     { id: "filterOEM", listener: filterFn },
     { id: "filterDiscontinued", listener: filterFn },
+    { id: "filterSaved", listener: filterFn },
   ];
 
   inputsToWatch.forEach(({ id, listener }) => {
