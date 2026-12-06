@@ -259,6 +259,25 @@ class RTG_Database {
     }
 
     /**
+     * Latest approved review time per tire, for sitemap dates.
+     *
+     * @return array tire_id => 'Y-m-d H:i:s'.
+     */
+    public static function get_latest_review_times() {
+        global $wpdb;
+        $table = self::ratings_table();
+        $rows  = $wpdb->get_results(
+            "SELECT tire_id, MAX(updated_at) AS latest FROM {$table} WHERE review_status = 'approved' GROUP BY tire_id",
+            ARRAY_A
+        );
+        $out = array();
+        foreach ( (array) $rows as $row ) {
+            $out[ $row['tire_id'] ] = $row['latest'];
+        }
+        return $out;
+    }
+
+    /**
      * Whether a tire row is marked discontinued.
      *
      * A discontinued tire keeps its page and its Roamer data, but nothing
