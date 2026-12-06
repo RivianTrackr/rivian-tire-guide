@@ -4,6 +4,15 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.7] - 2026-12-06
+
+Nothing visible to owners.
+
+### Fixed
+- **The tire sitemap told Google it had not changed since September.** All in One SEO dates the additional-pages sitemap in `sitemap.xml` by its first entry, and the first tire listed carried a 2026-09-30 date, so the index kept saying the tire pages were stale even though 40 had changed in December. `RTG_Tire_Page::aioseo_sitemap_pages()` now sorts entries newest first (`newest_first()`).
+- **A new review or fetched price did not move a tire's sitemap date.** Each tire's `lastmod` is now the newest of its edit, fetched price and latest approved review (`sitemap_lastmod()`, with `RTG_Database::get_latest_review_times()`). Daily price checks and Roamer syncs that change nothing still leave it alone, and a tire with no dates gets no `lastmod` instead of today's date.
+- Tests: `tests/contract/sitemap.php`.
+
 ## [2.18.6] - 2026-12-06
 
 Nothing visible to owners.
