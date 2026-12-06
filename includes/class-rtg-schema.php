@@ -36,8 +36,13 @@ class RTG_Schema {
         $items = array();
 
         foreach ( $tires as $tire ) {
-            $rating  = $ratings[ $tire['tire_id'] ] ?? null;
-            $items[] = self::build_product_item( $tire, $rating );
+            $rating = $ratings[ $tire['tire_id'] ] ?? null;
+            $item   = self::build_product_item( $tire, $rating );
+            // Google rejects a Product with no offer, rating or review, and
+            // one bad item fails the whole list. Leave those tires out.
+            if ( self::has_rich_result_data( $item ) ) {
+                $items[] = $item;
+            }
         }
 
         $schema = array(
@@ -206,6 +211,18 @@ class RTG_Schema {
         }
 
         return $item;
+    }
+
+    /**
+     * Whether a Product node carries what Google requires of one: an offer,
+     * an aggregate rating or a review. A tire with no price and no ratings
+     * has none of them, and Google marks such a Product as an error.
+     *
+     * @param array $item Product node from build_product_item().
+     * @return bool
+     */
+    public static function has_rich_result_data( $item ) {
+        return ! empty( $item['offers'] ) || ! empty( $item['aggregateRating'] ) || ! empty( $item['review'] );
     }
 
     /**

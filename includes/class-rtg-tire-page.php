@@ -236,7 +236,11 @@ class RTG_Tire_Page {
             );
         }
 
-        echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $product, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+        // No price, rating or review yet: Google would flag the Product as
+        // an error, so the page goes without it until one of them exists.
+        if ( RTG_Schema::has_rich_result_data( $product ) ) {
+            echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $product, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+        }
         echo '<script type="application/ld+json">' . wp_json_encode( $breadcrumb, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 
         // VideoObject for YouTube review videos — rich-result eligibility.

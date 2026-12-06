@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.6] - 2026-12-06
+
+Nothing visible to owners.
+
+### Fixed
+- **The guide's product list failed Google's Product snippet check.** Search Console's URL inspection of `/rivian-tire-guide/` reported the Product snippets as FAIL: three tires with no price and no ratings (BFGoodrich All-Terrain T/A KO2 275/65R20, Nokian Hakkapeliitta LT2 275/65R20, Bridgestone Blizzak DM-V2 275/60R20) were output as Products with no `offers`, `aggregateRating` or `review`, which Google treats as an error. `RTG_Schema::has_rich_result_data()` now gates both the catalog `ItemList` and the tire page's own Product node; such a tire is left out until it has a price or a rating. The tire page keeps its breadcrumb and video schema.
+- Tests: `tests/contract/schema.php`.
+
 ## [2.18.5] - 2026-12-04
 
 ### Fixed
