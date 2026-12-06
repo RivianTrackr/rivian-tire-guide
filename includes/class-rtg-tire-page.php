@@ -304,6 +304,7 @@ class RTG_Tire_Page {
             $pages = array();
         }
 
+        $reviews = RTG_Database::get_latest_review_times();
         foreach ( RTG_Database::get_all_tires() as $tire ) {
             $slug = $tire['slug'] ?? '';
             if ( ! $slug ) {
@@ -311,12 +312,52 @@ class RTG_Tire_Page {
             }
             $pages[] = array(
                 'loc'        => self::tire_url( $slug ),
-                'lastmod'    => ! empty( $tire['updated_at'] ) ? gmdate( 'c', strtotime( $tire['updated_at'] ) ) : gmdate( 'c' ),
+                'lastmod'    => self::sitemap_lastmod( $tire, $reviews[ $tire['tire_id'] ?? '' ] ?? '' ),
                 'changefreq' => 'weekly',
                 'priority'   => 0.7,
             );
         }
 
+        return self::newest_first( $pages );
+    }
+
+    /**
+     * When a tire page last changed in a way a reader would see: an edit,
+     * a new fetched price, or an approved review. Price checks and Roamer
+     * syncs that change nothing are left out so the date stays honest.
+     *
+     * @param array  $tire        Tire row.
+     * @param string $review_time Latest approved review time for the tire, or ''.
+     * @return string ISO 8601 date, or '' when the tire has no dates at all.
+     */
+    public static function sitemap_lastmod( $tire, $review_time = '' ) {
+        $latest = 0;
+        foreach ( array( $tire['updated_at'] ?? '', $tire['price_updated_at'] ?? '', $review_time ) as $time ) {
+            $ts = $time ? strtotime( $time ) : false;
+            if ( $ts && $ts > $latest ) {
+                $latest = $ts;
+            }
+        }
+        return $latest ? gmdate( 'c', $latest ) : '';
+    }
+
+    /**
+     * Sort sitemap entries newest first. All in One SEO dates the
+     * additional-pages sitemap in its index by the first entry, so the
+     * newest change has to lead or the index keeps an old date.
+     *
+     * @param array $pages Sitemap entries with a 'lastmod' key.
+     * @return array
+     */
+    public static function newest_first( $pages ) {
+        usort(
+            $pages,
+            function ( $a, $b ) {
+                $ta = ! empty( $a['lastmod'] ) ? (int) strtotime( $a['lastmod'] ) : 0;
+                $tb = ! empty( $b['lastmod'] ) ? (int) strtotime( $b['lastmod'] ) : 0;
+                return $tb <=> $ta;
+            }
+        );
         return $pages;
     }
 
