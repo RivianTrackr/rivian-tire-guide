@@ -47,7 +47,7 @@ $rtg_settings = get_option( 'rtg_settings', array() );
       --rtg-bg-deep: #121418;
       --rtg-text-primary: #ece9e4;
       --rtg-text-light: #f6f4f0;
-      --rtg-text-muted: #a19e97;
+      --rtg-text-muted: #a6a39c;
       --rtg-text-heading: #f6f4f0;
       --rtg-border: #3a3e45;
       <?php if ( $rtg_css_vars ) echo $rtg_css_vars; ?>
@@ -561,7 +561,7 @@ margin-bottom: 2px;
     .cmp-ai { background: color-mix(in srgb, var(--rtg-accent, #fba919) 7%, var(--rtg-bg-card, #16191e)); border: 1px solid color-mix(in srgb, var(--rtg-accent, #fba919) 40%, transparent); border-radius: 12px; padding: 16px; margin: 0 0 20px; }
     .cmp-ai-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--rtg-accent, #fba919); margin: 0 0 6px; }
     .cmp-ai-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--rtg-text-heading, #f6f4f0); }
-    .cmp-ai-text.is-loading { color: var(--rtg-text-muted, #a19e97); font-style: italic; }
+    .cmp-ai-text.is-loading { color: var(--rtg-text-muted, #a6a39c); font-style: italic; }
 
     /* --- Print --- */
     @media print {

@@ -551,7 +551,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     --rtg-tp-deep: #121418;
     --rtg-tp-text: #ece9e4;
     --rtg-tp-heading: #f6f4f0;
-    --rtg-tp-muted: #a19e97;
+    --rtg-tp-muted: #a6a39c;
     --rtg-tp-border: #3a3e45;
     --rtg-tp-star-empty: #2c2f34;
     --rtg-tp-divider: color-mix(in srgb, var(--rtg-tp-border) 55%, transparent);
@@ -613,7 +613,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   html[data-rt-theme="light"] .rtg-tp .rtg-tp-related-img { background: #fff; }
   .rtg-tp .rtg-tp-info { flex: 1 1 420px; min-width: 280px; display: flex; flex-direction: column; gap: 12px; }
   .rtg-tp .rtg-tp-brand { font-size: 13px; font-weight: 700; color: var(--rtg-tp-accent);margin: 0; }
-  .rtg-tp h1.rtg-tp-title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; color: var(--rtg-tp-heading); margin: -6px 0 0; padding: 0; }
+  .rtg-tp h1.rtg-tp-title { font-size: 32px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.15; color: var(--rtg-tp-heading); margin: -6px 0 0; padding: 0; }
   .rtg-tp .rtg-tp-glance { font-size: 15px; line-height: 1.55; color: var(--rtg-tp-text); margin: 0; max-width: 640px; }
   .rtg-tp .rtg-tp-glance strong { color: var(--rtg-tp-heading); font-weight: 600; }
   .rtg-tp .rtg-tp-glance .rtg-tp-glance-eff { color: var(--rtg-tp-heading); font-weight: 600; }
@@ -800,6 +800,9 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp .rtg-tp-sort-btn:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
   /* Star filter chips: the hero's chips, pressable, with a count. */
   .rtg-tp .rtg-tp-review-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  /* 30px chips, 40px tap area. */
+  .rtg-tp button.rtg-tp-chip { position: relative; }
+  .rtg-tp button.rtg-tp-chip::after { content: ''; position: absolute; inset: -5px 0; }
   .rtg-tp button.rtg-tp-chip { cursor: pointer; font-family: inherit; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
   .rtg-tp button.rtg-tp-chip:not([disabled]):hover { border-color: color-mix(in srgb, var(--rtg-tp-accent) 55%, transparent); }
   .rtg-tp button.rtg-tp-chip:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
@@ -835,7 +838,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   @media (max-width: 700px) {
     .rtg-tp .rtg-tp-hero { gap: 16px; margin-bottom: 24px; }
     .rtg-tp .rtg-tp-img { flex-basis: 100%; min-height: 0; height: 220px; align-self: auto; }
-    .rtg-tp h1.rtg-tp-title { font-size: 26px; }
+    .rtg-tp h1.rtg-tp-title { font-size: 28px; }
     .rtg-tp .rtg-tp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .rtg-tp .rtg-tp-stat { padding: 10px 12px; }
     .rtg-tp .rtg-tp-stat-value { font-size: 18px; }
