@@ -305,9 +305,16 @@ export function applyFitmentWarning(card, vehicle = activeVehicle()) {
     }
   }
 
-  warning.appendChild(icon);
-  warning.appendChild(label);
-  warning.appendChild(infoBtn);
+  // A 3rd-party note already leads with the info button, so it gets no
+  // second, identical icon. A load shortfall keeps its warning triangle.
+  if (thirdParty) {
+    warning.appendChild(infoBtn);
+    warning.appendChild(label);
+  } else {
+    warning.appendChild(icon);
+    warning.appendChild(label);
+    warning.appendChild(infoBtn);
+  }
   slot.appendChild(warning);
   slot.hidden = false;
   card.classList.add('has-fitment-warning');
