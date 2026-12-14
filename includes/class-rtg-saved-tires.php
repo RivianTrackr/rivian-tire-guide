@@ -125,7 +125,7 @@ class RTG_Saved_Tires {
         self::enqueue_assets();
 
         RTG_Theme_Render::render( array(
-            'title'   => 'Saved Tires — Rivian Tire Guide',
+            'title'   => 'Saved tires | Rivian Tire Guide',
             'slug'    => self::slug(),
             'noindex' => true,
             'content' => function () {

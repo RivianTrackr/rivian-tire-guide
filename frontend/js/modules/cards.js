@@ -860,7 +860,6 @@ export function createSingleCard(row) {
     // server-side (RTG_Retailer) and rides the row at index 29.
     const retailerName = safeString(retailer, 40);
     viewButton.textContent = retailerName ? `View at ${retailerName}` : 'View tire';
-    viewButton.insertAdjacentHTML('beforeend', '&nbsp;' + rtgIcon('arrow-up-right', 14));
     actionsContainer.appendChild(viewButton);
   } else {
     const comingSoon = document.createElement('span');

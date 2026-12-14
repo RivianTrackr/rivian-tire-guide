@@ -33,7 +33,7 @@ foreach ( $rtg_var_map as $key => $prop ) {
 }
 
 // OG meta — tire-specific when deep-linked.
-$og_title       = 'Review a Tire — Rivian Tire Guide';
+$og_title       = 'Review a tire | Rivian Tire Guide';
 $og_description = 'Share your experience with tires on your Rivian. Select a tire and write a review to help fellow Rivian owners.';
 $og_image       = '';
 $og_url         = home_url( '/' . sanitize_title( $review_slug ) . '/' );
@@ -49,7 +49,7 @@ if ( $preselected_id && preg_match( '/^[A-Za-z0-9_-]+$/', $preselected_id ) ) {
         if ( $size ) {
             $og_title .= " ($size)";
         }
-        $og_title .= ' — Rivian Tire Guide';
+        $og_title .= ' | Rivian Tire Guide';
         $og_description = "Share your experience with the $brand $model" . ( $size ? " ($size)" : '' ) . ' on your Rivian.';
         $og_image = ! empty( $og_tire['image'] ) ? esc_url( $og_tire['image'] ) : '';
         $og_url = add_query_arg( 'tire', rawurlencode( $preselected_id ), $og_url );

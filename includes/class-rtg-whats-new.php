@@ -308,7 +308,7 @@ class RTG_Whats_New {
         RTG_Frontend::enqueue_light_mode();
 
         RTG_Theme_Render::render( array(
-            'title'       => 'Changelog — Rivian Tire Guide',
+            'title'       => 'Changelog | Rivian Tire Guide',
             'slug'        => 'whats-new',
             'canonical'   => self::url(),
             'description' => 'Every change you can see in the Rivian Tire Guide, newest first, in plain language.',

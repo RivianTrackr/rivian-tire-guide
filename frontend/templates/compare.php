@@ -86,7 +86,9 @@ $rtg_settings = get_option( 'rtg_settings', array() );
     .cmp-breadcrumb a { color: var(--rtg-text-muted); text-decoration: none; }
     .cmp-breadcrumb a:hover { color: var(--rtg-accent); }
     .cmp-breadcrumb span[aria-current] { color: var(--rtg-text-primary); }
-    .cmp-topbar-actions { display: flex; gap: 8px; }
+    /* Title on the left, Share and Print on the right, like the requests board. */
+    .cmp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .cmp-topbar-actions { display: flex; gap: 8px; flex-shrink: 0; }
     /* The tire page's CTA: 44px, 8px radius, accent on hover. */
     .cmp-btn {
       display: inline-flex;
@@ -125,19 +127,20 @@ $rtg_settings = get_option( 'rtg_settings', array() );
     .cmp-page { padding: 32px 0 80px; }
     /* The tire page's title and lede. */
     .cmp-title {
+      margin: 0;
       font-size: 32px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.5px;
       color: var(--rtg-text-heading);
-      margin-bottom: 6px;
     }
     .cmp-subtitle {
-      font-size: 15px;
+      margin-top: 4px;
+      font-size: 16px;
       color: var(--rtg-text-muted);
       margin-bottom: 28px;
     }
-    .cmp-title + #comparisonContent > :first-child:not(.cmp-subtitle) { margin-top: 22px; }
+    .cmp-head + #comparisonContent > :first-child:not(.cmp-subtitle) { margin-top: 22px; }
 
     /* --- Tire header cards --- */
     .cmp-tire-headers {
@@ -182,7 +185,7 @@ $rtg_settings = get_option( 'rtg_settings', array() );
     .cmp-tire-brand {
       font-size: 13px;
       font-weight: 600;
-      color: var(--rtg-accent);
+      color: var(--rtg-text-muted);
 margin-bottom: 2px;
     }
     .cmp-tire-model {
@@ -253,6 +256,8 @@ margin-bottom: 2px;
       transition: all .15s;
     }
     .cmp-tire-remove:hover { color: #fff; background: #ee383a; border-color: #ee383a; }
+    /* 28px circle, 40px tap area. */
+    .cmp-tire-remove::after { content: ""; position: absolute; inset: -6px; }
     .cmp-tire-remove:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
 
     /* --- Value notes: set price, freshness, fitment --- */
@@ -279,7 +284,7 @@ margin-bottom: 2px;
       font-family: var(--cmp-sans);
       color: #a6a39c;
     }
-    .cmp-fitment-note i { margin-top: 2px; color: #a78bfa; }
+    .cmp-fitment-note i { margin-top: 2px; color: #8f8c85; }
 
     /* --- Add another tire --- */
     .cmp-add {
@@ -360,6 +365,7 @@ margin-bottom: 2px;
       user-select: none;
     }
     .cmp-section-header:hover { background: #1f2228; }
+    .cmp-section-header:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: -2px; }
     .cmp-section-title {
       font-size: 15px;
       font-weight: 600;
@@ -375,19 +381,23 @@ margin-bottom: 2px;
     .cmp-section.collapsed .cmp-section-body { display: none; }
 
     /* --- Spec rows --- */
+    /* Rows like the article table (FSD vs Autonomy+): a line between rows,
+       the label in heading ink, values centered, no shaded label column. */
+    .cmp-section-body { padding: 0 20px; }
     .cmp-row {
       display: grid;
-      align-items: stretch;
+      align-items: center;
+      gap: 12px;
       padding: 0;
-      border-bottom: 1px solid rgba(52, 56, 63, 0.4);
+      border-top: 1px solid var(--rtg-border);
     }
-    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row:first-child { border-top: none; }
     .cmp-row-label {
-      padding: 12px 20px;
-      font-size: 13px;
+      padding: 12px 0;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--rtg-text-muted);
-      background: rgba(30, 33, 38, 0.3);
+      line-height: 1.4;
+      color: var(--rtg-text-heading);
       display: flex;
       align-items: center;
     }
@@ -397,12 +407,13 @@ margin-bottom: 2px;
       gap: 0;
     }
     .cmp-row-value {
-      padding: 12px 20px;
+      padding: 12px 6px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
       color: var(--rtg-text-primary);
-      border-left: 1px solid rgba(52, 56, 63, 0.4);
-      font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+      font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     }
     .cmp-row-value.is-best {
       color: var(--rtg-accent);
@@ -492,7 +503,7 @@ margin-bottom: 2px;
     @media (min-width: 769px) {
       .cmp-tire-headers { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
       .cmp-row {
-        grid-template-columns: 180px 1fr;
+        grid-template-columns: 200px 1fr;
       }
       .cmp-row-values {
         grid-template-columns: repeat(var(--cmp-cols, 2), 1fr);
@@ -502,7 +513,7 @@ margin-bottom: 2px;
     /* --- Responsive: mobile --- */
     @media (max-width: 768px) {
       .cmp-page { padding: 20px 0 60px; }
-      .cmp-title { font-size: 26px; }
+      .cmp-title { font-size: 28px; }
       .cmp-subtitle { margin-bottom: 20px; }
 
       .cmp-tire-header {
@@ -515,19 +526,19 @@ margin-bottom: 2px;
       .cmp-row {
         grid-template-columns: 1fr;
       }
+      .cmp-section-body { padding: 0 16px; }
+      .cmp-row { gap: 0; }
       .cmp-row-label {
-        padding: 10px 16px;
-        font-size: 12px;
+        padding: 12px 0 0;
+        font-size: 13px;
       }
       .cmp-row-values {
         grid-template-columns: repeat(var(--cmp-cols, 2), 1fr);
       }
       .cmp-row-value {
-        padding: 10px 16px;
+        padding: 6px 4px 12px;
         font-size: 13px;
-        text-align: center;
       }
-      .cmp-row-value:first-child { border-left: none; }
 
       .cmp-section-header { padding: 12px 16px; }
 
@@ -540,21 +551,21 @@ margin-bottom: 2px;
       .cmp-tire-meta-value { font-size: 15px; }
       /* Three tires on a phone leave about 100px a column: stack the
          buttons full width so a retailer name wraps instead of clipping. */
-      .cmp-row-value { padding: 10px 8px; min-width: 0; }
+      .cmp-row-value { padding: 6px 2px 12px; min-width: 0; }
       .cmp-cta-wrap { flex-direction: column; }
       .cmp-cta { width: 100%; padding: 8px 6px; font-size: 12px; }
       .cmp-cta i, .cmp-cta svg { display: none; }
     }
 
     /* --- In plain words (advisor) --- */
-    .cmp-ai { background: var(--rtg-bg-card, #16191e); border: 1px solid var(--rtg-border, #3a3e45); border-left: 3px solid var(--rtg-accent, #fba919); border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; }
-    .cmp-ai-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;color: var(--rtg-accent, #fba919); margin: 0 0 6px; }
+    .cmp-ai { background: color-mix(in srgb, var(--rtg-accent, #fba919) 7%, var(--rtg-bg-card, #16191e)); border: 1px solid color-mix(in srgb, var(--rtg-accent, #fba919) 40%, transparent); border-radius: 12px; padding: 16px; margin: 0 0 20px; }
+    .cmp-ai-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--rtg-accent, #fba919); margin: 0 0 6px; }
     .cmp-ai-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--rtg-text-heading, #f6f4f0); }
     .cmp-ai-text.is-loading { color: var(--rtg-text-muted, #a19e97); font-style: italic; }
 
     /* --- Print --- */
     @media print {
-      .cmp-ai { border-color: #ddd; border-left-color: #999; }
+      .cmp-ai { border-color: #ddd; background: #fff; }
       .cmp-root { background: #fff; color: #1a1a1a; }
       .cmp-crumb-row { display: none; }
       .cmp-section, .cmp-tire-header { border-color: #ddd; }
@@ -582,6 +593,9 @@ margin-bottom: 2px;
         <span aria-hidden="true">&rsaquo;</span>
         <span aria-current="page">Compare</span>
       </nav>
+    </div>
+    <div class="cmp-head">
+    <h1 class="cmp-title">Tire comparison</h1>
       <div class="cmp-topbar-actions">
         <button type="button" class="cmp-btn" id="shareBtn">
           <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
@@ -593,7 +607,6 @@ margin-bottom: 2px;
         </button>
       </div>
     </div>
-    <h1 class="cmp-title">Tire comparison</h1>
     <div id="comparisonContent">
       <div class="cmp-empty">
         <div class="cmp-empty-icon"><i class="fa-solid fa-scale-balanced" style="font-size:48px" aria-hidden="true"></i></div>

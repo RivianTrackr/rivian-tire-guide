@@ -91,7 +91,7 @@ class RTG_Compare {
         self::enqueue_assets();
 
         RTG_Theme_Render::render( array(
-            'title'   => 'Tire Comparison — Rivian Tire Guide',
+            'title'   => 'Tire comparison | Rivian Tire Guide',
             'slug'    => 'tire-compare',
             'noindex' => true,
             'content' => function () {
