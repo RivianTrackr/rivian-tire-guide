@@ -114,7 +114,7 @@ class RTG_Meta {
         if ( $size ) {
             $title .= " ($size)";
         }
-        $title .= ' — Rivian Tire Guide';
+        $title .= ' | Rivian Tire Guide';
 
         $description = self::build_description( $tire );
         $url         = $this->get_tire_url( $tire_id );

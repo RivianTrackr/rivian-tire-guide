@@ -32,7 +32,7 @@
   function setHeading(text) {
     if (titleEl) titleEl.textContent = text;
     if (crumbEl) crumbEl.textContent = text;
-    document.title = text + ' — Rivian Tire Guide';
+    document.title = text + ' | Rivian Tire Guide';
   }
 
   // --- Who --------------------------------------------------------------

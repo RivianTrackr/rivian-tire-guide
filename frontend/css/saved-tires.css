@@ -15,7 +15,7 @@
   --rtg-bg-deep: #121418;
   --rtg-text-primary: #ece9e4;
   --rtg-text-light: #f6f4f0;
-  --rtg-text-muted: #a19e97;
+  --rtg-text-muted: #a6a39c;
   --rtg-text-heading: #f6f4f0;
   --rtg-border: #3a3e45;
   --rtg-star-filled: #fba919;
@@ -26,7 +26,7 @@
   --st-positive: #4ade80;
   --st-caution: #f59e0b;
   --st-info: #60a5fa;
-  --st-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  --st-mono: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 }
 
 .st-root *, .st-root *::before, .st-root *::after { box-sizing: border-box; }
