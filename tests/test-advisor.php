@@ -184,6 +184,11 @@ class Test_RTG_Advisor extends WP_UnitTestCase {
         $this->assertStringContainsString( '401', $state['message'] );
     }
 
+    public function test_the_route_needs_a_rivian() {
+        $this->assertSame( 400, $this->advise( array( 'priorities' => array( 'price' ) ) )->get_status() );
+        $this->assertSame( 400, $this->advise( array( 'vehicle' => 'R9' ) )->get_status() );
+    }
+
     public function test_the_route_is_off_when_the_advisor_is_off() {
         $this->settings( array( 'ai_enabled' => false ) );
         $this->assertSame( 404, $this->advise( array( 'vehicle' => 'R1' ) )->get_status() );

@@ -369,6 +369,12 @@ html[data-rt-theme="light"] .rtg-adv-seg-btn.is-active {
     background: var(--rtg-accent);
     color: #15130e
 }
+html[data-rt-theme="light"] .rtg-adv-seg.is-invalid {
+    border-color: #ef4444
+}
+html[data-rt-theme="light"] .rtg-adv-q-error {
+    color: #c4281c
+}
 html[data-rt-theme="light"] .rtg-adv-select,
 html[data-rt-theme="light"] .rtg-adv-notes {
     color: var(--rtg-text-primary);
