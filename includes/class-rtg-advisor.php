@@ -209,7 +209,13 @@ class RTG_Advisor {
             return self::rate_limited_response();
         }
 
-        $input  = self::normalize_input( (array) $request->get_json_params() );
+        $input = self::normalize_input( (array) $request->get_json_params() );
+        // Owners pick their Rivian; picks for "any Rivian" mix sizes that
+        // don't fit. The form asks first, this catches anything else.
+        $size_map = RTG_Database::get_vehicle_size_map();
+        if ( $size_map && ! isset( $size_map[ $input['vehicle'] ] ) ) {
+            return new WP_REST_Response( array( 'ok' => false, 'error' => 'Pick your Rivian first.' ), 400 );
+        }
         $result = self::advise( $input );
 
         // The query for the analytics page: what was asked, how many picks came back.

@@ -70,6 +70,13 @@ function buildForm(form, defaults) {
   const seg = el('div', 'rtg-adv-seg');
   seg.setAttribute('role', 'radiogroup');
   seg.setAttribute('aria-label', 'Vehicle');
+  seg.setAttribute('aria-required', 'true');
+  seg.setAttribute('aria-describedby', 'rtgAdvVehicleErr');
+  // Owners know which Rivian they have, so there is no "Not sure" and no
+  // default: the advisor waits until they pick one.
+  const segErr = el('p', 'rtg-adv-q-error', 'Pick your Rivian to continue.');
+  segErr.id = 'rtgAdvVehicleErr';
+  segErr.hidden = true;
   const makeSeg = (value, label) => {
     const b = el('button', 'rtg-adv-seg-btn', label);
     b.type = 'button';
@@ -83,13 +90,15 @@ function buildForm(form, defaults) {
       });
       b.classList.add('is-active');
       b.setAttribute('aria-checked', 'true');
+      seg.classList.remove('is-invalid');
+      segErr.hidden = true;
       fillSizes(value);
     });
     return b;
   };
   vehicles.forEach(v => seg.appendChild(makeSeg(v, v)));
-  seg.appendChild(makeSeg('', 'Not sure'));
   q1.appendChild(seg);
+  q1.appendChild(segErr);
 
   const sizeWrap = el('div', 'rtg-adv-size');
   const sizeLabel = el('label', 'rtg-adv-sub-label', 'Tire size');
@@ -102,15 +111,11 @@ function buildForm(form, defaults) {
 
   function fillSizes(vehicle) {
     sizeSel.textContent = '';
-    const any = el('option', '', vehicle ? `Any ${vehicle} size` : 'Any size');
+    const any = el('option', '', vehicle ? `Any ${vehicle} size` : 'Pick your Rivian first');
     any.value = '';
     sizeSel.appendChild(any);
-    let sizes = vehicle && Array.isArray(map[vehicle]) ? map[vehicle] : [];
-    if (!vehicle) {
-      const all = new Set();
-      vehicles.forEach(v => (map[v] || []).forEach(s => all.add(s)));
-      sizes = Array.from(all).sort();
-    }
+    sizeSel.disabled = !vehicle;
+    const sizes = vehicle && Array.isArray(map[vehicle]) ? map[vehicle] : [];
     sizes.forEach(s => {
       // A size the chosen Rivian takes only on aftermarket wheels says so;
       // picking it is how the owner tells the advisor they have those wheels.
@@ -169,10 +174,11 @@ function buildForm(form, defaults) {
   form.appendChild(q2);
   form.appendChild(q3);
 
-  // Defaults: the vehicle the guide already knows.
+  // The vehicle the reader already picked on the guide; otherwise none.
   const preset = defaults.vehicle && vehicles.includes(defaults.vehicle) ? defaults.vehicle : '';
-  const presetBtn = seg.querySelector(`.rtg-adv-seg-btn[data-vehicle="${CSS.escape(preset)}"]`) || seg.querySelector('.rtg-adv-seg-btn');
+  const presetBtn = preset ? seg.querySelector(`.rtg-adv-seg-btn[data-vehicle="${CSS.escape(preset)}"]`) : null;
   if (presetBtn) presetBtn.click();
+  else fillSizes('');
 }
 
 function renderPicks(container, data) {
@@ -380,7 +386,7 @@ function openAdvisor(trigger) {
   };
 
   closeCurrent = dlg.close;
-  const firstSeg = form.querySelector('.rtg-adv-seg-btn.is-active') || dlg.closeBtn;
+  const firstSeg = form.querySelector('.rtg-adv-seg-btn.is-active') || form.querySelector('.rtg-adv-seg-btn') || dlg.closeBtn;
   firstSeg.focus();
 
   again.addEventListener('click', () => {
@@ -400,6 +406,16 @@ function openAdvisor(trigger) {
     const answers = collectAnswers(form);
     const url = settings().url;
     if (!url) return;
+    if (!answers.vehicle) {
+      const segEl = form.querySelector('.rtg-adv-seg');
+      const err = form.querySelector('#rtgAdvVehicleErr');
+      if (segEl) segEl.classList.add('is-invalid');
+      if (err) err.hidden = false;
+      modal.scrollTop = 0;
+      const first = form.querySelector('.rtg-adv-seg-btn');
+      if (first) first.focus();
+      return;
+    }
 
     setBusy(true);
     status.textContent = '';

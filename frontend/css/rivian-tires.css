@@ -1055,6 +1055,19 @@ color: var(--rtg-text-muted);
   background: var(--rtg-accent);
   color: #15130e;
 }
+.rtg-adv-seg.is-invalid {
+  border-color: #ef4444;
+}
+.rtg-adv-q-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ef4444;
+}
+.rtg-adv-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .rtg-adv-select,
 .rtg-adv-notes {
   width: 100%;
@@ -1071,6 +1084,11 @@ color: var(--rtg-text-muted);
   margin-top: 10px;
   resize: vertical;
   line-height: 1.45;
+}
+/* The theme gives every textarea a tall minimum; three lines is enough here. */
+.rtg-adv-form .rtg-adv-notes {
+  height: 88px;
+  min-height: 88px;
 }
 .rtg-adv-notes::placeholder {
   color: #a6a39c;

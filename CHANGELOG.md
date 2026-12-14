@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.20.0] - 2026-12-14
+
+### Changed
+- **Help me choose asks for your Rivian.** The "Not sure" option is gone and no vehicle is picked for you, unless you already chose one on the guide. The tire size list waits until you pick R1 or R2, and "Find my tires" without a pick shows "Pick your Rivian to continue." The advise endpoint answers 400 without a known vehicle.
+- The wizard's notes box is three lines tall instead of the theme's much taller default.
+
 ## [2.19.1] - 2026-12-14
 
 ### Fixed
