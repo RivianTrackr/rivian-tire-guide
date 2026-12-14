@@ -18,6 +18,9 @@ Design pass to match the rest of RivianTrackr.
 - **Tap targets.** "N reviews" links and the compare remove button have 40px tap areas.
 - **Page titles** use a bar instead of an em dash ("Tire comparison | Rivian Tire Guide"), in sentence case.
 - **iPhone mono font.** Mono text starts with `ui-monospace`.
+- **Same page title everywhere.** The tire page and Changelog titles are 32px/700 with the site's tracking (28px on phones), like every other RivianTrackr page.
+- **Palette gray.** The last `#a19e97` grays are the palette's `#a6a39c`.
+- **More tap targets.** Review star filter chips and the footer Changelog link get 40px tap areas.
 
 ## [2.18.7] - 2026-12-06
 

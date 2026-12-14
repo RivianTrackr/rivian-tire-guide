@@ -8,7 +8,7 @@
   --rtg-bg-deep: #121418;
   --rtg-text-primary: #ece9e4;
   --rtg-text-light: #f6f4f0;
-  --rtg-text-muted: #a19e97;
+  --rtg-text-muted: #a6a39c;
   --rtg-text-heading: #f6f4f0;
   --rtg-border: #3a3e45;
   --rtg-star-filled: #fba919;
@@ -1592,6 +1592,7 @@ color: #15130e;
   cursor: pointer;
   transition: color 0.15s ease;
 }
+.rtg-whats-new-link::after { content: ''; position: absolute; inset: -11px -4px; }
 .rtg-whats-new-link:hover {
   color: var(--rtg-accent-hover);
   background: transparent;
@@ -1695,7 +1696,7 @@ color: #15130e;
   position: relative;
   background: none;
   border: none;
-  color: #a19e97;
+  color: #a6a39c;
   font-size: 14px;
   cursor: pointer;
   padding: 2px;
@@ -2870,7 +2871,7 @@ padding: 3px 8px;
   font-weight: 600;
 }
 .rating-count-sep {
-  color: var(--rtg-text-muted, #a19e97);
+  color: var(--rtg-text-muted, #a6a39c);
 }
 .rating-review-count {
   background: none;
@@ -2880,7 +2881,7 @@ padding: 3px 8px;
   margin: -13px -4px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--rtg-text-muted, #a19e97);
+  color: var(--rtg-text-muted, #a6a39c);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
@@ -3202,7 +3203,7 @@ a.rtg-review-card-title-link:hover {
 .rtg-save-toast-text { flex: 1; }
 .rtg-save-toast-link { font-weight: 600; color: var(--rtg-accent, #fba919); text-decoration: none; white-space: nowrap; }
 .rtg-save-toast-link:hover { color: var(--rtg-accent-hover, #ffbe4a); text-decoration: underline; }
-.rtg-save-dialog-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rtg-text-muted, #a19e97); }
+.rtg-save-dialog-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rtg-text-muted, #a6a39c); }
 @media (max-width: 600px) {
   .rtg-save-toast { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; transform: translateY(16px); }
   .rtg-save-toast.is-visible { transform: translateY(0); }
