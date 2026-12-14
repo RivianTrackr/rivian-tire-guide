@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.19.1] - 2026-12-14
+
+### Fixed
+- **One info icon on 3rd-party fit notes.** A tire card's "fits on 3rd-party wheels" note showed two identical info icons, one before the text and the tooltip button after it. The tooltip button now leads the note and the extra icon is gone. Load-index warnings keep their triangle and info button.
+
 ## [2.19.0] - 2026-12-14
 
 Design pass to match the rest of RivianTrackr.
