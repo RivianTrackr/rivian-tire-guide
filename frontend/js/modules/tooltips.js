@@ -104,7 +104,7 @@ export function showTooltipModal(tooltipKey, triggerEl) {
   // Both are admin text and land here escaped.
   if (triggerEl && triggerEl.dataset && triggerEl.dataset.tooltipNote) {
     const who = triggerEl.dataset.tooltipWheel || 'This wheel';
-    extraContent += '<br><br><strong style="color:#a78bfa;">' + escapeHTML(who) + ':</strong> ' + escapeHTML(triggerEl.dataset.tooltipNote);
+    extraContent += '<br><br><strong style="color:inherit;">' + escapeHTML(who) + ':</strong> ' + escapeHTML(triggerEl.dataset.tooltipNote);
   }
 
   const body = document.createElement('p');

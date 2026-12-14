@@ -11,6 +11,12 @@ bullets that open with a bold lead sentence. Releases with nothing an owner
 would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.19.0 - 2026-12-14
+
+- **A calmer filter row.** Size, Brand, Category and Price are up front. Warranty, 3PMS, OEM and Show discontinued are one tap away under More filters.
+- **Cleaner tire cards.** Less gold, with an outline "View at Tire Rack" button.
+- **Easier to read specs and comparisons.** The tables now match the ones in our articles.
+
 ## 2.18.5 - 2026-12-04
 
 - **The Saved filter works.** Tapping Saved in the filter row now shows only the tires you saved with the heart.

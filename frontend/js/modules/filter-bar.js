@@ -374,6 +374,10 @@ export function syncFilterBar(total = null) {
   const all = document.getElementById('rtgAllFilters');
   if (all) all.classList.toggle('is-active', count > 0);
 
+  // An extra filter that is on keeps the extras showing, so its chip can
+  // be seen and turned off.
+  if (chips && extraActive()) setMore(true);
+
   if (total !== null) {
     const out = document.getElementById('rtgSheetCount');
     if (out) out.textContent = String(total);
@@ -387,6 +391,27 @@ export function syncFilterBar(total = null) {
   }
   // A chip's width changes with its value, so the row's overflow may have.
   syncScrollEdges();
+}
+
+/* ---------- More filters ---------- */
+
+function extraActive() {
+  const warranty = getDOMElement('warrantyMin');
+  return !!((warranty && Number(warranty.value) > 0)
+    || getDOMElement('filter3pms')?.checked
+    || getDOMElement('filterOEM')?.checked
+    || getDOMElement('filterDiscontinued')?.checked);
+}
+
+function setMore(open) {
+  chips.classList.toggle('is-more', open);
+  const btn = document.getElementById('rtgMoreFilters');
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const label = btn.querySelector('.rtg-fchip-label');
+  if (label) label.textContent = open ? 'Fewer filters' : 'More filters';
+  // Nothing to hide while an extra filter is on.
+  btn.disabled = open && extraActive();
 }
 
 /* ---------- wiring ---------- */
@@ -423,6 +448,12 @@ export function initFilterBar(options = {}) {
     }
 
     if (target.closest('#rtgAllFilters')) { openSheet(); return; }
+    if (target.closest('#rtgMoreFilters')) {
+      closeItem();
+      setMore(!chips.classList.contains('is-more'));
+      syncScrollEdges();
+      return;
+    }
     if (target.closest('[data-sheet-close]')) { closeSheet(); return; }
 
     if (target.closest('[data-clear-all]')) {

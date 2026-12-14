@@ -555,7 +555,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     --rtg-tp-border: #3a3e45;
     --rtg-tp-star-empty: #2c2f34;
     --rtg-tp-divider: color-mix(in srgb, var(--rtg-tp-border) 55%, transparent);
-    --rtg-tp-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    --rtg-tp-mono: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     <?php if ( $rtg_tp_css_vars ) echo $rtg_tp_css_vars; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized hex above ?>
     /* No width/padding overrides: as a direct child of the theme's constrained
        entry-content, Blocksy sizes this natively (container width incl.
@@ -645,7 +645,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp .rtg-tp-chip-fit-bad { background: color-mix(in srgb, #ef4444 12%, var(--rtg-tp-deep)); border-color: color-mix(in srgb, #ef4444 40%, transparent); }
   .rtg-tp .rtg-tp-chip-fit-bad i { color: #ef4444; }
   /* Fits, but only on 3rd-party wheels: lavender, so it reads as "different, not dangerous" beside a red load warning. */
-  .rtg-tp .rtg-tp-chip-fit-3p i { color: #a78bfa; }
+  .rtg-tp .rtg-tp-chip-fit-3p i { color: #8f8c85; }
 
   .rtg-tp .rtg-tp-fitment-warning {
     display: flex; align-items: flex-start; gap: 10px;
@@ -658,11 +658,11 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp .rtg-tp-fitment-note {
     display: flex; align-items: flex-start; gap: 10px;
     margin: 0; padding: 12px 14px; border-radius: 10px;
-    background: color-mix(in srgb, #a78bfa 10%, var(--rtg-tp-deep));
-    border: 1px solid color-mix(in srgb, #a78bfa 40%, transparent);
+    background: color-mix(in srgb, #8f8c85 10%, var(--rtg-tp-deep));
+    border: 1px solid color-mix(in srgb, #8f8c85 40%, transparent);
     font-size: 14px; line-height: 1.5;
   }
-  .rtg-tp .rtg-tp-fitment-note i { color: #a78bfa; margin-top: 3px; }
+  .rtg-tp .rtg-tp-fitment-note i { color: #8f8c85; margin-top: 3px; }
   /* Discontinued: neutral, it informs. Lavender stays for third-party fit. */
   .rtg-tp .rtg-tp-discontinued-note { background: var(--rtg-tp-deep); border-color: var(--rtg-tp-border); }
   .rtg-tp .rtg-tp-discontinued-note i { color: var(--rtg-tp-muted); }
@@ -726,18 +726,19 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   /* --- Two-column body: specs left, related right --- */
   .rtg-tp .rtg-tp-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: start; margin: 0 0 32px; }
 
-  /* --- Specs: one card, values in a fixed left-aligned column --- */
-  .rtg-tp .rtg-tp-spec-card { background: var(--rtg-tp-card); border: 1px solid var(--rtg-tp-border); border-radius: 12px; overflow: hidden; }
+  /* --- Specs: the article table card (FSD vs Autonomy+): group names in a
+     raised strip, a line between rows, labels in heading ink. --- */
+  .rtg-tp .rtg-tp-spec-card { background: var(--rtg-tp-card); border: 1px solid var(--rtg-tp-border); border-radius: 12px; overflow: hidden; padding: 4px 24px 12px; }
   .rtg-tp .rtg-tp-spec-head {
     display: flex; align-items: center; gap: 10px;
-    padding: 12px 18px; border-bottom: 1px solid var(--rtg-tp-border);
-    background: var(--rtg-tp-deep);
-    font-size: 14px; font-weight: 700; color: var(--rtg-tp-heading);
+    margin: 12px 0 4px; padding: 8px 12px; border-radius: 6px;
+    background: #1f2228;
+    font-size: 13px; font-weight: 600; color: var(--rtg-tp-heading);
   }
-  .rtg-tp .rtg-tp-spec-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 9px 18px; border-bottom: 1px solid var(--rtg-tp-divider); }
-  .rtg-tp .rtg-tp-spec-group:last-child .rtg-tp-spec-row:last-child { border-bottom: none; }
-  .rtg-tp .rtg-tp-spec-label { color: var(--rtg-tp-muted); font-size: 14px; display: inline-flex; align-items: center; gap: 5px; }
-  .rtg-tp .rtg-tp-spec-value { color: var(--rtg-tp-text); font-size: 14px; font-weight: 500; font-family: var(--rtg-tp-mono); }
+  .rtg-tp .rtg-tp-spec-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rtg-tp-border); line-height: 1.4; }
+  .rtg-tp .rtg-tp-spec-head + .rtg-tp-spec-row { border-top: none; }
+  .rtg-tp .rtg-tp-spec-label { color: var(--rtg-tp-heading); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .rtg-tp .rtg-tp-spec-value { color: var(--rtg-tp-text); font-size: 14px; font-weight: 600; font-family: var(--rtg-tp-mono); font-variant-numeric: tabular-nums; }
   .rtg-tp .rtg-tp-spec-value.is-word { font-family: inherit; }
 
   /* --- Related tires (other sizes / similar in this size) --- */
@@ -762,8 +763,8 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
 
   /* --- Reviews --- */
   .rtg-tp .rtg-tp-reviews-list { display: flex; flex-direction: column; gap: 12px; }
-  .rtg-tp .rtg-tp-owners-say { background: var(--rtg-tp-card); border: 1px solid var(--rtg-tp-border); border-left: 3px solid var(--rtg-tp-accent); border-radius: 12px; padding: 16px 18px; margin: 0 0 12px; }
-  .rtg-tp .rtg-tp-owners-say-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;color: var(--rtg-tp-accent); margin: 0 0 8px; }
+  .rtg-tp .rtg-tp-owners-say { background: color-mix(in srgb, var(--rtg-tp-accent) 7%, var(--rtg-tp-card)); border: 1px solid color-mix(in srgb, var(--rtg-tp-accent) 40%, transparent); border-radius: 12px; padding: 16px; margin: 0 0 12px; }
+  .rtg-tp .rtg-tp-owners-say-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--rtg-tp-accent); margin: 0 0 8px; }
   .rtg-tp .rtg-tp-owners-say-label i { font-size: 12px; }
   .rtg-tp .rtg-tp-owners-say-text { font-size: 15px; line-height: 1.55; color: var(--rtg-tp-heading); margin: 0; }
   .rtg-tp .rtg-tp-owners-say-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
@@ -840,7 +841,8 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     .rtg-tp .rtg-tp-stat-value { font-size: 18px; }
     .rtg-tp .rtg-tp-ctas .rtg-tp-cta { flex: 1 1 calc(50% - 5px); }
     .rtg-tp .rtg-tp-ctas .rtg-tp-cta-primary { flex-basis: 100%; }
-    .rtg-tp .rtg-tp-spec-row { grid-template-columns: 130px minmax(0, 1fr); padding: 9px 14px; }
+    .rtg-tp .rtg-tp-spec-card { padding: 4px 16px 8px; }
+    .rtg-tp .rtg-tp-spec-row { grid-template-columns: 130px minmax(0, 1fr); }
     .rtg-tp .rtg-tp-related { flex-wrap: wrap; }
     .rtg-tp .rtg-tp-related-fits { width: 100%; padding-left: 64px; }
     .rtg-tp .rtg-tp-buybar {
@@ -1122,7 +1124,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     <div class="rtg-tp-reviews-empty">
       <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
       <div class="rtg-tp-reviews-empty-title">No reviews yet</div>
-      <p class="rtg-tp-reviews-empty-text">Be the first to share how this tire performs on your Rivian — range impact, road noise, traction, and wear all help fellow owners choose.</p>
+      <p class="rtg-tp-reviews-empty-text">Be the first to share how this tire performs on your Rivian: range impact, road noise, traction, and wear all help fellow owners choose.</p>
       <a class="rtg-tp-cta rtg-tp-cta-primary" href="<?php echo esc_url( $review_url ); ?>"><?php echo esc_html( $review_cta ); ?></a>
     </div>
   <?php endif; ?>

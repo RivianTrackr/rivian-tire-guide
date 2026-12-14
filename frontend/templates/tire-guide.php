@@ -106,7 +106,15 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
           </div>
         </div>
 
-        <div class="rtg-fitem" data-key="warranty">
+        <?php // Warranty, 3PMS, OEM and Show discontinued sit behind "More filters" on wider screens; the phone sheet lists them all. ?>
+        <div class="rtg-fitem rtg-fitem-more">
+          <button type="button" id="rtgMoreFilters" class="rtg-fchip rtg-fchip-more" aria-expanded="false">
+            <span class="rtg-fchip-label">More filters</span>
+            <i class="fa-solid fa-chevron-down rtg-fchip-caret" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="rtg-fitem rtg-fitem-extra" data-key="warranty">
           <button type="button" class="rtg-fchip" data-pop aria-expanded="false" aria-controls="rtgPopWarranty">
             <span class="rtg-fchip-label">Warranty</span><span class="rtg-fchip-value"></span>
             <i class="fa-solid fa-chevron-down rtg-fchip-caret" aria-hidden="true"></i>
@@ -128,7 +136,7 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
           </div>
         </div>
 
-        <div class="rtg-fitem rtg-fitem-toggle" data-key="3pms">
+        <div class="rtg-fitem rtg-fitem-toggle rtg-fitem-extra" data-key="3pms">
           <button type="button" class="rtg-fchip rtg-fchip-toggle" data-toggle="filter3pms" aria-pressed="false" aria-describedby="rtgTip3pms">
             <span class="rtg-fchip-glyph" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l4.5-7 2.5 4 2.5-4.5 2.5 4.5 2.5-4 4.5 7Z"></path><path d="M18 3v5M15.8 4.3l4.4 2.4M15.8 6.7l4.4-2.4"></path></svg>
@@ -146,7 +154,7 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
           <input type="checkbox" id="filter3pms" class="rtg-fcheckbox" aria-label="3PMS Rated" />
         </div>
 
-        <div class="rtg-fitem rtg-fitem-toggle" data-key="oem">
+        <div class="rtg-fitem rtg-fitem-toggle rtg-fitem-extra" data-key="oem">
           <button type="button" class="rtg-fchip rtg-fchip-toggle" data-toggle="filterOEM" aria-pressed="false" aria-describedby="rtgTipOem">
             <span class="rtg-fchip-glyph" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.2 1.9 2.9-.4 1 2.8 2.6 1.4-.6 2.9 1.6 2.4-1.6 2.4.6 2.9-2.6 1.4-1 2.8-2.9-.4L12 21.5l-2.2-1.9-2.9.4-1-2.8-2.6-1.4.6-2.9L2.3 12l1.6-2.4-.6-2.9 2.6-1.4 1-2.8 2.9.4Z"></path><path d="m8.5 12 2.3 2.3L15.5 9.5"></path></svg>
@@ -164,7 +172,7 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
           <input type="checkbox" id="filterOEM" class="rtg-fcheckbox" aria-label="OEM" />
         </div>
 
-        <div class="rtg-fitem rtg-fitem-toggle" data-key="discontinued">
+        <div class="rtg-fitem rtg-fitem-toggle rtg-fitem-extra" data-key="discontinued">
           <button type="button" class="rtg-fchip rtg-fchip-toggle" data-toggle="filterDiscontinued" aria-pressed="false" aria-describedby="rtgTipDiscontinued">
             <span class="rtg-fchip-glyph" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>

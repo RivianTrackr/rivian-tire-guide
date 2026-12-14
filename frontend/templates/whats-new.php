@@ -28,7 +28,7 @@ $rtg_wn_guide_url = RTG_Tire_Page::guide_url();
 .rtg-wn-lede { font-size: 15px; color: var(--rtg-text-muted); margin: 0 0 28px; max-width: 640px; }
 .rtg-wn-release { background: var(--rtg-bg-card); border: 1px solid var(--rtg-border); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
 .rtg-wn-release-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.rtg-wn-version { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 20px; font-size: 12px; font-weight: 700; font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace; color: var(--rtg-accent); background: color-mix(in srgb, var(--rtg-accent) 12%, var(--rtg-bg-deep)); border: 1px solid color-mix(in srgb, var(--rtg-accent) 30%, transparent); }
+.rtg-wn-version { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 20px; font-size: 12px; font-weight: 700; font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace; color: var(--rtg-accent); background: color-mix(in srgb, var(--rtg-accent) 12%, var(--rtg-bg-deep)); border: 1px solid color-mix(in srgb, var(--rtg-accent) 30%, transparent); }
 .rtg-wn-date { font-size: 13px; font-weight: 500; color: var(--rtg-text-muted); }
 .rtg-wn-latest { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #ece9e4; background: #1f2228; }
 .rtg-wn-intro { font-size: 15px; color: var(--rtg-text-heading); margin: 0 0 12px; }
@@ -36,7 +36,7 @@ $rtg_wn_guide_url = RTG_Tire_Page::guide_url();
 .rtg-wn-list li { position: relative; padding-left: 18px; font-size: 15px; }
 .rtg-wn-list li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--rtg-accent); }
 .rtg-wn-list strong { color: var(--rtg-text-heading); font-weight: 600; }
-.rtg-wn code { font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace; font-size: 13px; padding: 1px 6px; border-radius: 4px; background: var(--rtg-bg-deep); border: 1px solid var(--rtg-border); }
+.rtg-wn code { font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace; font-size: 13px; padding: 1px 6px; border-radius: 4px; background: var(--rtg-bg-deep); border: 1px solid var(--rtg-border); }
 .rtg-wn-empty { color: var(--rtg-text-muted); }
 .rtg-wn-foot { margin-top: 24px; font-size: 13px; color: var(--rtg-text-muted); }
 @media (max-width: 600px) {
