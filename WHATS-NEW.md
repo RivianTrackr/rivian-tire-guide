@@ -11,6 +11,10 @@ bullets that open with a bold lead sentence. Releases with nothing an owner
 would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.20.0 - 2026-12-14
+
+- **Help me choose starts with your Rivian.** Pick R1 or R2 first, and the tire sizes for that vehicle follow. No more "Not sure".
+
 ## 2.19.0 - 2026-12-14
 
 - **A calmer filter row.** Size, Brand, Category and Price are up front. Warranty, 3PMS, OEM and Show discontinued are one tap away under More filters.
