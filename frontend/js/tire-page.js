@@ -644,9 +644,6 @@ var RTG_TP_TOOLTIPS = {
   function render(data) {
     box.textContent = '';
     var label = node('div', 'rtg-tp-owners-say-label');
-    var icon = node('i', 'fa-solid fa-comments');
-    icon.setAttribute('aria-hidden', 'true');
-    label.appendChild(icon);
     label.appendChild(document.createTextNode('What owners say'));
     box.appendChild(label);
     box.appendChild(node('p', 'rtg-tp-owners-say-text', data.summary));

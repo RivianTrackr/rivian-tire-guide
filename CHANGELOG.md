@@ -4,6 +4,24 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.19.0] - 2026-12-14
+
+Design pass to match the rest of RivianTrackr.
+
+### Changed
+- **Fewer filters up front.** The guide shows Size, Brand, Category and Price, then a "More filters" chip that reveals Warranty, 3PMS, OEM and Show discontinued in the same row. A more filter that is on keeps them showing. Saved stays in the row. The phone sheet still lists every filter. `filter-bar.js` `setMore()` / `extraActive()`, `.rtg-fitem-extra`, `.rtg-fitem-more`.
+- **Less gold on the cards.** The brand reads in muted text, "View at Tire Rack" is an outline button without the outbound icon, and "Write a review" is a neutral outline button (40px tall). The tire page keeps its one gold button.
+- **Callouts like the article Update box.** "What owners say" on tire pages and "In plain words" on compare use a soft gold tint with a thin border all round and a 15px label, no left bar and no icon.
+- **Tables like the article table card.** Tire page specs and the compare sections put group names in a raised strip, a line between rows, labels in heading ink and values at 600. Compare drops the shaded label column and the column dividers, and centers values. The collapsible sections stay.
+- **Compare header.** Share and Print sit beside the 32px/700 title instead of above it. Brand names are muted.
+- **Third-party fit marks** use muted gray instead of purple.
+- **Tap targets.** "N reviews" links and the compare remove button have 40px tap areas.
+- **Page titles** use a bar instead of an em dash ("Tire comparison | Rivian Tire Guide"), in sentence case.
+- **iPhone mono font.** Mono text starts with `ui-monospace`.
+- **Same page title everywhere.** The tire page and Changelog titles are 32px/700 with the site's tracking (28px on phones), like every other RivianTrackr page.
+- **Palette gray.** The last `#a19e97` grays are the palette's `#a6a39c`.
+- **More tap targets.** Review star filter chips and the footer Changelog link get 40px tap areas.
+
 ## [2.18.7] - 2026-12-06
 
 Nothing visible to owners.

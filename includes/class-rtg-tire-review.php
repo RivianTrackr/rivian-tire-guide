@@ -209,7 +209,7 @@ class RTG_Tire_Review {
         self::enqueue_assets();
 
         RTG_Theme_Render::render( array(
-            'title'   => 'Write a Tire Review — Rivian Tire Guide',
+            'title'   => 'Write a tire review | Rivian Tire Guide',
             'slug'    => 'tire-review',
             'noindex' => true,
             'content' => function () {

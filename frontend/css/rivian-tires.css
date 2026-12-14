@@ -8,7 +8,7 @@
   --rtg-bg-deep: #121418;
   --rtg-text-primary: #ece9e4;
   --rtg-text-light: #f6f4f0;
-  --rtg-text-muted: #a19e97;
+  --rtg-text-muted: #a6a39c;
   --rtg-text-heading: #f6f4f0;
   --rtg-border: #3a3e45;
   --rtg-star-filled: #fba919;
@@ -244,6 +244,24 @@ html[data-rt-theme="light"] .rtg-filter-chips.is-sheet .rtg-fchip-toggle[aria-pr
 .rtg-fselect,
 .rtg-fcheckbox {
   display: none;
+}
+/* More filters: the extras show only when opened (or when one is on). The
+   phone row and sheet don't use the toggle: the sheet lists every filter. */
+.rtg-filter-chips:not(.is-sheet):not(.is-more) .rtg-fitem-extra,
+.is-sheet .rtg-fitem-more {
+  display: none;
+}
+.rtg-fchip-more[disabled] {
+  display: none;
+}
+.rtg-filter-chips.is-more .rtg-fchip-more .rtg-fchip-caret {
+  transform: rotate(180deg);
+}
+@media (max-width: 600px) {
+  .rtg-filter-chips:not(.is-sheet) .rtg-fitem-more,
+  .rtg-filter-chips:not(.is-sheet) .rtg-fitem-extra {
+    display: none;
+  }
 }
 /* The hidden attribute must win over the display rules below. */
 .filter-wrapper [hidden] {
@@ -1574,6 +1592,7 @@ color: #15130e;
   cursor: pointer;
   transition: color 0.15s ease;
 }
+.rtg-whats-new-link::after { content: ''; position: absolute; inset: -11px -4px; }
 .rtg-whats-new-link:hover {
   color: var(--rtg-accent-hover);
   background: transparent;
@@ -1598,13 +1617,13 @@ color: #15130e;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 34px;
-  padding: 6px 12px;
-  font-size: 12px;
+  height: 40px;
+  padding: 6px 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--rtg-accent);
+  color: var(--rtg-text-heading);
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--rtg-accent) 45%, var(--rtg-border));
+  border: 1px solid #4e525a;
   border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
@@ -1613,9 +1632,9 @@ color: #15130e;
 }
 .rtg-write-review-btn:hover,
 .rtg-write-review-btn:focus-visible {
-  background: color-mix(in srgb, var(--rtg-accent) 10%, transparent);
-  border-color: var(--rtg-accent);
-  color: var(--rtg-accent-hover);
+  background: #1f2228;
+  border-color: #8f8c85;
+  color: var(--rtg-text-heading);
   text-decoration: none;
 }
 .rtg-write-review-btn:focus-visible {
@@ -1661,7 +1680,7 @@ color: #15130e;
     display: none;
   }
   .rtg-write-review-btn {
-    width: 34px;
+    width: 40px;
     padding: 0;
     justify-content: center;
   }
@@ -1677,7 +1696,7 @@ color: #15130e;
   position: relative;
   background: none;
   border: none;
-  color: #a19e97;
+  color: #a6a39c;
   font-size: 14px;
   cursor: pointer;
   padding: 2px;
@@ -1883,7 +1902,7 @@ color: #15130e;
 .tire-card-brand {
   font-size: 13px;
   font-weight: 600;
-  color: var(--rtg-accent);
+  color: var(--rtg-text-muted);
 line-height: 1.1;
   margin-bottom: -8px;
 }
@@ -2075,7 +2094,7 @@ line-height: 1.1;
   color: #a6a39c;
 }
 .tire-card-fitment.is-third-party .tire-card-fitment-icon {
-  color: #a78bfa;
+  color: #8f8c85;
 }
 .tire-card-fitment-text {
   flex: 1;
@@ -2324,14 +2343,18 @@ line-height: 1.1;
   border: none;
   cursor: pointer;
 }
+/* Outline on the cards, so a grid of them isn't a wall of gold. The
+   tire page keeps the one gold button. */
 .tire-card-cta-primary {
-  background: var(--rtg-accent);
-  color: #15130e;
+  background: transparent;
+  border: 1px solid #4e525a;
+  color: var(--rtg-text-heading);
 }
 .tire-card-cta-primary:hover {
-  background: var(--rtg-accent-hover);
+  background: #1f2228;
+  border-color: #8f8c85;
   text-decoration: none;
-  color: #15130e;
+  color: var(--rtg-text-heading);
 }
 .tire-card-cta-disabled {
   background-color: var(--rtg-bg-primary);
@@ -2721,7 +2744,7 @@ color: var(--rtg-text-muted);
   background: var(--rtg-border);
 }
 .wheel-section-heading.is-third-party {
-  color: #a78bfa;
+  color: #8f8c85;
 }
 .wheel-card-grid + .wheel-section-heading {
   margin-top: 18px;
@@ -2738,9 +2761,9 @@ color: var(--rtg-text-muted);
   font-weight: 700;
 padding: 3px 8px;
   border-radius: 6px;
-  color: #a78bfa;
-  background: color-mix(in srgb, #a78bfa 18%, var(--rtg-bg-deep));
-  border: 1px solid color-mix(in srgb, #a78bfa 45%, transparent);
+  color: #8f8c85;
+  background: color-mix(in srgb, #8f8c85 18%, var(--rtg-bg-deep));
+  border: 1px solid color-mix(in srgb, #8f8c85 45%, transparent);
 }
 .wheel-card-note {
   margin: 2px 0 0;
@@ -2848,15 +2871,17 @@ padding: 3px 8px;
   font-weight: 600;
 }
 .rating-count-sep {
-  color: var(--rtg-text-muted, #a19e97);
+  color: var(--rtg-text-muted, #a6a39c);
 }
 .rating-review-count {
   background: none;
   border: none;
-  padding: 0;
+  /* 40px tap area without moving the line. */
+  padding: 13px 4px;
+  margin: -13px -4px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--rtg-text-muted, #a19e97);
+  color: var(--rtg-text-muted, #a6a39c);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
@@ -3178,7 +3203,7 @@ a.rtg-review-card-title-link:hover {
 .rtg-save-toast-text { flex: 1; }
 .rtg-save-toast-link { font-weight: 600; color: var(--rtg-accent, #fba919); text-decoration: none; white-space: nowrap; }
 .rtg-save-toast-link:hover { color: var(--rtg-accent-hover, #ffbe4a); text-decoration: underline; }
-.rtg-save-dialog-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rtg-text-muted, #a19e97); }
+.rtg-save-dialog-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rtg-text-muted, #a6a39c); }
 @media (max-width: 600px) {
   .rtg-save-toast { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; transform: translateY(16px); }
   .rtg-save-toast.is-visible { transform: translateY(0); }

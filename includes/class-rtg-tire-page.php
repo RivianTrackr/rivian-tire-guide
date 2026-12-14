@@ -182,7 +182,7 @@ class RTG_Tire_Page {
         $GLOBALS['rtg_tire_page_tire'] = $tire;
 
         RTG_Theme_Render::render( array(
-            'title'       => $heading . ' — Rivian Tire Guide',
+            'title'       => $heading . ' | Rivian Tire Guide',
             'slug'        => $tire['slug'] ?? $tire['tire_id'],
             'canonical'   => $canonical,
             'description' => $description,
@@ -249,7 +249,7 @@ class RTG_Tire_Page {
             $video = array(
                 '@context'     => 'https://schema.org',
                 '@type'        => 'VideoObject',
-                'name'         => $heading . ' — Official Review',
+                'name'         => $heading . ' official review',
                 'description'  => 'Video review of the ' . $heading . ' tire for Rivian vehicles.',
                 'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $yt_id . '/hqdefault.jpg',
                 'contentUrl'   => esc_url_raw( $tire['review_link'] ),
