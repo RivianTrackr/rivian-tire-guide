@@ -102,11 +102,10 @@ if ( ! empty( $guide_pages ) ) {
         <div class="rv-seg" id="rvVehicleSwitch" role="radiogroup" aria-label="Your Rivian"></div>
       </div>
       <div class="rv-popular" id="rvPopular"></div>
-      <div class="rv-welcome" id="rvWelcome" hidden>
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      <p class="rv-welcome" id="rvWelcome" hidden>
         <span id="rvWelcomeText"></span>
-        <button type="button" class="rv-link-btn" id="rvWelcomeClear">Not you? Clear</button>
-      </div>
+        <button type="button" class="rv-link-btn" id="rvWelcomeClear">Clear</button>
+      </p>
     </div>
 
     <!-- Selected tire display -->

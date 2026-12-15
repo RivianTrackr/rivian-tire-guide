@@ -4,6 +4,13 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.21.0] - 2026-12-15
+
+### Changed
+- **Tire cards show two kinds of chip.** A card keeps "Fits R1"/"Fits R2" and the season (category). The 3PMS chip and the free-form tags moved off the card; the tire page still shows them.
+- **No "new" dot on Changelog.** The footer's Changelog link is plain text now. Opening it still records the latest release as seen.
+- **Quieter remembered-guest line on the review form.** "Welcome back, Name. Your name and email are remembered…" in a dashed box is now one muted line, "Saved from last time: Name", with a Clear link.
+
 ## [2.20.0] - 2026-12-14
 
 ### Changed
