@@ -118,7 +118,7 @@
   outline: none;
   background: #1f2228;
   border-color: var(--rtg-accent);
-  box-shadow: 0 0 0 2px var(--rtg-accent);
+  box-shadow: 0 0 0 2px var(--rtg-focus, var(--rtc-focus, #fba919));
 }
 .rv-dropdown {
   display: none;
@@ -341,7 +341,7 @@ margin-bottom: 2px;
 }
 .rv-star.hovered .star-fill { opacity: 1; }
 .rv-star:hover { transform: scale(1.15); }
-.rv-star:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.rv-star:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .rv-star-text {
   display: block;
   margin-top: 8px;
@@ -397,7 +397,7 @@ margin-bottom: 2px;
   outline: none;
   background: #1f2228;
   border-color: var(--rtg-accent);
-  box-shadow: 0 0 0 2px var(--rtg-accent);
+  box-shadow: 0 0 0 2px var(--rtg-focus, var(--rtc-focus, #fba919));
 }
 .rtg-embed.rv-root input.rv-input.is-invalid,
 .rtg-embed.rv-root textarea.rv-textarea.is-invalid { border-color: var(--rv-danger); }
@@ -474,7 +474,7 @@ margin-bottom: 2px;
 .rv-link-btn:focus-visible,
 .rv-tire-change button:focus-visible,
 .rv-guest-under a:focus-visible,
-.rv-breadcrumb a:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; border-radius: 4px; }
+.rv-breadcrumb a:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; border-radius: 4px; }
 
 /* Success state: the guide's empty-state shape, in the success color. */
 .rv-success {
@@ -538,7 +538,7 @@ margin-bottom: 2px;
 .rv-seg-btn:hover { color: var(--rtg-text-heading); background: rgba(255, 255, 255, 0.05); }
 .rv-seg-btn.is-active { background: var(--rtg-accent); color: #15130e; }
 .rv-seg-btn.is-active:hover { background: var(--rtg-accent-hover); }
-.rv-seg-btn:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.rv-seg-btn:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .rv-seg-full { width: 100%; }
 .rv-seg-full .rv-seg-btn { flex: 1; text-align: center; padding-inline: 8px; }
 /* The most-reviewed tires for the chosen Rivian: the tire page's card,
@@ -548,7 +548,7 @@ margin-bottom: 2px;
 .rv-popular:empty { display: none; }
 .rv-popular-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--rtg-bg-card); border: 1px solid var(--rtg-border); border-radius: 12px; cursor: pointer; text-align: left; font-family: inherit; color: inherit; transition: border-color 0.15s ease; min-height: 86px; }
 .rv-popular-item:hover { border-color: color-mix(in srgb, var(--rtg-accent) 35%, var(--rtg-border)); }
-.rv-popular-item:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.rv-popular-item:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .rv-popular-item:active { transform: scale(0.99); }
 .rv-popular-thumb { width: 56px; height: 56px; flex-shrink: 0; background: #e4e1db; border: 1px solid var(--rtg-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .rv-popular-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -617,7 +617,7 @@ margin-bottom: 2px;
 .rv-axis-star.hovered { color: var(--rtg-star-filled); }
 .rv-axis-star.hovered .star-fill { opacity: 1; }
 .rv-axis-star:hover { transform: scale(1.15); }
-.rv-axis-star:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.rv-axis-star:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 
 /* The guide's small toggle. */
 .rv-owner { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--rtg-bg-deep); border: 1px solid var(--rtg-border); border-radius: 10px; cursor: pointer; }
@@ -628,7 +628,7 @@ margin-bottom: 2px;
 .rv-toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); transition: transform 0.2s ease; }
 .rv-toggle input:checked + .rv-toggle-track { background: var(--rv-success); }
 .rv-toggle input:checked + .rv-toggle-track .rv-toggle-knob { transform: translateX(20px); }
-.rv-toggle input:focus-visible + .rv-toggle-track { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.rv-toggle input:focus-visible + .rv-toggle-track { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .rv-owner-text { display: flex; flex-direction: column; gap: 2px; }
 .rv-owner-title { font-size: 14px; font-weight: 600; color: var(--rtg-text-primary); display: inline-flex; align-items: center; gap: 6px; }
 .rv-owner-title i { color: var(--rtg-star-user); font-size: 13px; }

@@ -13,6 +13,8 @@ html[data-rt-theme="light"] {
     --rtg-text-muted: var(--rtc-text-2, #53565c);
     --rtg-text-heading: var(--rtc-heading, #121316);
     --rtg-border: var(--rtc-line, #e3e0d9);
+    --rtg-control: var(--rtc-control-line, #8a857b);
+    --rtg-focus: var(--rtc-focus, #8a5800);
     --rtg-star-filled: #fba919;
     --rtg-star-user: #4ade80;
     --rtg-star-empty: #d9d5cd;
@@ -37,15 +39,15 @@ html[data-rt-theme="light"] .search-input::placeholder {
 html[data-rt-theme="light"] .search-input:focus {
     outline: none !important;
     background-color: #eeece7 !important;
-    box-shadow: 0 0 0 2px var(--rtg-accent) !important;
+    box-shadow: 0 0 0 2px var(--rtg-focus) !important;
     border-color: var(--rtg-accent) !important
 }
 html[data-rt-theme="light"][data-rt-theme="light"] .search-container .search-input {
     background-color: #eeece7 !important;
-    border: 1px solid #e3e0d9 !important
+    border: 1px solid var(--rtg-control) !important
 }
 html[data-rt-theme="light"][data-rt-theme="light"] .search-container .search-input:focus {
-    border-color: var(--rtg-accent) !important
+    border-color: var(--rtg-focus) !important
 }
 html[data-rt-theme="light"][data-rt-theme="light"] .tire-card .tire-card-image,
 html[data-rt-theme="light"][data-rt-theme="light"] .tire-card .tire-card-image:has(.rtg-img-loaded) {
@@ -210,14 +212,14 @@ html[data-rt-theme="light"] .rtg-fpop-done:hover {
     background: var(--rtg-accent-hover)
 }
 html[data-rt-theme="light"] .rtg-fselect {
-    border: 1px solid var(--rtg-border);
+    border: 1px solid var(--rtg-control);
     background-color: var(--rtg-bg-input);
     color: var(--rtg-text-primary)
 }
 html[data-rt-theme="light"] .rtg-fselect:focus {
     outline: none;
-    border-color: var(--rtg-accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rtg-accent) 25%, transparent)
+    border-color: var(--rtg-focus);
+    box-shadow: 0 0 0 2px var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-fselect option,
 html[data-rt-theme="light"] .rtg-fselect optgroup {
@@ -389,7 +391,7 @@ html[data-rt-theme="light"] .rtg-adv-notes:focus-visible,
 html[data-rt-theme="light"] .rtg-adv-seg-btn:focus-visible,
 html[data-rt-theme="light"] .rtg-adv-chip:focus-visible,
 html[data-rt-theme="light"] .rtg-adv-action:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-adv-chip {
     color: var(--rtg-text-primary);
@@ -586,7 +588,7 @@ html[data-rt-theme="light"] .rtg-whats-new-link:focus {
     outline: none
 }
 html[data-rt-theme="light"] .rtg-whats-new-link:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-write-review-btn {
     color: var(--rtg-text-heading);
@@ -602,7 +604,7 @@ html[data-rt-theme="light"] .rtg-write-review-btn:focus-visible {
     text-decoration: none
 }
 html[data-rt-theme="light"] .rtg-write-review-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-write-review-btn i {
     color: inherit
@@ -638,7 +640,7 @@ html[data-rt-theme="light"] .rtg-filter-tally {
     color: var(--rtg-text-muted)
 }
 html[data-rt-theme="light"] .rtg-sort {
-    border: 1px solid var(--rtg-border);
+    border: 1px solid var(--rtg-control);
     background: transparent;
     color: var(--rtg-text-primary)
 }
@@ -1117,7 +1119,7 @@ html[data-rt-theme="light"] .rtg-review-rating-only {
     color: var(--rtg-text-muted, #686b71)
 }
 html[data-rt-theme="light"] .info-tooltip-trigger:focus {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-save-toast {
     background: var(--rtg-bg-card, #ffffff);
@@ -1161,7 +1163,7 @@ html[data-rt-theme="light"] .info-tooltip-trigger:focus-visible {
     background-color: color-mix(in srgb, var(--rtg-accent, #fba919) 10%, transparent)
 }
 html[data-rt-theme="light"] .info-tooltip-trigger:focus-visible {
-    outline: 2px solid var(--rtg-accent, #fba919)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .tire-card-image {
     background: linear-gradient(135deg, #e4e1db 25%, #dcd9d2 50%, #e4e1db 75%)
@@ -1188,13 +1190,13 @@ html[data-rt-theme="light"] .rtg-skeleton-shimmer {
     }
 }
 html[data-rt-theme="light"] .info-tooltip-trigger:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .star:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-review-star:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .rtg-fselect:focus-visible,
 html[data-rt-theme="light"] .search-input:focus-visible,
@@ -1203,10 +1205,10 @@ html[data-rt-theme="light"] .rtg-fchip:focus-visible,
 html[data-rt-theme="light"] .rtg-fopt:focus-visible,
 html[data-rt-theme="light"] .rtg-fpreset:focus-visible,
 html[data-rt-theme="light"] .rtg-clear-filters-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .compare-bar-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .tire-card-cta:focus-visible,
 html[data-rt-theme="light"] .tire-card-details-link:focus-visible,
@@ -1216,14 +1218,14 @@ html[data-rt-theme="light"] .tire-card-model-link:focus-visible,
 html[data-rt-theme="light"] .tire-card-tool-share:focus-visible,
 html[data-rt-theme="light"] .info-tooltip-trigger:focus-visible,
 html[data-rt-theme="light"] .tire-card-tool-compare input:focus-visible + .tire-card-tool-icon {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .no-results-suggestion-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 html[data-rt-theme="light"] .review-action-link:focus-visible,
 html[data-rt-theme="light"] .rating-review-count:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus)
 }
 /* frontend/css/rtg-dialog.css */
 html[data-rt-theme="light"] .rtg-dialog-overlay {
@@ -1288,7 +1290,7 @@ html[data-rt-theme="light"] .rtg-dialog-btn-primary:hover {
 }
 html[data-rt-theme="light"] .rtg-dialog-close:focus-visible,
 html[data-rt-theme="light"] .rtg-dialog-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent, #fba919)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rtg-dialog-overlay--lightbox {
     background: rgba(0, 0, 0, 0.75)
@@ -1369,7 +1371,7 @@ html[data-rt-theme="light"] .st-cta {
     text-decoration: none
 }
 html[data-rt-theme="light"] .st-cta:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .st-root .st-cta-primary {
     background: var(--rtg-accent);
@@ -1476,7 +1478,7 @@ html[data-rt-theme="light"] .st-remove:hover {
     background: color-mix(in srgb, var(--rtg-text-muted) 10%, transparent)
 }
 html[data-rt-theme="light"] .st-remove:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .st-skeleton {
     background: var(--rtg-bg-card);
@@ -1567,7 +1569,7 @@ html[data-rt-theme="light"] .rtg-embed.rv-root input.rv-search:focus {
     outline: none;
     background: #eeece7;
     border-color: var(--rtg-accent);
-    box-shadow: 0 0 0 2px var(--rtg-accent)
+    box-shadow: 0 0 0 2px var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-dropdown {
     background: var(--rtg-bg-card);
@@ -1660,7 +1662,7 @@ html[data-rt-theme="light"] .rv-stars-select.has-rating .rv-star.hovered {
     color: var(--rtg-star-user)
 }
 html[data-rt-theme="light"] .rv-star:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-star-text {
     color: var(--rtg-text-light)
@@ -1691,7 +1693,7 @@ html[data-rt-theme="light"] .rtg-embed.rv-root textarea.rv-textarea:focus {
     outline: none;
     background: #eeece7;
     border-color: var(--rtg-accent);
-    box-shadow: 0 0 0 2px var(--rtg-accent)
+    box-shadow: 0 0 0 2px var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rtg-embed.rv-root input.rv-input.is-invalid,
 html[data-rt-theme="light"] .rtg-embed.rv-root textarea.rv-textarea.is-invalid {
@@ -1741,7 +1743,7 @@ html[data-rt-theme="light"] .rv-link-btn:focus-visible,
 html[data-rt-theme="light"] .rv-tire-change button:focus-visible,
 html[data-rt-theme="light"] .rv-guest-under a:focus-visible,
 html[data-rt-theme="light"] .rv-breadcrumb a:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-success {
     background: var(--rtg-bg-card);
@@ -1808,7 +1810,7 @@ html[data-rt-theme="light"] .rv-seg-btn.is-active:hover {
     background: var(--rtg-accent-hover)
 }
 html[data-rt-theme="light"] .rv-seg-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-popular-item {
     background: var(--rtg-bg-card);
@@ -1819,7 +1821,7 @@ html[data-rt-theme="light"] .rv-popular-item:hover {
     border-color: color-mix(in srgb, var(--rtg-accent) 35%, var(--rtg-border))
 }
 html[data-rt-theme="light"] .rv-popular-item:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-popular-thumb {
     background: #e4e1db;
@@ -1926,7 +1928,7 @@ html[data-rt-theme="light"] .rv-axis-star.hovered {
     color: var(--rtg-star-filled)
 }
 html[data-rt-theme="light"] .rv-axis-star:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-owner {
     background: var(--rtg-bg-deep);
@@ -1946,7 +1948,7 @@ html[data-rt-theme="light"] .rv-toggle input:checked + .rv-toggle-track {
     background: var(--rv-success)
 }
 html[data-rt-theme="light"] .rv-toggle input:focus-visible + .rv-toggle-track {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .rv-owner-title {
     color: var(--rtg-text-primary)
@@ -2023,7 +2025,7 @@ html[data-rt-theme="light"] .ur-cta {
     text-decoration: none
 }
 html[data-rt-theme="light"] .ur-cta:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .ur-root .ur-cta-primary {
     background: var(--rtg-accent);
@@ -2085,7 +2087,7 @@ html[data-rt-theme="light"] a.ur-review-tire:hover .ur-review-tire-go {
     color: #8a5800
 }
 html[data-rt-theme="light"] a.ur-review-tire:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919))
 }
 html[data-rt-theme="light"] .ur-star {
     color: var(--rtg-star-empty-visible)
@@ -2196,7 +2198,7 @@ html[data-rt-theme="light"] .cmp-btn:hover {
     border-color: color-mix(in srgb, var(--rtg-accent) 45%, var(--rtg-border))
 }
 html[data-rt-theme="light"] .cmp-btn:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .cmp-btn-primary {
     background: var(--rtg-accent);
@@ -2270,7 +2272,7 @@ html[data-rt-theme="light"] .cmp-tire-remove:hover {
     border-color: #ee383a
 }
 html[data-rt-theme="light"] .cmp-tire-remove:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .cmp-price-unit {
     color: var(--rtg-text-muted)
@@ -2349,7 +2351,7 @@ html[data-rt-theme="light"] .cmp-section-header:hover {
     background: #eeece7
 }
 html[data-rt-theme="light"] .cmp-section-header:focus-visible {
-    outline: 2px solid var(--rtg-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .cmp-section-title {
     color: var(--rtg-text-heading)
@@ -2595,7 +2597,7 @@ html[data-rt-theme="light"] .rtg-tp .info-tooltip-trigger:hover {
     color: #8a5800
 }
 html[data-rt-theme="light"] .rtg-tp .info-tooltip-trigger:focus-visible {
-    outline: 2px solid var(--rtg-tp-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .rtg-tp .rtg-tp-stat-value {
     color: var(--rtg-tp-heading)
@@ -2625,7 +2627,7 @@ html[data-rt-theme="light"] .rtg-tp .rtg-tp-cta {
     text-decoration: none
 }
 html[data-rt-theme="light"] .rtg-tp .rtg-tp-cta:focus-visible {
-    outline: 2px solid var(--rtg-tp-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .rtg-tp .rtg-tp-cta-primary {
     background: var(--rtg-tp-accent);
@@ -2796,13 +2798,13 @@ html[data-rt-theme="light"] .rtg-tp .rtg-tp-sort-btn.is-active:hover {
     background: var(--rtg-tp-accent-hover)
 }
 html[data-rt-theme="light"] .rtg-tp .rtg-tp-sort-btn:focus-visible {
-    outline: 2px solid var(--rtg-tp-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .rtg-tp button.rtg-tp-chip:not([disabled]):hover {
     border-color: color-mix(in srgb, var(--rtg-tp-accent) 55%, transparent)
 }
 html[data-rt-theme="light"] .rtg-tp button.rtg-tp-chip:focus-visible {
-    outline: 2px solid var(--rtg-tp-accent)
+    outline: 2px solid var(--rtc-focus, #fba919)
 }
 html[data-rt-theme="light"] .rtg-tp .rtg-tp-chip.is-active {
     background: color-mix(in srgb, var(--rtg-tp-accent) 22%, var(--rtg-tp-deep));

@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [2.21.1] - 2026-12-15
 
 ### Changed
+- **Clearer fields and focus.** The search field (light mode), filter selects and Sort use the site's control border (`--rtc-control-line`, 3:1 in both modes) through a new `--rtg-control`, and focus rings and field focus use `--rtg-focus` (`--rtc-focus`: brass in light, gold in dark) across the guide, reviews, saved tires, compare and the tire page. `tools/build-light.mjs` maps `#6b6f77` to `#8a857b`.
 - **Colors from the site.** The `:root` tokens in `rivian-tires.css` read the site's `--rtc-*` tokens with the dark value as fallback; `tools/build-light.mjs` already swaps hex inside `var()`, so `rtg-light.css` gets `var(--rtc-*, light)`. Tokens with no site match (input, deep, stars) keep literal values. The admin color settings' inline block still overrides when saved.
 - **Help me choose** is 42px tall with an 8px radius and 15px/600 text, the site's button.
 - **Tap areas.** The R1/R2 switch buttons get a 40px tap area (an `::after` ring over the 32px pill; the look is unchanged).
