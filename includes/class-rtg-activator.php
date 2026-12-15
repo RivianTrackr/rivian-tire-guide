@@ -9,7 +9,7 @@ class RTG_Activator {
      * Current database schema version.
      * Increment this whenever a migration is added.
      */
-    const DB_VERSION = 32;
+    const DB_VERSION = 33;
 
     public static function activate() {
         self::create_tables();
@@ -284,6 +284,7 @@ class RTG_Activator {
             30 => 'migrate_30_add_tire_stock',
             31 => 'migrate_31_create_saved_tires_table',
             32 => 'migrate_32_add_discontinued',
+            33 => 'migrate_33_drop_default_theme_colors',
         );
 
         foreach ( $migrations as $version => $method ) {
@@ -292,6 +293,75 @@ class RTG_Activator {
                 update_option( 'rtg_db_version', $version );
             }
         }
+    }
+
+
+    /**
+     * The guide's own dark colors, the fallbacks in rivian-tires.css. A saved
+     * theme color is printed inline on :root and wins in both modes, so only
+     * colors that differ from these are kept.
+     */
+    public static function default_theme_colors() {
+        return array(
+            'accent'       => '#fba919',
+            'accent_hover' => '#ffbe4a',
+            'bg_primary'   => '#16191e',
+            'bg_card'      => '#16191e',
+            'bg_input'     => '#3a3e45',
+            'bg_deep'      => '#121418',
+            'text_primary' => '#ece9e4',
+            'text_light'   => '#f6f4f0',
+            'text_muted'   => '#a6a39c',
+            'text_heading' => '#f6f4f0',
+            'border'       => '#3a3e45',
+            'star_filled'  => '#fba919',
+            'star_user'    => '#4ade80',
+            'star_empty'   => '#2c2f34',
+        );
+    }
+
+    /**
+     * Keep only the theme colors someone actually changed.
+     *
+     * @param array $colors Saved colors, key => hex.
+     * @param array $also   Extra values per key to treat as default.
+     * @return array
+     */
+    public static function custom_theme_colors( $colors, $also = array() ) {
+        $defaults = self::default_theme_colors();
+        $out      = array();
+        foreach ( (array) $colors as $key => $hex ) {
+            if ( ! isset( $defaults[ $key ] ) || ! is_string( $hex ) ) {
+                continue;
+            }
+            $hex = strtolower( $hex );
+            if ( $hex === $defaults[ $key ] || ( isset( $also[ $key ] ) && $hex === $also[ $key ] ) ) {
+                continue;
+            }
+            $out[ $key ] = $hex;
+        }
+        return $out;
+    }
+
+    /**
+     * Migration 33: drop saved theme colors that are only the defaults. The
+     * Settings page used to save all 14 swatches, which pinned the dark colors
+     * inline and kept the guide from following the site's light and dark
+     * tokens. The old form defaults count as defaults too.
+     */
+    private static function migrate_33_drop_default_theme_colors() {
+        $settings = get_option( 'rtg_settings', array() );
+        if ( ! is_array( $settings ) || empty( $settings['theme_colors'] ) ) {
+            return;
+        }
+        $old_form_defaults = array(
+            'accent_hover' => '#fba919',
+            'text_light'   => '#ece9e4',
+            'text_muted'   => '#ece9e4',
+            'text_heading' => '#ece9e4',
+        );
+        $settings['theme_colors'] = self::custom_theme_colors( $settings['theme_colors'], $old_form_defaults );
+        update_option( 'rtg_settings', $settings );
     }
 
     // --- Individual migrations ---

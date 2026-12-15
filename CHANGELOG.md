@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.21.2] - 2026-12-15
+
+### Changed
+- **Theme colors only save what you change.** The Settings page saved all 14 swatches, so the inline `:root` block pinned the dark colors in both modes and the guide stopped following the site's `--rtc-*` tokens. `RTG_Activator::default_theme_colors()` now holds the CSS fallbacks, the form shows them, and `save_settings_from_post()` keeps only colors that differ (`custom_theme_colors()`). Migration 33 (DB version 33) drops saved colors equal to the defaults or the old form defaults; on riviantrackr.com every saved color was a default, so the block goes away. In dark mode muted text is muted again (it was pinned to `#ece9e4`).
+- **Admin table headers in sentence case.** `.rtg-table thead th` drops the uppercase and tracking.
+
 ## [2.21.1] - 2026-12-15
 
 ### Changed

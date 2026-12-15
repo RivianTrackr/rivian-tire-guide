@@ -1737,8 +1737,6 @@ a.rtg-stat-card:focus {
     font-size: 12px;
     font-weight: 600;
     color: var(--rtg-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     text-align: left;
     white-space: nowrap;
     border: none;
