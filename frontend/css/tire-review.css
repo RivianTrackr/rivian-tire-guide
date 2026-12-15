@@ -560,11 +560,8 @@ margin-bottom: 2px;
 .rv-popular-cta i { font-size: 11px; transition: transform 0.15s ease; }
 .rv-popular-item:hover .rv-popular-name { color: var(--rtg-accent); }
 .rv-popular-item:hover .rv-popular-cta i { transform: translateX(2px); }
-.rv-welcome { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; background: var(--rtg-bg-card); border: 1px dashed var(--rtg-border); border-radius: 10px; font-size: 13px; color: var(--rtg-text-muted); }
+.rv-welcome { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 0; font-size: 13px; color: var(--rtg-text-muted); }
 .rv-welcome[hidden] { display: none; }
-.rv-welcome i { color: var(--rtg-text-muted); }
-.rv-welcome span { flex: 1; }
-.rv-welcome strong { color: var(--rtg-text-primary); font-weight: 600; }
 
 /* The guide's chips. */
 .rv-tire-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
