@@ -105,7 +105,7 @@
 }
 .ur-cta i { font-size: 13px; }
 .ur-cta:active { transform: scale(0.97); }
-.ur-cta:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.ur-cta:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .ur-cta[hidden] { display: none; }
 /* Scoped under .ur-root so a button that is a link keeps its own color
    over the page's link color. */
@@ -173,7 +173,7 @@ color: var(--rtg-accent);
 .ur-review-tire-go { flex: 0 0 auto; color: var(--rtg-text-muted); font-size: 13px; transition: color 0.15s ease, transform 0.15s ease; }
 a.ur-review-tire:hover .ur-review-tire-name { color: var(--rtg-accent); }
 a.ur-review-tire:hover .ur-review-tire-go { color: var(--rtg-accent); transform: translateX(2px); }
-a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 4px; border-radius: 8px; }
+a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 4px; border-radius: 8px; }
 
 /* Stars and the month, like the head of a review on the tire page. */
 .ur-review-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
@@ -189,7 +189,7 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   padding: 5px 9px;
@@ -231,12 +231,11 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
 /* --- Empty states: the guide's, centered with a large muted icon --- */
 .ur-empty {
   text-align: center;
-  padding: 60px 16px;
+  padding: 28px 20px;
   border: 1px dashed var(--rtg-border);
   border-radius: 12px;
 }
-.ur-empty-icon { font-size: 48px; color: var(--rtg-text-muted); opacity: 0.5; margin: 0 0 16px; line-height: 1; }
-.ur-empty-heading { font-size: 20px; font-weight: 700; color: var(--rtg-text-heading); margin: 0 0 8px; }
+.ur-empty-heading { font-size: 16px; font-weight: 600; color: var(--rtg-text-heading); margin: 0 0 6px; }
 .ur-empty-text { font-size: 14px; color: var(--rtg-text-muted); line-height: 1.6; max-width: 500px; margin: 0 auto; }
 .ur-empty .ur-cta { margin-top: 20px; }
 
@@ -254,7 +253,6 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
   .ur-head .ur-cta { width: 100%; }
   .ur-review { padding: 14px; }
   .ur-review-tire-img { flex-basis: 48px; width: 48px; height: 48px; }
-  .ur-empty { padding: 40px 12px; }
   .ur-empty .ur-cta { width: 100%; }
 }
 

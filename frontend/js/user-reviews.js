@@ -306,10 +306,6 @@
     listEl.innerHTML = "";
     var empty = document.createElement('div');
     empty.className = 'ur-empty';
-    var ic = document.createElement('div');
-    ic.className = 'ur-empty-icon';
-    ic.appendChild(icon(opts.icon || 'comment'));
-    empty.appendChild(ic);
     var heading = document.createElement('div');
     heading.className = 'ur-empty-heading';
     heading.textContent = opts.heading;

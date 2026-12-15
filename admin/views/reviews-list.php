@@ -98,19 +98,19 @@ $status_badge = function ( $status ) {
     <div class="rtg-stats-grid">
         <div class="rtg-stat-card">
             <div class="rtg-stat-value"><?php echo intval( $summary['total'] ?? 0 ); ?></div>
-            <div class="rtg-stat-label">Total Reviews</div>
+            <div class="rtg-stat-label">Total reviews</div>
         </div>
         <div class="rtg-stat-card">
             <div class="rtg-stat-value"><?php echo esc_html( $summary['avg_rating'] ?? '0' ); ?></div>
-            <div class="rtg-stat-label">Avg Rating</div>
+            <div class="rtg-stat-label">Avg rating</div>
         </div>
         <div class="rtg-stat-card">
             <div class="rtg-stat-value"><?php echo intval( $summary['tires_rated'] ?? 0 ); ?></div>
-            <div class="rtg-stat-label">Tires Reviewed</div>
+            <div class="rtg-stat-label">Tires reviewed</div>
         </div>
         <div class="rtg-stat-card">
             <div class="rtg-stat-value"><?php echo intval( $summary['unique_users'] ?? 0 ); ?></div>
-            <div class="rtg-stat-label">Unique Reviewers</div>
+            <div class="rtg-stat-label">Unique reviewers</div>
         </div>
     </div>
 

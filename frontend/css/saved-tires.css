@@ -68,7 +68,7 @@
 }
 .st-cta i { font-size: 13px; }
 .st-cta:active { transform: scale(0.97); }
-.st-cta:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.st-cta:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 .st-root .st-cta-primary { background: var(--rtg-accent); color: #15130e; border: 1px solid var(--rtg-accent); }
 .st-root .st-cta-primary:hover { background: var(--rtg-accent-hover); border-color: var(--rtg-accent-hover); color: #15130e; }
 .st-root .st-cta-secondary { background: transparent; color: var(--rtg-text-primary); border: 1px solid var(--rtg-border); }
@@ -140,7 +140,7 @@
 }
 .st-remove i { color: var(--rtg-accent); font-size: 12px; }
 .st-remove:hover { color: var(--rtg-text-primary); background: color-mix(in srgb, var(--rtg-text-muted) 10%, transparent); }
-.st-remove:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+.st-remove:focus-visible { outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919)); outline-offset: 2px; }
 
 /* --- Loading --- */
 .st-skeleton { background: var(--rtg-bg-card); border: 1px solid var(--rtg-border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; gap: 16px; }
@@ -155,9 +155,8 @@
 @keyframes st-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* --- Empty states --- */
-.st-empty { text-align: center; padding: 60px 16px; border: 1px dashed var(--rtg-border); border-radius: 12px; }
-.st-empty-icon { font-size: 48px; color: var(--rtg-text-muted); opacity: 0.5; margin: 0 0 16px; line-height: 1; }
-.st-empty-heading { font-size: 20px; font-weight: 700; color: var(--rtg-text-heading); margin: 0 0 8px; }
+.st-empty { text-align: center; padding: 28px 20px; border: 1px dashed var(--rtg-border); border-radius: 12px; }
+.st-empty-heading { font-size: 16px; font-weight: 600; color: var(--rtg-text-heading); margin: 0 0 6px; }
 .st-empty-text { font-size: 14px; color: var(--rtg-text-muted); line-height: 1.6; max-width: 500px; margin: 0 auto; }
 .st-empty .st-cta { margin-top: 20px; }
 
@@ -176,7 +175,6 @@
   .st-tire { padding: 14px; }
   .st-tire-img { flex-basis: 56px; width: 56px; height: 56px; }
   .st-stat-value { font-size: 16px; }
-  .st-empty { padding: 40px 12px; }
   .st-empty .st-cta { width: 100%; }
 }
 

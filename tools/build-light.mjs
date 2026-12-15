@@ -28,6 +28,7 @@ const MAP = {
 	'2c2f34': { all: '#d9d5cd' },
 	'3a3e45': { bg: '#ffffff', border: '#e3e0d9', text: '#53565c' },
 	'4e525a': { bg: '#e3e0d9', border: '#cdc9c1', text: '#53565c' },
+	'6b6f77': { all: '#8a857b' },
 	'ece9e4': { all: '#1a1c20' },
 	'f6f4f0': { all: '#121316' },
 	'a6a39c': { all: '#53565c' },

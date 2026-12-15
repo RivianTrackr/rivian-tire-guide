@@ -297,9 +297,6 @@
     listEl.innerHTML = '';
     if (actionsEl) actionsEl.hidden = true;
     var empty = el('div', 'st-empty');
-    var ic = el('div', 'st-empty-icon');
-    ic.appendChild(icon(opts.icon || 'heart'));
-    empty.appendChild(ic);
     empty.appendChild(el('div', 'st-empty-heading', opts.heading));
     if (opts.text) empty.appendChild(el('p', 'st-empty-text', opts.text));
     if (opts.ctaHref) {

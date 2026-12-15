@@ -683,7 +683,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   /* A 40px tap area around the small icon. */
   .rtg-tp .info-tooltip-trigger::after { content: ''; position: absolute; inset: -12px; }
   .rtg-tp .info-tooltip-trigger:hover { color: var(--rtg-tp-accent); }
-  .rtg-tp .info-tooltip-trigger:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
+  .rtg-tp .info-tooltip-trigger:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
   .rtg-tp .rtg-tp-stat-value { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--rtg-tp-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .rtg-tp .rtg-tp-stat-meta { font-size: 12px; color: var(--rtg-tp-muted); margin-top: 2px; }
   .rtg-tp .rtg-tp-stat-note { font-size: 12px; color: var(--rtg-tp-muted); margin-top: 2px; }
@@ -704,7 +704,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   }
   .rtg-tp .rtg-tp-cta i { font-size: 13px; }
   .rtg-tp .rtg-tp-cta:active { transform: scale(0.97); }
-  .rtg-tp .rtg-tp-cta:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
+  .rtg-tp .rtg-tp-cta:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
   .rtg-tp .rtg-tp-cta-primary { background: var(--rtg-tp-accent); color: #15130e; border: 1px solid var(--rtg-tp-accent); }
   .rtg-tp .rtg-tp-cta-primary:hover { background: var(--rtg-tp-accent-hover); border-color: var(--rtg-tp-accent-hover); color: #15130e; }
   .rtg-tp .rtg-tp-cta-secondary { background: transparent; color: var(--rtg-tp-text); border: 1px solid var(--rtg-tp-border); }
@@ -783,7 +783,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp a.rtg-tp-review-author:hover { color: var(--rtg-tp-accent); text-decoration-color: var(--rtg-tp-accent); }
   .rtg-tp .rtg-tp-review-date { font-size: 12px; color: var(--rtg-tp-muted); font-family: var(--rtg-tp-mono); }
   .rtg-tp .rtg-tp-review-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
-  .rtg-tp .rtg-tp-review-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 20px; color: var(--rtg-tp-muted); background: var(--rtg-tp-deep); border: 1px solid var(--rtg-tp-divider); }
+  .rtg-tp .rtg-tp-review-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 20px; color: var(--rtg-tp-muted); background: var(--rtg-tp-deep); border: 1px solid var(--rtg-tp-divider); }
   .rtg-tp .rtg-tp-review-owner { color: var(--rtg-tp-text); background: color-mix(in srgb, #34d399 12%, var(--rtg-tp-deep)); border-color: color-mix(in srgb, #34d399 35%, transparent); }
   .rtg-tp .rtg-tp-review-owner i { color: #34d399; font-size: 11px; }
   .rtg-tp .rtg-tp-review-title { font-weight: 600; font-size: 14px; margin: 4px 0; }
@@ -797,7 +797,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp .rtg-tp-sort-btn:hover { color: var(--rtg-tp-heading); }
   .rtg-tp .rtg-tp-sort-btn.is-active { background: var(--rtg-tp-accent); color: #15130e; }
   .rtg-tp .rtg-tp-sort-btn.is-active:hover { background: var(--rtg-tp-accent-hover); }
-  .rtg-tp .rtg-tp-sort-btn:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
+  .rtg-tp .rtg-tp-sort-btn:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
   /* Star filter chips: the hero's chips, pressable, with a count. */
   .rtg-tp .rtg-tp-review-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   /* 30px chips, 40px tap area. */
@@ -805,7 +805,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp button.rtg-tp-chip::after { content: ''; position: absolute; inset: -5px 0; }
   .rtg-tp button.rtg-tp-chip { cursor: pointer; font-family: inherit; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
   .rtg-tp button.rtg-tp-chip:not([disabled]):hover { border-color: color-mix(in srgb, var(--rtg-tp-accent) 55%, transparent); }
-  .rtg-tp button.rtg-tp-chip:focus-visible { outline: 2px solid var(--rtg-tp-accent); outline-offset: 2px; }
+  .rtg-tp button.rtg-tp-chip:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
   .rtg-tp .rtg-tp-chip.is-active { background: color-mix(in srgb, var(--rtg-tp-accent) 22%, var(--rtg-tp-deep)); border-color: color-mix(in srgb, var(--rtg-tp-accent) 55%, transparent); color: var(--rtg-tp-heading); }
   .rtg-tp .rtg-tp-chip[disabled] { opacity: 0.5; cursor: not-allowed; background: var(--rtg-tp-deep); border-color: var(--rtg-tp-border); color: var(--rtg-tp-muted); }
   .rtg-tp .rtg-tp-chip-count { color: var(--rtg-tp-muted); font-weight: 500; }
@@ -862,7 +862,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     .rtg-tp .rtg-tp-buybar-price { display: flex; flex-direction: column; line-height: 1.15; }
     .rtg-tp .rtg-tp-buybar-price strong { font-size: 18px; font-weight: 700; color: var(--rtg-tp-heading); }
     .rtg-tp .rtg-tp-buybar-price strong span { font-size: 12px; font-weight: 600; color: var(--rtg-tp-muted); }
-    .rtg-tp .rtg-tp-buybar-price small { font-size: 11px; color: var(--rtg-tp-muted); }
+    .rtg-tp .rtg-tp-buybar-price small { font-size: 12px; color: var(--rtg-tp-muted); }
     .rtg-tp .rtg-tp-buybar .rtg-tp-cta { flex: 1; }
     .rtg-tp.has-buybar { padding-bottom: 76px; }
   }
