@@ -13,6 +13,8 @@
   --rtg-text-muted: var(--rtc-text-2, #a6a39c);
   --rtg-text-heading: var(--rtc-heading, #f6f4f0);
   --rtg-border: var(--rtc-line, #3a3e45);
+  --rtg-control: var(--rtc-control-line, #6b6f77);
+  --rtg-focus: var(--rtc-focus, #fba919);
   --rtg-star-filled: #fba919;
   --rtg-star-user: #4ade80;
   --rtg-star-empty: #2c2f34;
@@ -95,7 +97,7 @@
 .search-input:focus {
   outline: none !important;
   background-color: #1f2228 !important;
-  box-shadow: 0 0 0 2px var(--rtg-accent) !important;
+  box-shadow: 0 0 0 2px var(--rtg-focus) !important;
   border-color: var(--rtg-accent) !important;
 }
 
@@ -104,10 +106,10 @@
    extra class outranks rtg-light.css. */
 html[data-rt-theme="light"] .search-container .search-input {
   background-color: #eeece7 !important;
-  border: 1px solid #e3e0d9 !important;
+  border: 1px solid var(--rtg-control) !important;
 }
 html[data-rt-theme="light"] .search-container .search-input:focus {
-  border-color: var(--rtg-accent) !important;
+  border-color: var(--rtg-focus) !important;
 }
 html[data-rt-theme="light"] .tire-card .tire-card-image,
 html[data-rt-theme="light"] .tire-card .tire-card-image:has(.rtg-img-loaded) {
@@ -625,7 +627,7 @@ color: var(--rtg-text-heading);
   width: 100%;
   height: 44px;
   padding: 0 40px 0 12px;
-  border: 1px solid var(--rtg-border);
+  border: 1px solid var(--rtg-control);
   border-radius: 8px;
   background-color: var(--rtg-bg-input);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a19e97' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -641,8 +643,8 @@ color: var(--rtg-text-heading);
 }
 .rtg-fselect:focus {
   outline: none;
-  border-color: var(--rtg-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rtg-accent) 25%, transparent);
+  border-color: var(--rtg-focus);
+  box-shadow: 0 0 0 2px var(--rtg-focus);
 }
 /* The native popup. Windows Chrome and Edge paint it with the select's
    background but give optgroup labels the UA default (black, bold) unless
@@ -1107,7 +1109,7 @@ color: var(--rtg-text-muted);
 .rtg-adv-seg-btn:focus-visible,
 .rtg-adv-chip:focus-visible,
 .rtg-adv-action:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .rtg-adv-chips {
@@ -1615,7 +1617,7 @@ color: #15130e;
   outline: none;
 }
 .rtg-whats-new-link:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 
@@ -1647,7 +1649,7 @@ color: #15130e;
   text-decoration: none;
 }
 .rtg-write-review-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .rtg-write-review-btn i {
@@ -1775,7 +1777,7 @@ color: #15130e;
   gap: 8px;
   height: 40px;
   padding: 0 12px 0 14px;
-  border: 1px solid var(--rtg-border);
+  border: 1px solid var(--rtg-control);
   border-radius: 8px;
   background: transparent;
   color: var(--rtg-text-primary);
@@ -3086,7 +3088,7 @@ a.rtg-review-card-title-link:hover {
   }
 }
 .info-tooltip-trigger:focus {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 
@@ -3261,7 +3263,7 @@ a.rtg-review-card-title-link:hover {
   background-color: color-mix(in srgb, var(--rtg-accent, #fba919) 10%, transparent);
 }
 .info-tooltip-trigger:focus-visible {
-  outline: 2px solid var(--rtg-accent, #fba919);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 
@@ -3394,16 +3396,16 @@ a.rtg-review-card-title-link:hover {
 
 /* === Accessibility: Focus Styles === */
 .info-tooltip-trigger:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .star:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
   border-radius: 2px;
 }
 .rtg-review-star:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -3414,11 +3416,11 @@ a.rtg-review-card-title-link:hover {
 .rtg-fopt:focus-visible,
 .rtg-fpreset:focus-visible,
 .rtg-clear-filters-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .compare-bar-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .tire-card-cta:focus-visible,
@@ -3429,7 +3431,7 @@ a.rtg-review-card-title-link:hover {
 .tire-card-tool-share:focus-visible,
 .info-tooltip-trigger:focus-visible,
 .tire-card-tool-compare input:focus-visible + .tire-card-tool-icon {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 /* Reduced motion — remaining animated surfaces. !important also overrides
@@ -3451,12 +3453,12 @@ a.rtg-review-card-title-link:hover {
   }
 }
 .no-results-suggestion-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 .review-action-link:focus-visible,
 .rating-review-count:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 /* Screen reader only text (standard WP a11y pattern) */

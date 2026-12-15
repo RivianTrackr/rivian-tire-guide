@@ -113,7 +113,7 @@ $rtg_settings = get_option( 'rtg_settings', array() );
     .cmp-btn i { font-size: 13px; }
     .cmp-btn:hover { color: var(--rtg-accent); border-color: color-mix(in srgb, var(--rtg-accent) 45%, var(--rtg-border)); }
     .cmp-btn:active { transform: scale(0.97); }
-    .cmp-btn:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+    .cmp-btn:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
     .cmp-btn-primary {
       background: var(--rtg-accent);
       border-color: var(--rtg-accent);
@@ -258,7 +258,7 @@ margin-bottom: 2px;
     .cmp-tire-remove:hover { color: #fff; background: #ee383a; border-color: #ee383a; }
     /* 28px circle, 40px tap area. */
     .cmp-tire-remove::after { content: ""; position: absolute; inset: -6px; }
-    .cmp-tire-remove:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
+    .cmp-tire-remove:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: 2px; }
 
     /* --- Value notes: set price, freshness, fitment --- */
     .cmp-price-unit { font-size: 12px; color: var(--rtg-text-muted); font-weight: 600; }
@@ -365,7 +365,7 @@ margin-bottom: 2px;
       user-select: none;
     }
     .cmp-section-header:hover { background: #1f2228; }
-    .cmp-section-header:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: -2px; }
+    .cmp-section-header:focus-visible { outline: 2px solid var(--rtc-focus, #fba919); outline-offset: -2px; }
     .cmp-section-title {
       font-size: 15px;
       font-weight: 600;
