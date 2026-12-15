@@ -609,7 +609,7 @@ function renderEmptyState(message) {
   const container = document.getElementById("comparisonContent");
   const guideUrl = settings().guideUrl || '';
   container.innerHTML =
-    '<div class="cmp-empty"><div class="cmp-empty-icon">' + rtgIcon('scale-balanced', 48) + '</div>' +
+    '<div class="cmp-empty">' +
     '<div class="cmp-empty-title">No tires selected</div>' +
     '<div class="cmp-empty-text">' + escapeHTML(message) + '</div>' +
     (guideUrl ? `<a href="${escapeHTML(guideUrl)}" class="cmp-btn cmp-btn-primary">${rtgIcon('arrow-left', 13)} Browse tires</a>` : '') +
@@ -626,7 +626,7 @@ function renderPage() {
 
   if (typeof rtgData === 'undefined' || !rtgData.tires || !Array.isArray(rtgData.tires)) {
     container.innerHTML =
-      '<div class="cmp-empty"><div class="cmp-empty-icon">' + rtgIcon('triangle-exclamation', 48) + '</div>' +
+      '<div class="cmp-empty">' +
       '<div class="cmp-empty-title">Data unavailable</div>' +
       '<div class="cmp-empty-text">Tire data could not be loaded.</div></div>';
     return;

@@ -4,6 +4,20 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.21.1] - 2026-12-15
+
+### Changed
+- **Clearer fields and focus.** The search field (light mode), filter selects and Sort use the site's control border (`--rtc-control-line`, 3:1 in both modes) through a new `--rtg-control`, and focus rings and field focus use `--rtg-focus` (`--rtc-focus`: brass in light, gold in dark) across the guide, reviews, saved tires, compare and the tire page. `tools/build-light.mjs` maps `#6b6f77` to `#8a857b`.
+- **Colors from the site.** The `:root` tokens in `rivian-tires.css` read the site's `--rtc-*` tokens with the dark value as fallback; `tools/build-light.mjs` already swaps hex inside `var()`, so `rtg-light.css` gets `var(--rtc-*, light)`. Tokens with no site match (input, deep, stars) keep literal values. The admin color settings' inline block still overrides when saved.
+- **Help me choose** is 42px tall with an 8px radius and 15px/600 text, the site's button.
+- **Tap areas.** The R1/R2 switch buttons get a 40px tap area (an `::after` ring over the 32px pill; the look is unchanged).
+- **Info buttons** go to heading ink on a raised circle on hover and focus instead of gold (gold text failed on paper), and rest in `--rtc-muted`.
+- **Toasts at the bottom center.** The saved-tire toast and the review toasts are centered 24px above the bottom on every screen size, rise 8px as they appear, and the box stays neutral (no colored edge).
+- **Empty states without the big icon.** Saved tires, My reviews and Compare show a 16px/600 heading, one sentence and the button, with tighter padding.
+- **12px floor.** Card stat notes, spec tags, advisor pick notes and chips, the filter count badge, review tags, the review step number, compare meta and fitment warnings, and the tire page's review tags and buy-bar unit were 11px. Icons keep their sizes.
+- **Admin.** Stat, key-value, meta and Required labels drop the tracked caps and 11px text is 12px; table headers keep their caps. "Avg Rating", "Tires Reviewed", "Total Reviews" and "Unique Reviewers" are in sentence case.
+- `CLAUDE.md` points to the RivianTrackr design system instead of carrying its own copy.
+
 ## [2.21.0] - 2026-12-15
 
 ### Changed

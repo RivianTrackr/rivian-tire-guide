@@ -215,7 +215,7 @@
 /* Focus, the same ring as the rest of the guide. */
 .rtg-dialog-close:focus-visible,
 .rtg-dialog-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent, #fba919);
+  outline: 2px solid var(--rtg-focus, var(--rtc-focus, #fba919));
   outline-offset: 2px;
 }
 
