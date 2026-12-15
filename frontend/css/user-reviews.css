@@ -189,7 +189,7 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   padding: 5px 9px;
@@ -231,12 +231,11 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
 /* --- Empty states: the guide's, centered with a large muted icon --- */
 .ur-empty {
   text-align: center;
-  padding: 60px 16px;
+  padding: 28px 20px;
   border: 1px dashed var(--rtg-border);
   border-radius: 12px;
 }
-.ur-empty-icon { font-size: 48px; color: var(--rtg-text-muted); opacity: 0.5; margin: 0 0 16px; line-height: 1; }
-.ur-empty-heading { font-size: 20px; font-weight: 700; color: var(--rtg-text-heading); margin: 0 0 8px; }
+.ur-empty-heading { font-size: 16px; font-weight: 600; color: var(--rtg-text-heading); margin: 0 0 6px; }
 .ur-empty-text { font-size: 14px; color: var(--rtg-text-muted); line-height: 1.6; max-width: 500px; margin: 0 auto; }
 .ur-empty .ur-cta { margin-top: 20px; }
 
@@ -254,7 +253,6 @@ a.ur-review-tire:focus-visible { outline: 2px solid var(--rtg-accent); outline-o
   .ur-head .ur-cta { width: 100%; }
   .ur-review { padding: 14px; }
   .ur-review-tire-img { flex-basis: 48px; width: 48px; height: 48px; }
-  .ur-empty { padding: 40px 12px; }
   .ur-empty .ur-cta { width: 100%; }
 }
 

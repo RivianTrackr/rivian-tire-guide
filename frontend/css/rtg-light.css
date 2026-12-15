@@ -2,17 +2,17 @@
 
 /* frontend/css/rivian-tires.css */
 html[data-rt-theme="light"] {
-    --rtg-accent: #fba919;
-    --rtg-accent-hover: #ffbe4a;
-    --rtg-bg-primary: #ffffff;
-    --rtg-bg-card: #ffffff;
+    --rtg-accent: var(--rtc-gold, #fba919);
+    --rtg-accent-hover: var(--rtc-gold-hover, #ffbe4a);
+    --rtg-bg-primary: var(--rtc-card, #ffffff);
+    --rtg-bg-card: var(--rtc-card, #ffffff);
     --rtg-bg-input: #ffffff;
     --rtg-bg-deep: #eeece7;
-    --rtg-text-primary: #1a1c20;
-    --rtg-text-light: #121316;
-    --rtg-text-muted: #53565c;
-    --rtg-text-heading: #121316;
-    --rtg-border: #e3e0d9;
+    --rtg-text-primary: var(--rtc-text, #1a1c20);
+    --rtg-text-light: var(--rtc-heading, #121316);
+    --rtg-text-muted: var(--rtc-text-2, #53565c);
+    --rtg-text-heading: var(--rtc-heading, #121316);
+    --rtg-border: var(--rtc-line, #e3e0d9);
     --rtg-star-filled: #fba919;
     --rtg-star-user: #4ade80;
     --rtg-star-empty: #d9d5cd;
@@ -620,12 +620,12 @@ html[data-rt-theme="light"] .rtg-guide-footer-credit a:hover {
 html[data-rt-theme="light"] .info-tooltip-trigger {
     background: none;
     border: none;
-    color: #53565c
+    color: var(--rtc-muted, #686b71)
 }
 html[data-rt-theme="light"] .info-tooltip-trigger:hover,
 html[data-rt-theme="light"] .info-tooltip-trigger:focus {
-    color: #8a5800;
-    background-color: color-mix(in srgb, var(--rtg-accent, #5ec095) 10%, transparent)
+    color: var(--rtc-heading, #121316);
+    background-color: var(--rtc-raised, #eeece7)
 }
 html[data-rt-theme="light"] .sort-wrapper {
     border-top: 1px solid var(--rtg-border);
@@ -771,7 +771,7 @@ html[data-rt-theme="light"] .tire-card-fitment .info-tooltip-trigger {
     color: var(--rtg-text-muted)
 }
 html[data-rt-theme="light"] .tire-card-fitment .info-tooltip-trigger:hover {
-    color: #8a5800
+    color: var(--rtc-heading, #121316)
 }
 html[data-rt-theme="light"] .tire-card-specs {
     border-top: 1px solid rgba(20, 18, 12, 0.08)
@@ -1122,9 +1122,8 @@ html[data-rt-theme="light"] .info-tooltip-trigger:focus {
 html[data-rt-theme="light"] .rtg-save-toast {
     background: var(--rtg-bg-card, #ffffff);
     border: 1px solid var(--rtg-border, #e3e0d9);
-    border-left: 3px solid var(--rtg-accent, #fba919);
     box-shadow: 0 8px 30px rgba(20, 18, 12, 0.1);
-    color: var(--rtg-text-primary, #1a1c20)
+    color: var(--rtg-text-heading, #121316)
 }
 html[data-rt-theme="light"] .rtg-save-toast-icon {
     color: #8a5800
@@ -1488,9 +1487,6 @@ html[data-rt-theme="light"] .st-skeleton-line {
 }
 html[data-rt-theme="light"] .st-empty {
     border: 1px dashed var(--rtg-border)
-}
-html[data-rt-theme="light"] .st-empty-icon {
-    color: var(--rtg-text-muted)
 }
 html[data-rt-theme="light"] .st-empty-heading {
     color: var(--rtg-text-heading)
@@ -1959,19 +1955,13 @@ html[data-rt-theme="light"] .rv-owner-title i {
     color: var(--rtg-star-user)
 }
 html[data-rt-theme="light"] .rv-toast {
-    color: var(--rtg-text-primary, #1a1c20);
+    color: var(--rtg-text-heading, #121316);
     background: var(--rtg-bg-card, #ffffff);
     border: 1px solid var(--rtg-border, #e3e0d9);
     box-shadow: 0 8px 30px rgba(20, 18, 12, 0.1)
 }
-html[data-rt-theme="light"] .rv-toast-success {
-    border-color: var(--rv-success, #34c759)
-}
 html[data-rt-theme="light"] .rv-toast-success .rv-toast-icon {
     color: var(--rv-success, #34c759)
-}
-html[data-rt-theme="light"] .rv-toast-info {
-    border-color: var(--rv-info, #60a5fa)
 }
 html[data-rt-theme="light"] .rv-toast-info .rv-toast-icon {
     color: var(--rv-info, #1e5fb8)
@@ -2144,9 +2134,6 @@ html[data-rt-theme="light"] .ur-skeleton-tire {
 }
 html[data-rt-theme="light"] .ur-empty {
     border: 1px dashed var(--rtg-border)
-}
-html[data-rt-theme="light"] .ur-empty-icon {
-    color: var(--rtg-text-muted)
 }
 html[data-rt-theme="light"] .ur-empty-heading {
     color: var(--rtg-text-heading)
@@ -2428,9 +2415,6 @@ html[data-rt-theme="light"] .cmp-cta-secondary:hover {
     color: #8a5800;
     border-color: var(--rtg-accent);
     text-decoration: none
-}
-html[data-rt-theme="light"] .cmp-empty-icon {
-    color: var(--rtg-text-muted)
 }
 html[data-rt-theme="light"] .cmp-empty-title {
     color: var(--rtg-text-heading)
