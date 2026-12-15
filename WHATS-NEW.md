@@ -11,6 +11,11 @@ bullets that open with a bold lead sentence. Releases with nothing an owner
 would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.21.0 - 2026-12-15
+
+- **Cleaner tire cards.** Each card shows which Rivian the tire fits and its season. 3PMS and the other tags are on the tire's own page.
+- **Shorter note on the review form.** If you've reviewed before, the form shows "Saved from last time" with your name and a Clear link.
+
 ## 2.20.0 - 2026-12-14
 
 - **Help me choose starts with your Rivian.** Pick R1 or R2 first, and the tire sizes for that vehicle follow. No more "Not sure".
