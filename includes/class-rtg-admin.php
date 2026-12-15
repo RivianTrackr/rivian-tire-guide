@@ -1406,6 +1406,7 @@ class RTG_Admin {
                 $theme_colors[ $key ] = strtolower( $val );
             }
         }
+        $theme_colors = RTG_Activator::custom_theme_colors( $theme_colors );
 
         $retention_days = intval( $_POST['analytics_retention_days'] ?? 90 );
         $retention_days = max( 7, min( 365, $retention_days ) );

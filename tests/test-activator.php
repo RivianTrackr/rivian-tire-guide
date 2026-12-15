@@ -217,4 +217,15 @@ class Test_RTG_Activator extends WP_UnitTestCase {
         RTG_Activator::maybe_upgrade();
         $this->assertSame( RTG_Activator::DB_VERSION, (int) get_option( 'rtg_db_version' ) );
     }
+
+    public function test_theme_colors_keep_only_changes() {
+        $this->assertSame(
+            array( 'accent' => '#ff0000' ),
+            RTG_Activator::custom_theme_colors( array( 'accent' => '#FF0000', 'bg_card' => '#16191e', 'bogus' => '#000000' ) )
+        );
+        $this->assertSame(
+            array(),
+            RTG_Activator::custom_theme_colors( array( 'text_muted' => '#ece9e4' ), array( 'text_muted' => '#ece9e4' ) )
+        );
+    }
 }
