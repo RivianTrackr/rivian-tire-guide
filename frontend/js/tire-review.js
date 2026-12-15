@@ -699,13 +699,7 @@
     if (note) note.hidden = !(name || email);
     var welcome = $('rvWelcome');
     if (welcome && name) {
-      var text = $('rvWelcomeText');
-      text.textContent = '';
-      text.appendChild(document.createTextNode('Welcome back, '));
-      var strong = document.createElement('strong');
-      strong.textContent = name;
-      text.appendChild(strong);
-      text.appendChild(document.createTextNode('. Your name and email are remembered from last time, so the form is shorter.'));
+      $('rvWelcomeText').textContent = 'Saved from last time: ' + name;
       welcome.hidden = false;
     } else if (welcome) {
       welcome.hidden = true;
