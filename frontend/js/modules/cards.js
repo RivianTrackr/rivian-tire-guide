@@ -16,12 +16,6 @@ import { formatSetPrice, formatWholePrice, priceFreshness, stockNote, SET_QUANTI
 import { isLimitedSample } from './efficiency.js';
 import { createSaveTool } from './saved.js';
 
-/**
- * Stored tags that mean nothing to a shopper and never render as chips.
- * "oem" is the corner badge; "riv" is an internal marker.
- */
-const HIDDEN_TAGS = new Set(['oem', 'riv']);
-
 
 // IntersectionObserver for enhanced lazy loading with fade-in
 let imageObserver = null;
@@ -737,8 +731,7 @@ export function createSingleCard(row) {
   // number instead, or missing data renders as "0 miles" / "0 lb".
   const warrantyNum = Number(validateNumeric(warranty, NUMERIC_BOUNDS.warranty, 0));
   const weightNum = Number(validateNumeric(weight, NUMERIC_BOUNDS.weight, 0));
-  // 3PMS left the rows for the chips: a boolean that mostly read "No" was
-  // spending a full row, and the tire page already shows it as a chip.
+  // 3PMS is not on the card: the tire page shows it as a chip.
   const loadPair = loadIndexPair(loadIndex);
   const range = describeLoadRange(loadRange);
 
@@ -800,8 +793,9 @@ export function createSingleCard(row) {
 
   bodyEl.appendChild(specsContainer);
 
-  // Chips — which Rivian it fits, category, 3PMS, tags (matches the tire
-  // page's chip treatment). Each chip is { text, cls, icon }.
+  // Chips: which Rivian it fits and the season (category), nothing else.
+  // 3PMS and the free-form tags live on the tire page (2.21.0): a card with
+  // five or six chips read as decoration. Each chip is { text, cls, icon }.
   const chips = [];
 
   if (discontinued === '1') {
@@ -825,14 +819,6 @@ export function createSingleCard(row) {
 
   if (safeString(category).trim()) {
     chips.push({ text: sentenceCase(safeString(category).trim()), cls: '' });
-  }
-  if (safeString(tpms).toLowerCase().includes('yes')) {
-    chips.push({ text: '3PMS rated', cls: 'tire-card-chip-3pms' });
-  }
-  if (tags && safeString(tags).trim()) {
-    safeString(tags).split(/[,|]/).map(tag => tag.trim())
-      .filter(tag => tag && !HIDDEN_TAGS.has(tag.toLowerCase()))
-      .forEach(tag => chips.push({ text: sentenceCase(safeString(tag, 30)), cls: '' }));
   }
   if (chips.length > 0) {
     const chipsRow = document.createElement('div');

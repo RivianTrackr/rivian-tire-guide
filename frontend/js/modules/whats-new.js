@@ -169,20 +169,9 @@ function openWhatsNew(trigger) {
   });
 }
 
-function updateDot() {
-  const btn = document.getElementById('rtgWhatsNew');
-  if (!btn) return;
-  const unseen = hasUnseen(settings().whatsNewVersion, readSeenVersion());
-  btn.classList.toggle('has-unseen', unseen);
-  const dot = btn.querySelector('.rtg-whats-new-dot');
-  if (dot) dot.hidden = !unseen;
-  btn.setAttribute('aria-label', unseen ? "Changelog (new updates)" : "Changelog");
-}
-
 /** Wire the filter-header pill. Safe to call when the pill isn't on the page. */
 export function initWhatsNew() {
   const btn = document.getElementById('rtgWhatsNew');
   if (!btn) return;
-  updateDot();
   btn.addEventListener('click', () => openWhatsNew(btn));
 }

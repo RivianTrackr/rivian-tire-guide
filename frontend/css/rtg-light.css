@@ -522,10 +522,6 @@ html[data-rt-theme="light"] .rtg-adv-empty-text {
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--rtg-accent) 45%, transparent)
     }
 }
-html[data-rt-theme="light"] .rtg-whats-new-dot {
-    background: var(--rtg-accent);
-    border: 2px solid var(--rtg-bg-card)
-}
 html[data-rt-theme="light"] .rtg-wn-loading,
 html[data-rt-theme="light"] .rtg-wn-empty {
     color: var(--rtg-text-muted)
@@ -591,9 +587,6 @@ html[data-rt-theme="light"] .rtg-whats-new-link:focus {
 }
 html[data-rt-theme="light"] .rtg-whats-new-link:focus-visible {
     outline: 2px solid var(--rtg-accent)
-}
-html[data-rt-theme="light"] .rtg-whats-new-link .rtg-whats-new-dot {
-    border-color: var(--rtg-bg-primary)
 }
 html[data-rt-theme="light"] .rtg-write-review-btn {
     color: var(--rtg-text-heading);
@@ -1852,15 +1845,7 @@ html[data-rt-theme="light"] .rv-popular-item:hover .rv-popular-name {
     color: #8a5800
 }
 html[data-rt-theme="light"] .rv-welcome {
-    background: var(--rtg-bg-card);
-    border: 1px dashed var(--rtg-border);
     color: var(--rtg-text-muted)
-}
-html[data-rt-theme="light"] .rv-welcome i {
-    color: var(--rtg-text-muted)
-}
-html[data-rt-theme="light"] .rv-welcome strong {
-    color: var(--rtg-text-primary)
 }
 html[data-rt-theme="light"] .rv-chip {
     color: var(--rtg-text-primary);
