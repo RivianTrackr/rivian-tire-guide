@@ -1,16 +1,18 @@
-/* === Theme Custom Properties === */
+/* === Theme Custom Properties ===
+   Colors with a site token read --rtc-* (set for light and dark before paint)
+   with the dark value as fallback; tools/build-light.mjs swaps the fallback. */
 :root {
-  --rtg-accent: #fba919;
-  --rtg-accent-hover: #ffbe4a;
-  --rtg-bg-primary: #16191e;
-  --rtg-bg-card: #16191e;
+  --rtg-accent: var(--rtc-gold, #fba919);
+  --rtg-accent-hover: var(--rtc-gold-hover, #ffbe4a);
+  --rtg-bg-primary: var(--rtc-card, #16191e);
+  --rtg-bg-card: var(--rtc-card, #16191e);
   --rtg-bg-input: #3a3e45;
   --rtg-bg-deep: #121418;
-  --rtg-text-primary: #ece9e4;
-  --rtg-text-light: #f6f4f0;
-  --rtg-text-muted: #a6a39c;
-  --rtg-text-heading: #f6f4f0;
-  --rtg-border: #3a3e45;
+  --rtg-text-primary: var(--rtc-text, #ece9e4);
+  --rtg-text-light: var(--rtc-heading, #f6f4f0);
+  --rtg-text-muted: var(--rtc-text-2, #a6a39c);
+  --rtg-text-heading: var(--rtc-heading, #f6f4f0);
+  --rtg-border: var(--rtc-line, #3a3e45);
   --rtg-star-filled: #fba919;
   --rtg-star-user: #4ade80;
   --rtg-star-empty: #2c2f34;
@@ -144,7 +146,9 @@ html[data-rt-theme="light"] .rtg-filter-chips.is-sheet .rtg-fchip-toggle[aria-pr
 }
 .rtg-vehicle-btn {
   /* 32px inside the 40px track: the 4px padding shows on every side, so the
-     active pill sits inset instead of running to the track's edges. */
+     active pill sits inset instead of running to the track's edges. The
+     ::after ring makes the tap area the track's full 40px. */
+  position: relative;
   height: 32px;
   padding: 0 20px;
   border: none;
@@ -158,6 +162,11 @@ html[data-rt-theme="light"] .rtg-filter-chips.is-sheet .rtg-fchip-toggle[aria-pr
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
   line-height: 1;
+}
+.rtg-vehicle-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
 }
 .rtg-vehicle-btn:hover {
   color: var(--rtg-text-primary);
@@ -715,7 +724,7 @@ color: var(--rtg-text-heading);
     border-radius: 9px;
     background: var(--rtg-accent);
     color: #15130e;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
   }
   .rtg-fchip-badge[hidden] {
@@ -988,16 +997,16 @@ input.range-slider::-moz-range-thumb:hover {
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
-  height: 48px !important;
+  height: 42px !important;
   padding: 0 18px !important;
   margin: 0 !important;
   background: var(--rtg-accent) !important;
   color: #15130e !important;
   border: 2px solid transparent !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   cursor: pointer !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
   white-space: nowrap !important;
   transition: background 0.2s ease, transform 0.1s ease !important;
 }
@@ -1272,7 +1281,7 @@ color: var(--rtg-text-muted);
   font-variant-numeric: tabular-nums;
 }
 .rtg-adv-pick-price-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--rtg-text-muted);
   white-space: nowrap;
 }
@@ -1314,7 +1323,7 @@ color: var(--rtg-text-muted);
   font-weight: 500;
 }
 .rtg-adv-pick-tile-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--rtg-text-muted);
 }
 .rtg-adv-pick-chips {
@@ -1329,7 +1338,7 @@ color: var(--rtg-text-muted);
   height: 24px;
   padding: 0 9px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--rtg-text-muted);
   border: 1px solid var(--rtg-border);
@@ -1691,7 +1700,7 @@ color: #15130e;
   position: relative;
   background: none;
   border: none;
-  color: #a6a39c;
+  color: var(--rtc-muted, #8f8c85);
   font-size: 14px;
   cursor: pointer;
   padding: 2px;
@@ -1709,10 +1718,11 @@ color: #15130e;
   position: absolute;
   inset: -10px;
 }
+/* Heading ink on a raised circle, never gold (gold text fails on paper). */
 .info-tooltip-trigger:hover,
 .info-tooltip-trigger:focus {
-  color: var(--rtg-accent, #5ec095);
-  background-color: color-mix(in srgb, var(--rtg-accent, #5ec095) 10%, transparent);
+  color: var(--rtc-heading, #f6f4f0);
+  background-color: var(--rtc-raised, #1f2228);
 }
 
 /* === Results line ===
@@ -2020,7 +2030,7 @@ line-height: 1.1;
 }
 /* Second and third lines under a stat: the set price, and "price as of". */
 .tire-card-stat-meta {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--rtg-text-muted);
@@ -2109,7 +2119,7 @@ line-height: 1.1;
   flex-shrink: 0;
 }
 .tire-card-fitment .info-tooltip-trigger:hover {
-  color: var(--rtg-accent);
+  color: var(--rtc-heading, #f6f4f0);
 }
 
 /* Spec rows */
@@ -2154,7 +2164,7 @@ line-height: 1.1;
   margin-right: 6px;
   padding: 2px 5px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.3px;
@@ -3171,38 +3181,35 @@ a.rtg-review-card-title-link:hover {
 }
 
 /* === Saved tires: the toast after a save, and the sign-in prompt's copy === */
+/* Bottom center on every screen size, like every toast on the site. */
 .rtg-save-toast {
   position: fixed;
-  top: 24px;
-  right: 24px;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
   z-index: 100001;
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 380px;
-  padding: 14px 20px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 18px;
   background: var(--rtg-bg-card, #16191e);
   border: 1px solid var(--rtg-border, #3a3e45);
-  border-left: 3px solid var(--rtg-accent, #fba919);
   border-radius: 10px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-  color: var(--rtg-text-primary, #ece9e4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  color: var(--rtg-text-heading, #f6f4f0);
   font-size: 14px;
   font-weight: 500;
   opacity: 0;
-  transform: translateX(24px);
+  transform: translate(-50%, 8px);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.rtg-save-toast.is-visible { opacity: 1; transform: translateX(0); }
+.rtg-save-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .rtg-save-toast-icon { color: var(--rtg-accent, #fba919); display: inline-flex; }
 .rtg-save-toast-text { flex: 1; }
 .rtg-save-toast-link { font-weight: 600; color: var(--rtg-accent, #fba919); text-decoration: none; white-space: nowrap; }
 .rtg-save-toast-link:hover { color: var(--rtg-accent-hover, #ffbe4a); text-decoration: underline; }
 .rtg-save-dialog-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--rtg-text-muted, #a6a39c); }
-@media (max-width: 600px) {
-  .rtg-save-toast { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; transform: translateY(16px); }
-  .rtg-save-toast.is-visible { transform: translateY(0); }
-}
 @media (prefers-reduced-motion: reduce) {
   .rtg-save-toast { transition: none; }
 }

@@ -224,7 +224,7 @@ margin-bottom: 2px;
     .cmp-tire-model-link:hover { color: var(--rtg-accent); text-decoration: none; }
     .cmp-tire-img-wrap a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
     .cmp-tire-meta-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--rtg-text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -261,15 +261,15 @@ margin-bottom: 2px;
     .cmp-tire-remove:focus-visible { outline: 2px solid var(--rtg-accent); outline-offset: 2px; }
 
     /* --- Value notes: set price, freshness, fitment --- */
-    .cmp-price-unit { font-size: 11px; color: var(--rtg-text-muted); font-weight: 600; }
-    .cmp-meta { font-size: 11px; color: var(--rtg-text-muted); font-family: inherit; font-weight: 500; }
+    .cmp-price-unit { font-size: 12px; color: var(--rtg-text-muted); font-weight: 600; }
+    .cmp-meta { font-size: 12px; color: var(--rtg-text-muted); font-family: inherit; font-weight: 500; }
     .cmp-price-asof.is-stale { color: #f0b429; }
     .cmp-fitment-warn {
       display: inline-flex;
       align-items: flex-start;
       gap: 5px;
       margin-top: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.35;
       color: #f87171;
@@ -479,19 +479,13 @@ margin-bottom: 2px;
     /* --- Empty state --- */
     .cmp-empty {
       text-align: center;
-      padding: 60px 16px;
-    }
-    .cmp-empty-icon {
-      font-size: 48px;
-      color: var(--rtg-text-muted);
-      opacity: 0.5;
-      margin-bottom: 16px;
+      padding: 28px 20px;
     }
     .cmp-empty-title {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       color: var(--rtg-text-heading);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .cmp-empty-text {
       font-size: 14px;
@@ -609,7 +603,6 @@ margin-bottom: 2px;
     </div>
     <div id="comparisonContent">
       <div class="cmp-empty">
-        <div class="cmp-empty-icon"><i class="fa-solid fa-scale-balanced" style="font-size:48px" aria-hidden="true"></i></div>
         <div class="cmp-empty-title">No tires selected</div>
         <div class="cmp-empty-text">Head back to the tire guide and select tires to compare.</div>
         <a href="<?php echo esc_url( $rtg_guide_url ); ?>" class="cmp-btn cmp-btn-primary">

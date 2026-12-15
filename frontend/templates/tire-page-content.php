@@ -783,7 +783,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
   .rtg-tp a.rtg-tp-review-author:hover { color: var(--rtg-tp-accent); text-decoration-color: var(--rtg-tp-accent); }
   .rtg-tp .rtg-tp-review-date { font-size: 12px; color: var(--rtg-tp-muted); font-family: var(--rtg-tp-mono); }
   .rtg-tp .rtg-tp-review-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
-  .rtg-tp .rtg-tp-review-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 20px; color: var(--rtg-tp-muted); background: var(--rtg-tp-deep); border: 1px solid var(--rtg-tp-divider); }
+  .rtg-tp .rtg-tp-review-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 20px; color: var(--rtg-tp-muted); background: var(--rtg-tp-deep); border: 1px solid var(--rtg-tp-divider); }
   .rtg-tp .rtg-tp-review-owner { color: var(--rtg-tp-text); background: color-mix(in srgb, #34d399 12%, var(--rtg-tp-deep)); border-color: color-mix(in srgb, #34d399 35%, transparent); }
   .rtg-tp .rtg-tp-review-owner i { color: #34d399; font-size: 11px; }
   .rtg-tp .rtg-tp-review-title { font-weight: 600; font-size: 14px; margin: 4px 0; }
@@ -862,7 +862,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     .rtg-tp .rtg-tp-buybar-price { display: flex; flex-direction: column; line-height: 1.15; }
     .rtg-tp .rtg-tp-buybar-price strong { font-size: 18px; font-weight: 700; color: var(--rtg-tp-heading); }
     .rtg-tp .rtg-tp-buybar-price strong span { font-size: 12px; font-weight: 600; color: var(--rtg-tp-muted); }
-    .rtg-tp .rtg-tp-buybar-price small { font-size: 11px; color: var(--rtg-tp-muted); }
+    .rtg-tp .rtg-tp-buybar-price small { font-size: 12px; color: var(--rtg-tp-muted); }
     .rtg-tp .rtg-tp-buybar .rtg-tp-cta { flex: 1; }
     .rtg-tp.has-buybar { padding-bottom: 76px; }
   }

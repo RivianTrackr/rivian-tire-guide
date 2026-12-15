@@ -582,7 +582,7 @@ margin-bottom: 2px;
 .rv-section { padding: 20px 24px; border-bottom: 1px solid var(--rtg-border); }
 .rv-section:last-of-type { border-bottom: none; }
 .rv-section-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
-.rv-step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--rtg-bg-deep); border: 1px solid var(--rtg-border); font-size: 11px; font-weight: 700; color: var(--rtg-text-muted); flex-shrink: 0; align-self: center; }
+.rv-step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--rtg-bg-deep); border: 1px solid var(--rtg-border); font-size: 12px; font-weight: 700; color: var(--rtg-text-muted); flex-shrink: 0; align-self: center; }
 .rv-section-title { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--rtg-text-heading); }
 .rv-section-hint { font-size: 13px; color: var(--rtg-text-muted); }
 .rv-section .rv-stars-section { padding: 6px 0 0; }
@@ -638,12 +638,16 @@ margin-bottom: 2px;
    sees the tokens; the fallbacks cover it anywhere else. --- */
 .rv-toast-container {
   position: fixed;
-  top: max(24px, env(safe-area-inset-top));
-  right: 24px;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
   z-index: 100001;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
   pointer-events: none;
 }
 .rv-toast {
@@ -651,25 +655,22 @@ margin-bottom: 2px;
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 380px;
-  padding: 14px 20px;
+  padding: 12px 18px;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--rtg-text-primary, #ece9e4);
+  color: var(--rtg-text-heading, #f6f4f0);
   background: var(--rtg-bg-card, #16191e);
   border: 1px solid var(--rtg-border, #3a3e45);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   opacity: 0;
-  transform: translateX(120%);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.rv-toast.visible { opacity: 1; transform: translateX(0); }
+.rv-toast.visible { opacity: 1; transform: translateY(0); }
 .rv-toast-icon { flex-shrink: 0; font-size: 18px; }
-.rv-toast-success { border-color: var(--rv-success, #34c759); }
 .rv-toast-success .rv-toast-icon { color: var(--rv-success, #34c759); }
-.rv-toast-info { border-color: var(--rv-info, #60a5fa); }
 .rv-toast-info .rv-toast-icon { color: var(--rv-info, #60a5fa); }
 
 /* --- Phone --- */
@@ -701,8 +702,6 @@ margin-bottom: 2px;
   .rv-form-footer { padding: 14px 16px; flex-direction: column; align-items: stretch; }
   .rv-btn-submit { width: 100%; height: 48px; font-size: 15px; }
   .rv-success { padding: 40px 16px; }
-  .rv-toast-container { top: max(12px, env(safe-area-inset-top)); right: 12px; left: 12px; }
-  .rv-toast { max-width: 100%; }
 }
 @media (max-width: 480px) {
   .rv-success-actions { flex-direction: column; }
