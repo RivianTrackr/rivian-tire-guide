@@ -20,23 +20,8 @@ $user_reviews_slug = $settings['user_reviews_slug'] ?? 'user-reviews';
 $tire_review_slug = $settings['tire_review_slug'] ?? 'tire-review';
 $saved_tires_slug = $settings['saved_tires_slug'] ?? 'saved-tires';
 
-// Theme color defaults.
-$default_colors = array(
-    'accent'       => '#fba919',
-    'accent_hover' => '#fba919',
-    'bg_primary'   => '#16191e',
-    'bg_card'      => '#16191e',
-    'bg_input'     => '#3a3e45',
-    'bg_deep'      => '#121418',
-    'text_primary' => '#ece9e4',
-    'text_light'   => '#ece9e4',
-    'text_muted'   => '#ece9e4',
-    'text_heading' => '#ece9e4',
-    'border'       => '#3a3e45',
-    'star_filled'  => '#fba919',
-    'star_user'    => '#4ade80',
-    'star_empty'   => '#2c2f34',
-);
+// Theme color defaults: the guide's own dark colors. Only changed swatches are saved.
+$default_colors = RTG_Activator::default_theme_colors();
 $theme_colors = wp_parse_args( $settings['theme_colors'] ?? array(), $default_colors );
 
 $color_groups = array(
@@ -221,7 +206,7 @@ $retention_days = $settings['analytics_retention_days'] ?? 90;
             <div class="rtg-card">
                 <div class="rtg-card-header">
                     <h2>Theme colors</h2>
-                    <p>The guide's color scheme on the site. Pick with the swatch or type a hex code such as <code>#5ec095</code>.</p>
+                    <p>The guide's dark colors. Pick with the swatch or type a hex code such as <code>#5ec095</code>. Swatches left at their default follow the site's light and dark colors; a changed one applies in both modes.</p>
                 </div>
                 <?php foreach ( $color_groups as $group_label => $group_colors ) : ?>
                     <div class="rtg-card-body">
