@@ -603,13 +603,14 @@ margin-bottom: 2px;
 .rv-field-error:empty { display: none; }
 
 .rv-axes { display: flex; flex-direction: column; }
-.rv-axis { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rv-divider); }
+.rv-axis { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--rv-divider); }
 .rv-axis:last-child { border-bottom: none; }
 .rv-axis-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rv-axis-name { font-size: 14px; font-weight: 600; color: var(--rtg-text-primary); }
 .rv-axis-note { font-size: 12px; color: var(--rtg-text-muted); }
-.rv-axis-stars { display: inline-flex; gap: 2px; flex-shrink: 0; }
-.rv-axis-star { background: none; border: none; padding: 2px; margin: 0; color: var(--rtg-star-empty-visible); cursor: pointer; line-height: 0; display: inline-flex; border-radius: 4px; transition: color 0.15s ease, transform 0.15s ease, filter 0.15s ease; }
+/* 40px tap boxes around the 20px stars; the right margin keeps the last star on the row edge. */
+.rv-axis-stars { display: inline-flex; gap: 0; flex-shrink: 0; margin-right: -10px; }
+.rv-axis-star { background: none; border: none; padding: 10px; margin: 0; color: var(--rtg-star-empty-visible); cursor: pointer; line-height: 0; display: inline-flex; border-radius: 4px; transition: color 0.15s ease, transform 0.15s ease, filter 0.15s ease; }
 .rv-axis-star .star-bg { opacity: 0.8; }
 .rv-axis-star .star-fill, .rv-axis-star .star-half { opacity: 0; transition: opacity 0.15s ease; }
 .rv-axis-star.selected { color: var(--rtg-star-user); filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--rtg-star-user) 35%, transparent)); }

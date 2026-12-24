@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.2] - 2026-12-24
+
+### Changed
+- **Review form star rows have 40px tap areas.** The five stars beside each rating (ride, noise and so on) were 24px buttons. The stars still draw at 20px, each inside a 40px box.
+
 ## [2.22.1] - 2026-12-24
 
 ### Changed
