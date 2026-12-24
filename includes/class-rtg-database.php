@@ -1673,6 +1673,90 @@ class RTG_Database {
     }
 
     /**
+     * The wheel guide drawer's rows: tire sizes per vehicle, each with the
+     * wheels that take it.
+     *
+     * Vehicles group the way the size filter does (R1T and R1S are "R1").
+     * Factory sizes come first, sorted by rim diameter; a size only an
+     * aftermarket wheel lists goes under "aftermarket", and a factory listing
+     * always wins, matching build_third_party_size_map(). An alternate size
+     * names its wheel with "(alternate)".
+     *
+     * @param array[] $wheels Wheel rows (name, stock_size, alt_sizes, vehicles, source, fitment_note).
+     * @return array Group => [ 'label' => "R1T and R1S", 'factory' => rows, 'aftermarket' => rows ],
+     *               each row [ 'size' => string, 'wheels' => string[], 'note' => string ], groups sorted.
+     */
+    public static function build_wheel_size_guide( $wheels ) {
+        $groups = array();
+
+        foreach ( (array) $wheels as $wheel ) {
+            $vehicles = array_filter( array_map( 'trim', explode( ',', (string) ( $wheel['vehicles'] ?? '' ) ) ) );
+            $stock    = trim( (string) ( $wheel['stock_size'] ?? '' ) );
+            $alts     = array_filter( array_map( 'trim', explode( ',', (string) ( $wheel['alt_sizes'] ?? '' ) ) ) );
+            $name     = trim( (string) ( $wheel['name'] ?? '' ) );
+            $kind     = self::is_third_party_wheel( $wheel ) ? 'aftermarket' : 'factory';
+            $note     = trim( (string) ( $wheel['fitment_note'] ?? '' ) );
+            $sizes    = array();
+            if ( '' !== $stock ) {
+                $sizes[ $stock ] = $name;
+            }
+            foreach ( $alts as $alt ) {
+                if ( ! isset( $sizes[ $alt ] ) ) {
+                    $sizes[ $alt ] = $name . ' (alternate)';
+                }
+            }
+
+            foreach ( $vehicles as $vehicle ) {
+                $group = ( strpos( $vehicle, 'R1' ) === 0 ) ? 'R1' : $vehicle;
+                if ( ! isset( $groups[ $group ] ) ) {
+                    $groups[ $group ] = array( 'vehicles' => array(), 'factory' => array(), 'aftermarket' => array() );
+                }
+                $groups[ $group ]['vehicles'][ $vehicle ] = true;
+                foreach ( $sizes as $size => $label ) {
+                    $key = strtolower( $size );
+                    if ( ! isset( $groups[ $group ][ $kind ][ $key ] ) ) {
+                        $groups[ $group ][ $kind ][ $key ] = array( 'size' => $size, 'wheels' => array(), 'note' => '' );
+                    }
+                    if ( ! in_array( $label, $groups[ $group ][ $kind ][ $key ]['wheels'], true ) ) {
+                        $groups[ $group ][ $kind ][ $key ]['wheels'][] = $label;
+                    }
+                    if ( '' !== $note && '' === $groups[ $group ][ $kind ][ $key ]['note'] ) {
+                        $groups[ $group ][ $kind ][ $key ]['note'] = $note;
+                    }
+                }
+            }
+        }
+
+        $by_rim = function ( $a, $b ) {
+            $rim_a = preg_match( '/R(\d+)/i', $a['size'], $m ) ? (int) $m[1] : 0;
+            $rim_b = preg_match( '/R(\d+)/i', $b['size'], $m ) ? (int) $m[1] : 0;
+            return $rim_a === $rim_b ? strcmp( $a['size'], $b['size'] ) : $rim_a - $rim_b;
+        };
+
+        $guide = array();
+        foreach ( $groups as $group => $data ) {
+            $aftermarket = array_diff_key( $data['aftermarket'], $data['factory'] );
+            $factory     = array_values( $data['factory'] );
+            $aftermarket = array_values( $aftermarket );
+            usort( $factory, $by_rim );
+            usort( $aftermarket, $by_rim );
+            $names = array_keys( $data['vehicles'] );
+            sort( $names );
+            if ( array( 'R1S', 'R1T' ) === $names ) {
+                $names = array( 'R1T', 'R1S' );
+            }
+            $guide[ $group ] = array(
+                'label'       => implode( ' and ', $names ),
+                'factory'     => $factory,
+                'aftermarket' => $aftermarket,
+            );
+        }
+        ksort( $guide );
+
+        return $guide;
+    }
+
+    /**
      * Get a single wheel by its numeric ID.
      *
      * @param int $id Wheel row ID.

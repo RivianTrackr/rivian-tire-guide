@@ -142,6 +142,39 @@ class Test_RTG_Fitment extends WP_UnitTestCase {
         $this->assertSame( array(), RTG_Database::build_third_party_size_map( array() ) );
     }
 
+    public function test_wheel_size_guide_groups_wheels_by_size() {
+        $wheels = array(
+            array( 'name' => '21" Liquid Tungsten', 'stock_size' => '255/55R21', 'alt_sizes' => '', 'vehicles' => 'R2', 'source' => 'oem', 'fitment_note' => '' ),
+            array( 'name' => '20" Bicolor Carbon', 'stock_size' => '255/60R20', 'alt_sizes' => '', 'vehicles' => 'R2', 'source' => 'oem', 'fitment_note' => '' ),
+            array( 'name' => '20" Black Sand', 'stock_size' => '255/60R20', 'alt_sizes' => '', 'vehicles' => 'R2', 'source' => 'oem', 'fitment_note' => '' ),
+            array( 'name' => '18" Aftermarket', 'stock_size' => '255/70R18', 'alt_sizes' => '', 'vehicles' => 'R2', 'source' => 'third_party', 'fitment_note' => 'Needs spacers.' ),
+            array( 'name' => '22" Super Sport', 'stock_size' => '275/50R22', 'alt_sizes' => '305/45R22', 'vehicles' => 'R1T, R1S', 'source' => 'oem', 'fitment_note' => '' ),
+            array( 'name' => '20" All-Terrain', 'stock_size' => '275/65R20', 'alt_sizes' => '', 'vehicles' => 'R1S, R1T', 'source' => 'oem', 'fitment_note' => '' ),
+            array( 'name' => '22" Aftermarket', 'stock_size' => '275/50R22', 'alt_sizes' => '', 'vehicles' => 'R1T', 'source' => 'third_party', 'fitment_note' => '' ),
+        );
+        $guide = RTG_Database::build_wheel_size_guide( $wheels );
+
+        $this->assertSame( array( 'R1', 'R2' ), array_keys( $guide ) );
+        $this->assertSame( 'R1T and R1S', $guide['R1']['label'] );
+        $this->assertSame( 'R2', $guide['R2']['label'] );
+        $this->assertSame(
+            array(
+                array( 'size' => '275/65R20', 'wheels' => array( '20" All-Terrain' ), 'note' => '' ),
+                array( 'size' => '275/50R22', 'wheels' => array( '22" Super Sport' ), 'note' => '' ),
+                array( 'size' => '305/45R22', 'wheels' => array( '22" Super Sport (alternate)' ), 'note' => '' ),
+            ),
+            $guide['R1']['factory'],
+            'rows sort by rim, an alternate size is labeled, and a wheel listed for both R1s appears once'
+        );
+        $this->assertSame( array(), $guide['R1']['aftermarket'], 'a factory size wins over the same aftermarket size' );
+        $this->assertSame( array( '20" Bicolor Carbon', '20" Black Sand' ), $guide['R2']['factory'][0]['wheels'] );
+        $this->assertSame(
+            array( array( 'size' => '255/70R18', 'wheels' => array( '18" Aftermarket' ), 'note' => 'Needs spacers.' ) ),
+            $guide['R2']['aftermarket']
+        );
+        $this->assertSame( array(), RTG_Database::build_wheel_size_guide( array() ) );
+    }
+
     public function test_wheel_source_normalizes_to_two_values() {
         $this->assertSame( 'third_party', RTG_Database::normalize_wheel_source( 'third_party' ) );
         $this->assertSame( 'third_party', RTG_Database::normalize_wheel_source( ' Aftermarket ' ) );

@@ -2569,45 +2569,57 @@ line-height: 1.1;
   color: #ee383a;
 }
 
-/* === Wheel Drawer Callout === */
+/* === Wheel Drawer Callout ===
+   A quiet card that opens into one row per tire size. No gold here: the
+   Help me choose button is this view's gold. */
 .rtg-wheel-callout {
   background: var(--rtg-bg-card);
   border: 1px solid var(--rtg-border);
-  border-radius: 10px;
+  border-radius: 12px;
   margin: 12px auto 20px;
   overflow: hidden;
 }
 .rtg-wheel-callout-trigger {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   width: 100%;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--rtg-text-muted);
+  min-height: 64px;
+  padding: 16px 24px;
+  text-align: left;
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: color 0.15s;
   font-family: var(--rtg-font-stack);
+  color: var(--rtg-text-muted);
+  transition: background-color 0.15s;
 }
 .rtg-wheel-callout-trigger:hover {
-  color: var(--rtg-accent);
+  background: var(--rtc-raised, #1f2228);
 }
 .rtg-wheel-callout-label {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 2px;
 }
-.rtg-wheel-callout-label i {
-  color: var(--rtg-accent);
+.rtg-wheel-callout-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--rtg-text-heading);
+  text-wrap: balance;
+}
+.rtg-wheel-callout-lede {
   font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--rtg-text-muted);
 }
 .rtg-wheel-callout-chevron {
   margin-left: auto;
-  font-size: 12px;
-  transition: transform 0.25s ease;
+  flex: none;
+  font-size: 14px;
+  transition: transform 0.15s ease;
   color: var(--rtg-text-muted);
 }
 .rtg-wheel-callout.open .rtg-wheel-callout-chevron {
@@ -2616,44 +2628,53 @@ line-height: 1.1;
 .wheel-drawer {
   display: none;
   border-top: 1px solid var(--rtg-border);
-  padding: 20px;
-  color: var(--rtg-text-light);
+  padding: 20px 24px 24px;
+  color: var(--rtg-text-primary);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.45;
 }
-.wheel-drawer-heading {
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 14px;
-  color: var(--rtg-text-heading);
+.wheel-drawer-lede {
+  margin: 16px 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--rtg-text-muted);
 }
-/* --- Vehicle Tabs --- */
+.wheel-tabs + .wheel-drawer-lede,
+.wheel-drawer > .wheel-drawer-lede:first-child {
+  margin-top: 16px;
+}
+.wheel-drawer > .wheel-drawer-lede:first-child {
+  margin-top: 0;
+}
+/* --- Vehicle picker: the neutral segmented control (it picks a vehicle) --- */
 .wheel-tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--rtg-border);
-  padding-bottom: 0;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rtc-text, #ece9e4) 7%, var(--rtc-page, #0e1014));
 }
 .wheel-tab {
-  padding: 7px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  font-family: var(--rtg-font-stack);
-  color: var(--rtg-text-muted);
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 7px;
   background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
+  font-family: var(--rtg-font-stack);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rtg-text-muted);
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-  margin-bottom: -1px;
+  transition: background-color 0.15s, color 0.15s;
 }
-.wheel-tab:hover {
+.wheel-tab:hover:not(.active) {
   color: var(--rtg-text-heading);
 }
 .wheel-tab.active {
-  color: var(--rtg-accent);
-  border-bottom-color: var(--rtg-accent);
+  background: var(--rtg-bg-card);
+  color: var(--rtg-text-heading);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--rtg-border);
 }
 /* --- Tab Panels --- */
 .wheel-tab-panel {
@@ -2662,130 +2683,116 @@ line-height: 1.1;
 .wheel-tab-panel.active {
   display: block;
 }
-/* --- Card Grid --- */
-.wheel-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+/* After a size row is tapped the results scroll in under the site's sticky header. */
+#tireSection {
+  scroll-margin-top: 96px;
 }
-.wheel-card {
-  background: var(--rtg-bg-card);
-  border: 1px solid var(--rtg-border);
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+/* --- Size rows: the whole row is the button --- */
+.wheel-size-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
-.wheel-card-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-bottom: 1px solid var(--rtg-border);
+.wheel-size-list li {
+  margin: 0;
 }
-/* Wheel photos are light-backed: a plate behind them and multiply keep
-   them from glaring as a white block in dark mode. */
-.wheel-card-plate {
-  background: #e4e1db;
-  border-bottom: 1px solid var(--rtg-border);
+.wheel-size-list li + li {
+  border-top: 1px solid var(--rtg-border);
 }
-.wheel-card-plate .wheel-card-img {
-  display: block;
-  border-bottom: 0;
-  mix-blend-mode: multiply;
-}
-html[data-rt-theme="light"] .wheel-card .wheel-card-plate {
-  background: #fff;
-}
-/* A card with no photo keeps the image slot, holding a muted wheel glyph so
-   every card in the grid is the same height. */
-.wheel-card-img-placeholder {
+.wheel-size-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--rtg-bg-deep);
-  color: var(--rtg-text-muted);
-  opacity: 0.6;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 8px;
+  margin: 0 -8px;
+  box-sizing: content-box;
+  max-width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-family: var(--rtg-font-stack);
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
-.wheel-card-img-placeholder svg {
-  width: 56px;
-  height: 56px;
+.wheel-size-row:hover {
+  background: var(--rtc-raised, #1f2228);
 }
-.wheel-card-body {
-  padding: 12px 14px;
+.wheel-size-row:hover .wheel-size-code {
+  background: var(--rtg-bg-card);
+}
+.wheel-size-row:focus-visible {
+  outline: 2px solid var(--rtg-focus);
+  outline-offset: 2px;
+}
+.wheel-size-row:disabled {
+  cursor: default;
+}
+.wheel-size-row:disabled:hover {
+  background: transparent;
+}
+.wheel-size-text {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
 }
-.wheel-card-name {
+.wheel-size-code {
+  flex: none;
+  min-width: 112px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--rtc-raised, #1f2228);
+  color: var(--rtg-text-heading);
+  font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.wheel-size-wheels {
   font-size: 14px;
-  font-weight: 700;
+  line-height: 1.45;
+  color: var(--rtg-text-muted);
+  text-wrap: pretty;
+}
+/* Looks like the outline button; the row itself takes the tap. */
+.wheel-size-action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--rtg-control);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rtg-text-heading);
+  white-space: nowrap;
+}
+.wheel-size-row:disabled .wheel-size-action {
+  border-color: transparent;
+  padding: 0;
+  font-weight: 500;
+  color: var(--rtc-muted, #8f8c85);
+}
+.wheel-section-heading {
+  margin: 24px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--rtg-text-heading);
 }
-.wheel-card-sizes {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.wheel-card-label {
-  font-size: 12px;
-  font-weight: 600;
-color: var(--rtg-text-muted);
-  min-width: 34px;
-}
-/* Section headings inside a vehicle tab, shown only when it lists both
-   factory wheels and aftermarket setups. */
-.wheel-section-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 700;
-color: var(--rtg-text-muted);
-}
-.wheel-section-heading::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--rtg-border);
-}
-.wheel-section-heading.is-third-party {
-  color: #8f8c85;
-}
-.wheel-card-grid + .wheel-section-heading {
-  margin-top: 18px;
-}
-.wheel-card {
-  position: relative;
-}
-.wheel-card-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  font-size: 12px;
-  font-weight: 700;
-padding: 3px 8px;
-  border-radius: 6px;
-  color: #8f8c85;
-  background: color-mix(in srgb, #8f8c85 18%, var(--rtg-bg-deep));
-  border: 1px solid color-mix(in srgb, #8f8c85 45%, transparent);
-}
-.wheel-card-note {
-  margin: 2px 0 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--rtg-text-muted);
-}
-.wheel-card-sizes code {
-  background-color: var(--rtg-border);
-  color: var(--rtg-text-light);
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
-  display: inline-block;
+.wheel-section-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--rtc-muted, #8f8c85);
 }
 
 /* === Rating Stars (SVG-based with half-star support) === */
@@ -3101,15 +3108,17 @@ a.rtg-review-card-title-link:hover {
   .search-input {
     font-size: 16px !important;
   }
-  .wheel-card-grid {
-    grid-template-columns: 1fr;
+  .rtg-wheel-callout-trigger {
+    padding: 16px;
   }
-  .wheel-tabs {
-    gap: 2px;
+  .wheel-drawer {
+    padding: 16px 16px 20px;
   }
-  .wheel-tab {
-    padding: 7px 12px;
-    font-size: 12px;
+  .wheel-size-text {
+    gap: 6px 12px;
+  }
+  .wheel-size-row:not(:disabled) .wheel-size-action {
+    display: none;
   }
   #compareBar {
     flex-wrap: wrap;
