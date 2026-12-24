@@ -23,7 +23,7 @@ export const ALLOWED_LINK_DOMAINS = [
   'coopertire.com', 'bfgoodrichtires.com', 'firestone.com', 'generaltire.com',
   'hankooktire.com', 'kumhotire.com', 'nexentire.com', 'toyo.com', 'falkentire.com',
   'nittotire.com', 'autozone.com', 'pepboys.com', 'ntb.com', 'simpletire.com',
-  'prioritytire.com', 'evsportline.com', 'tsportline.com',
+  'prioritytire.com', 'evsportline.com', 'tsportline.com', 'tototires.com',
   'anrdoezrs.net', 'dpbolvw.net', 'jdoqocy.com', 'kqzyfj.com', 'tkqlhce.com',
   'commission-junction.com', 'cj.com', 'linksynergy.com', 'click.linksynergy.com',
   'shareasale.com', 'avantlink.com', 'impact.com', 'partnerize.com',

@@ -34,6 +34,7 @@ class RTG_Retailer {
         'ntb.com'               => 'NTB',
         'evsportline.com'       => 'EV Sportline',
         'tsportline.com'        => 'T Sportline',
+        'tototires.com'         => 'TOTO Tires',
         'goodyear.com'          => 'Goodyear',
         'michelinman.com'       => 'Michelin',
         'bfgoodrichtires.com'   => 'BFGoodrich',
