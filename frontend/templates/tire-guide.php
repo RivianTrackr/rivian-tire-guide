@@ -254,124 +254,72 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
 $rtg_wheels = RTG_Database::get_all_wheels();
 if ( ! empty( $rtg_wheels ) ) :
 ?>
+<?php
+// The wheel guide answers "which size do I need": one row per tire size,
+// with the wheels that take it, and a tap sets the size filter.
+$rtg_wheel_guide = RTG_Database::build_wheel_size_guide( $rtg_wheels );
+?>
 <div id="wheelDrawerContainer" class="rtg-wheel-callout">
   <button id="wheelDrawerTrigger" class="rtg-wheel-callout-trigger" aria-expanded="false" aria-controls="wheelDrawer">
     <span class="rtg-wheel-callout-label">
-      Not sure which tire fits your Rivian?
+      <span class="rtg-wheel-callout-title">Not sure which tire fits your Rivian?</span>
+      <span class="rtg-wheel-callout-lede">Find your wheel to see the size it takes.</span>
     </span>
     <i class="fa-solid fa-chevron-down rtg-wheel-callout-chevron" aria-hidden="true"></i>
   </button>
   <div id="wheelDrawer" class="wheel-drawer">
-    <p class="wheel-drawer-heading">Rivian wheel guide</p>
-    <?php
-    // Build vehicle groups from wheel data: factory wheels first, then the
-    // aftermarket setups the guide lists, each under its own heading.
-    $rtg_vehicle_groups = array();
-    foreach ( $rtg_wheels as $rtg_wheel ) {
-      $vehicle_list = array_filter( array_map( 'trim', explode( ',', $rtg_wheel['vehicles'] ) ) );
-      $rtg_source   = RTG_Database::is_third_party_wheel( $rtg_wheel ) ? 'third_party' : 'oem';
-      foreach ( $vehicle_list as $vehicle ) {
-        if ( ! isset( $rtg_vehicle_groups[ $vehicle ] ) ) {
-          $rtg_vehicle_groups[ $vehicle ] = array( 'oem' => array(), 'third_party' => array() );
-        }
-        $rtg_vehicle_groups[ $vehicle ][ $rtg_source ][] = $rtg_wheel;
-      }
-    }
-    $rtg_vehicle_names = array_keys( $rtg_vehicle_groups );
-    $rtg_wheel_sections = array(
-      'oem'         => 'Factory wheels',
-      'third_party' => 'Aftermarket setups',
-    );
-    ?>
-    <div class="wheel-tabs" role="tablist" aria-label="Filter wheels by vehicle">
-      <?php foreach ( $rtg_vehicle_names as $idx => $vehicle_name ) : ?>
+    <?php if ( count( $rtg_wheel_guide ) > 1 ) : ?>
+    <div class="wheel-tabs" role="tablist" aria-label="Pick your Rivian">
+      <?php $rtg_idx = 0; foreach ( $rtg_wheel_guide as $rtg_group => $rtg_guide ) : ?>
         <button
-          class="wheel-tab<?php echo 0 === $idx ? ' active' : ''; ?>"
+          type="button"
+          class="wheel-tab<?php echo 0 === $rtg_idx ? ' active' : ''; ?>"
           role="tab"
-          aria-selected="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
-          aria-controls="wheelPanel-<?php echo esc_attr( sanitize_title( $vehicle_name ) ); ?>"
-          id="wheelTab-<?php echo esc_attr( sanitize_title( $vehicle_name ) ); ?>"
-          data-vehicle="<?php echo esc_attr( sanitize_title( $vehicle_name ) ); ?>"
-        ><?php echo esc_html( $vehicle_name ); ?></button>
-      <?php endforeach; ?>
+          aria-selected="<?php echo 0 === $rtg_idx ? 'true' : 'false'; ?>"
+          aria-controls="wheelPanel-<?php echo esc_attr( sanitize_title( $rtg_group ) ); ?>"
+          id="wheelTab-<?php echo esc_attr( sanitize_title( $rtg_group ) ); ?>"
+          data-vehicle="<?php echo esc_attr( $rtg_group ); ?>"
+        ><?php echo esc_html( $rtg_guide['label'] ); ?></button>
+      <?php $rtg_idx++; endforeach; ?>
     </div>
-    <?php foreach ( $rtg_vehicle_names as $idx => $vehicle_name ) :
-      $slug = sanitize_title( $vehicle_name );
+    <?php endif; ?>
+    <p class="wheel-drawer-lede">Your size is printed on the tire sidewall, like 275/65R20. Or find your wheel below.</p>
+    <?php $rtg_idx = 0; foreach ( $rtg_wheel_guide as $rtg_group => $rtg_guide ) :
+      $rtg_slug = sanitize_title( $rtg_group );
     ?>
     <div
-      class="wheel-tab-panel<?php echo 0 === $idx ? ' active' : ''; ?>"
+      class="wheel-tab-panel<?php echo 0 === $rtg_idx ? ' active' : ''; ?>"
       role="tabpanel"
-      id="wheelPanel-<?php echo esc_attr( $slug ); ?>"
-      aria-labelledby="wheelTab-<?php echo esc_attr( $slug ); ?>"
-      <?php echo 0 !== $idx ? 'hidden' : ''; ?>
+      id="wheelPanel-<?php echo esc_attr( $rtg_slug ); ?>"
+      aria-labelledby="wheelTab-<?php echo esc_attr( $rtg_slug ); ?>"
+      data-vehicle="<?php echo esc_attr( $rtg_group ); ?>"
+      <?php echo 0 !== $rtg_idx ? 'hidden' : ''; ?>
     >
-      <?php
-      // Only vehicles with both kinds get the section headings; a tab of
-      // factory wheels alone reads as it always has.
-      $rtg_show_sections = ! empty( $rtg_vehicle_groups[ $vehicle_name ]['third_party'] );
-      foreach ( $rtg_wheel_sections as $rtg_section => $rtg_section_label ) :
-        $rtg_section_wheels = $rtg_vehicle_groups[ $vehicle_name ][ $rtg_section ];
-        if ( empty( $rtg_section_wheels ) ) {
+      <?php foreach ( array( 'factory', 'aftermarket' ) as $rtg_kind ) :
+        if ( empty( $rtg_guide[ $rtg_kind ] ) ) {
           continue;
         }
-        $rtg_is_third = 'third_party' === $rtg_section;
       ?>
-      <?php if ( $rtg_show_sections ) : ?>
-      <p class="wheel-section-heading<?php echo $rtg_is_third ? ' is-third-party' : ''; ?>"><?php echo esc_html( $rtg_section_label ); ?></p>
+      <?php if ( 'aftermarket' === $rtg_kind ) : ?>
+      <p class="wheel-section-heading">Aftermarket setups</p>
+      <p class="wheel-section-note">Not offered by Rivian. Owners run these, and fitment may vary.</p>
       <?php endif; ?>
-      <div class="wheel-card-grid">
-        <?php foreach ( $rtg_section_wheels as $rtg_wheel ) :
-          $alt_list = array_filter( array_map( 'trim', explode( ',', $rtg_wheel['alt_sizes'] ) ) );
-        ?>
-        <div class="wheel-card<?php echo $rtg_is_third ? ' is-third-party' : ''; ?>">
-          <?php if ( $rtg_is_third ) : ?>
-            <span class="wheel-card-badge">3rd-party</span>
-          <?php endif; ?>
-          <?php if ( ! empty( $rtg_wheel['image'] ) ) : ?>
-            <div class="wheel-card-plate"><img class="wheel-card-img" src="<?php echo esc_url( $rtg_wheel['image'] ); ?>" alt="<?php echo esc_attr( $rtg_wheel['name'] ); ?>" /></div>
-          <?php else : ?>
-            <?php // No photo: a wheel glyph keeps the card the height of its neighbors without implying a product. ?>
-            <div class="wheel-card-img wheel-card-img-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                <circle cx="32" cy="32" r="28" />
-                <circle cx="32" cy="32" r="19" />
-                <circle cx="32" cy="32" r="5" />
-                <path d="M32 13v14M32 37v14M13 32h14M37 32h14M18.6 18.6l9.9 9.9M35.5 35.5l9.9 9.9M45.4 18.6l-9.9 9.9M28.5 35.5l-9.9 9.9" />
-              </svg>
-            </div>
-          <?php endif; ?>
-          <div class="wheel-card-body">
-            <strong class="wheel-card-name"><?php echo esc_html( $rtg_wheel['name'] ); ?></strong>
-            <?php if ( $rtg_is_third ) : ?>
-            <div class="wheel-card-sizes">
-              <span class="wheel-card-label">Fits</span>
-              <code><?php echo esc_html( $rtg_wheel['stock_size'] ); ?></code>
-              <?php foreach ( $alt_list as $alt ) : ?>
-                <code><?php echo esc_html( $alt ); ?></code>
-              <?php endforeach; ?>
-            </div>
-            <p class="wheel-card-note">Not offered by Rivian.<?php echo ! empty( $rtg_wheel['fitment_note'] ) ? ' ' . esc_html( $rtg_wheel['fitment_note'] ) : ''; ?> Fitment may vary.</p>
-            <?php else : ?>
-            <div class="wheel-card-sizes">
-              <span class="wheel-card-label">Stock</span>
-              <code><?php echo esc_html( $rtg_wheel['stock_size'] ); ?></code>
-            </div>
-            <?php if ( ! empty( $alt_list ) ) : ?>
-            <div class="wheel-card-sizes">
-              <span class="wheel-card-label">Alt</span>
-              <?php foreach ( $alt_list as $alt ) : ?>
-                <code><?php echo esc_html( $alt ); ?></code>
-              <?php endforeach; ?>
-            </div>
-            <?php endif; ?>
-            <?php endif; ?>
-          </div>
-        </div>
+      <ul class="wheel-size-list">
+        <?php foreach ( $rtg_guide[ $rtg_kind ] as $rtg_row ) : ?>
+        <li>
+          <button type="button" class="wheel-size-row" data-size="<?php echo esc_attr( $rtg_row['size'] ); ?>" data-vehicle="<?php echo esc_attr( $rtg_group ); ?>">
+            <span class="wheel-size-text">
+              <code class="wheel-size-code"><?php echo esc_html( $rtg_row['size'] ); ?></code>
+              <span class="wheel-size-wheels"><?php echo esc_html( implode( ', ', $rtg_row['wheels'] ) ); ?><?php echo '' !== $rtg_row['note'] ? '. ' . esc_html( $rtg_row['note'] ) : ''; ?></span>
+            </span>
+            <span class="wheel-size-action">Show tires</span>
+          </button>
+        </li>
         <?php endforeach; ?>
-      </div>
+      </ul>
       <?php endforeach; ?>
     </div>
-    <?php endforeach; ?>
+    <?php $rtg_idx++; endforeach; ?>
   </div>
 </div>
 <?php endif; ?>

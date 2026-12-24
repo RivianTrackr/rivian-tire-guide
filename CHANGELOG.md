@@ -4,6 +4,13 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.0] - 2026-12-23
+
+### Changed
+- **The wheel guide leads with tire sizes.** "Not sure which tire fits your Rivian?" opened into large wheel photos two to a row (one per screen on phones) under gold tabs, and the sizes were plain text. It now lists one row per tire size with the wheels that take it, for example `275/65R20` with 20" All-Terrain and Dune. R1T and R1S share one "R1T and R1S" choice, since they list the same wheels, and the picker is the neutral segmented control (it picks a vehicle) instead of gold tabs. Aftermarket sizes sit under their own heading with one note. The closed card gets a heading and a line under it. Jose picked option B from the mockups.
+- **A size row sets the filters.** Tapping a row sets the vehicle and size filters, clears the search, closes the drawer and scrolls to the results (`#tireSection` gets a 96px `scroll-margin-top` for the sticky header). A size with no tires in the catalog shows "None listed yet" and is disabled. The drawer opens on the vehicle already picked in the R1/R2 switch.
+- New pure `RTG_Database::build_wheel_size_guide()` groups wheel rows by vehicle (R1T and R1S as R1, like the size filter) and size, sorts by rim, labels alternate sizes, and lets a factory listing win over the same aftermarket size. Test in `tests/test-fitment.php`. Template in `frontend/templates/tire-guide.php`, handler in `frontend/js/rivian-tires.js`, styles in `frontend/css/rivian-tires.css` (the `.wheel-card*` rules are gone).
+
 ## [2.21.4] - 2026-12-23
 
 ### Fixed

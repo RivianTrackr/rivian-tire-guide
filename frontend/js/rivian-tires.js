@@ -22,7 +22,7 @@ import {
   populateDropdown, populateSizeDropdownGrouped,
   populateVehicleToggle, getSelectedVehicle, setActiveVehicle, cascadeVehicleToSizes,
   applyFiltersFromURL, applyCompareFromURL, applyTireDeepLink,
-  applyShortcodePrefilters,
+  applyShortcodePrefilters, restoreDetachedFilterOptions,
   setUpdateCompareBar, adaptPriceSlider
 } from './modules/filters.js';
 import { isServerSide, fetchTiresFromServer, fetchDropdownOptions, serverSideFilterAndRender } from './modules/server.js';
@@ -355,24 +355,71 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawer = getDOMElement("wheelDrawer");
   const wheelCallout = getDOMElement("wheelDrawerContainer");
   if (trigger && drawer && wheelCallout) {
+    const wheelTabs = wheelCallout.querySelectorAll(".wheel-tab");
+    const wheelPanels = wheelCallout.querySelectorAll(".wheel-tab-panel");
+    const selectWheelTab = (tab) => {
+      wheelTabs.forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+      wheelPanels.forEach((p) => { p.classList.remove("active"); p.hidden = true; });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel) { panel.classList.add("active"); panel.hidden = false; }
+    };
+
+    // A size the catalog has no tires in yet can't filter to anything.
+    const markEmptySizes = () => {
+      const sizes = Array.isArray(state.VALID_SIZES) ? state.VALID_SIZES : [];
+      if (!sizes.length) return;
+      wheelCallout.querySelectorAll(".wheel-size-row").forEach((row) => {
+        const listed = sizes.includes(row.dataset.size);
+        row.disabled = !listed;
+        const action = row.querySelector(".wheel-size-action");
+        if (action) action.textContent = listed ? "Show tires" : "None listed yet";
+      });
+    };
+
     trigger.addEventListener("click", () => {
       const isOpen = wheelCallout.classList.toggle("open");
       drawer.style.display = isOpen ? "block" : "none";
       trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (!isOpen) return;
+      // Open on the vehicle the guide is already showing.
+      const vehicle = getSelectedVehicle();
+      const match = vehicle && Array.from(wheelTabs).find((t) => t.dataset.vehicle === vehicle);
+      if (match) selectWheelTab(match);
+      markEmptySizes();
     });
 
-    // Vehicle tab switching inside wheel drawer.
-    const wheelTabs = wheelCallout.querySelectorAll(".wheel-tab");
-    const wheelPanels = wheelCallout.querySelectorAll(".wheel-tab-panel");
-    wheelTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        wheelTabs.forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
-        wheelPanels.forEach((p) => { p.classList.remove("active"); p.hidden = true; });
-        tab.classList.add("active");
-        tab.setAttribute("aria-selected", "true");
-        const panel = document.getElementById(tab.getAttribute("aria-controls"));
-        if (panel) { panel.classList.add("active"); panel.hidden = false; }
-      });
+    wheelTabs.forEach((tab) => tab.addEventListener("click", () => selectWheelTab(tab)));
+
+    // A size row sets the vehicle and size filters, closes the drawer and
+    // brings the matching tires into view.
+    wheelCallout.addEventListener("click", (e) => {
+      const row = e.target.closest(".wheel-size-row");
+      if (!row || row.disabled) return;
+      restoreDetachedFilterOptions();
+      const vehicle = row.dataset.vehicle || '';
+      if (vehicle && Array.isArray(state.VALID_VEHICLES) && state.VALID_VEHICLES.includes(vehicle)) {
+        setActiveVehicle(vehicle, true);
+        cascadeVehicleToSizes(vehicle, state.VALID_SIZES || []);
+      }
+      const sizeEl = getDOMElement("filterSize");
+      if (sizeEl) {
+        sizeEl.value = Array.from(sizeEl.options).some((o) => o.value === row.dataset.size) ? row.dataset.size : '';
+      }
+      const search = getDOMElement("searchInput");
+      if (search) search.value = '';
+      state.lastFilterState = null;
+      if (isServerSide()) {
+        serverSideFilterAndRender();
+      } else {
+        filterAndRender();
+      }
+      wheelCallout.classList.remove("open");
+      drawer.style.display = "none";
+      trigger.setAttribute('aria-expanded', 'false');
+      const results = getDOMElement("tireSection");
+      if (results) results.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   }
 });
