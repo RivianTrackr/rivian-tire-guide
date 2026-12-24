@@ -6,39 +6,12 @@
  * (already rendered to safe HTML by RTG_Whats_New, the same view the
  * standalone page draws from) and shown in the shared dialog shell:
  * Escape closes, Tab is trapped, focus returns to the pill.
- *
- * A dot on the pill means the newest release is one this browser hasn't
- * opened yet. That's remembered in localStorage, the way the vehicle
- * toggle is: a preference of this browser, nothing the server needs.
  */
 
 import { openDialog } from './dialog.js';
 
-export const SEEN_STORAGE_KEY = 'rtg_seen_version';
-
 function settings() {
   return (typeof rtgData !== 'undefined' && rtgData.settings) ? rtgData.settings : {};
-}
-
-export function readSeenVersion() {
-  try {
-    return window.localStorage.getItem(SEEN_STORAGE_KEY) || '';
-  } catch (e) {
-    return '';
-  }
-}
-
-export function writeSeenVersion(version) {
-  try {
-    window.localStorage.setItem(SEEN_STORAGE_KEY, String(version || ''));
-  } catch (e) {
-    // Private mode or storage disabled: the dot just shows every visit.
-  }
-}
-
-/** True when the newest release is one this browser hasn't opened yet. */
-export function hasUnseen(latest, seen) {
-  return Boolean(latest) && latest !== seen;
 }
 
 let fetchPromise = null;
@@ -147,10 +120,6 @@ function openWhatsNew(trigger) {
       link.textContent = 'Open as a page';
       foot.appendChild(link);
       body.appendChild(foot);
-    }
-    if (data.latest) {
-      writeSeenVersion(data.latest);
-      updateDot();
     }
   }).catch(() => {
     if (!overlay.isConnected) return;
