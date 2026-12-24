@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.21.3] - 2026-12-23
+
+### Fixed
+- **TOTO Tires links work.** `tototires.com` joins the link allowlist in `frontend/js/modules/allowed-domains.js` and its copy in `rtg-shared.js`, and `RTG_Retailer::NAMES` labels it "TOTO Tires". The new Continental WinterContact TS 850 P 255/60R20 links to TOTO, and the guide card showed "Coming soon" because the link failed the allowlist; the tire page already rendered it.
+
 ## [2.21.2] - 2026-12-15
 
 ### Changed
