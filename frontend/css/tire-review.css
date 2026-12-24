@@ -103,7 +103,7 @@
   border: 2px solid transparent;
   border-radius: 10px;
   color: var(--rtg-text-primary);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   font-family: inherit;
   line-height: normal;
@@ -376,7 +376,7 @@ margin-bottom: 2px;
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--rtg-text-primary);
-  font-size: 14px;
+  font-size: 16px;
   font-family: inherit;
   -webkit-appearance: none;
   appearance: none;

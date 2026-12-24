@@ -82,7 +82,7 @@
   border: 2px solid transparent !important;
   background-color: var(--rtg-bg-input) !important;
   color: var(--rtg-text-primary) !important;
-  font-size: 15px !important;
+  font-size: 16px !important;
   font-weight: 500 !important;
   transition: all 0.2s ease !important;
   box-sizing: border-box !important;
@@ -635,7 +635,7 @@ color: var(--rtg-text-heading);
   background-position: right 12px center;
   color: var(--rtg-text-primary);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   appearance: none;
   -webkit-appearance: none;
@@ -1084,7 +1084,7 @@ color: var(--rtg-text-muted);
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--rtg-text-primary);
   background: var(--rtg-bg-input);
   border: 1px solid var(--rtg-border);
@@ -3505,4 +3505,9 @@ a.rtg-review-card-title-link:hover {
 .tire-card-details-link {
   padding-block: 10px;
   margin-block: -10px;
+}
+
+/* The sort menu is drawn as a 14px chip. On touch screens it goes to 16px so iOS doesn't zoom when it opens. */
+@media (pointer: coarse) {
+  .sort-wrapper select { font-size: 16px; }
 }

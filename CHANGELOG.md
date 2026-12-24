@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.1] - 2026-12-24
+
+### Changed
+- **Form fields are 16px so iPhones don't zoom on tap.** The catalog search, the filter selects, the advisor's selects and notes, and the review form's search, fields and text box were 14 to 15px. The sort menu stays a 14px chip on desktop and goes to 16px on touch screens.
+
 ## [2.22.0] - 2026-12-23
 
 ### Changed
