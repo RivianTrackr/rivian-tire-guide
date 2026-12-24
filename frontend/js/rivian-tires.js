@@ -106,7 +106,8 @@ function setupEventDelegation() {
   }, true);
 
   document.addEventListener('mouseleave', function(e) {
-    const container = e.target.closest('.rating-stars');
+    // Leaving the window fires this on the document itself, which has no closest().
+    const container = e.target.closest ? e.target.closest('.rating-stars') : null;
     if (!container) return;
 
     const stars = container.querySelectorAll('.star');

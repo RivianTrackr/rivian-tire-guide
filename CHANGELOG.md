@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.21.4] - 2026-12-23
+
+### Fixed
+- **The Changelog popup loads the notes again.** 2.21.0 removed `updateDot()` from `frontend/js/modules/whats-new.js` with the gold dot but left its call after the notes render, so every open threw a `ReferenceError` and the `.catch()` replaced the notes with "The notes couldn't be loaded." The call goes, along with the seen-version helpers (`readSeenVersion`, `writeSeenVersion`, `hasUnseen`, `rtg_seen_version` in localStorage) that only fed the dot. The REST endpoint and the standalone page were fine.
+- **No console error when the pointer leaves the window.** The capturing `mouseleave` listener in `frontend/js/rivian-tires.js` called `e.target.closest()` on the document itself; it now checks for `closest` first, as `tire-page.js` does.
+
 ## [2.21.3] - 2026-12-23
 
 ### Fixed
