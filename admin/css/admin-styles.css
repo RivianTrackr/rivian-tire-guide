@@ -1899,6 +1899,60 @@ a.rtg-stat-card:focus {
     color: #c41e3a;
 }
 
+/* Row links that are always visible, for tables short enough to not need the
+   hover reveal. Each link is a 40px tap area. */
+.rtg-table .rtg-row-links {
+    display: inline-flex;
+    gap: 4px;
+    margin: -8px 0;
+}
+
+.rtg-table .rtg-row-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 8px;
+    font-size: 13px;
+    color: var(--rtg-text-secondary);
+    text-decoration: none;
+}
+
+.rtg-table .rtg-row-links a:hover {
+    color: var(--rtg-action-text);
+    text-decoration: underline;
+}
+
+.rtg-table .rtg-row-links a.is-delete,
+.rtg-table .rtg-row-links a.is-delete:hover {
+    color: var(--rtg-error-text);
+}
+
+/* A labeled group of rows inside one table. */
+.rtg-table .rtg-row-group th {
+    padding: 20px 16px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rtg-text-secondary);
+    text-align: left;
+}
+
+/* Wheels screen: one table per vehicle, so the columns have to line up from
+   card to card. */
+.rtg-table.rtg-wheel-table th,
+.rtg-table.rtg-wheel-table td {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.rtg-wheel-table .column-size {
+    width: 220px;
+    white-space: nowrap;
+}
+
+.rtg-wheel-table .column-actions {
+    width: 1%;
+}
+
 .rtg-table td.rtg-mono,
 .rtg-table .rtg-mono {
     font-family: var(--rtg-font-mono);
@@ -2912,6 +2966,21 @@ a.rtg-stat-card:focus {
     .rtg-table tbody td {
         padding: 10px 12px;
         font-size: 13px;
+    }
+
+    .rtg-table.rtg-wheel-table th,
+    .rtg-table.rtg-wheel-table td {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .rtg-wheel-table .column-size {
+        width: 1%;
+    }
+
+    /* The wheel name is the edit link, and it needs the room. */
+    .rtg-wheel-table .rtg-row-links a:not(.is-delete) {
+        display: none;
     }
 
     .rtg-search-box input[type="search"],

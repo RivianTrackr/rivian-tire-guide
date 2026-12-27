@@ -6,13 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 $editing_id = isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0;
 $wheel = $editing_id ? RTG_Database::get_wheel( $editing_id ) : null;
 $is_edit = (bool) $wheel;
-$page_title = $is_edit ? 'Edit Wheel' : 'Add Wheel';
+$page_title = $is_edit ? 'Edit wheel' : 'Add wheel';
 
 $defaults = array(
     'name'         => '',
     'stock_size'   => '',
     'alt_sizes'    => '',
-    'image'        => '',
     'vehicles'     => '',
     'source'       => RTG_Database::WHEEL_SOURCE_OEM,
     'fitment_note' => '',
@@ -59,22 +58,21 @@ $dd_sizes = RTG_Admin::get_dropdown_options( 'sizes' );
 
         <div class="rtg-edit-grid">
 
-            <!-- Wheel Info -->
             <div class="rtg-card">
                 <div class="rtg-card-header">
-                    <h2>Wheel Configuration</h2>
+                    <h2>Wheel and sizes</h2>
                 </div>
                 <div class="rtg-card-body">
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">
                             <label class="rtg-field-label" for="wheel_name">Name <span class="rtg-badge-required">Required</span></label>
                         </div>
-                        <p class="rtg-field-description">Display name shown in the wheel guide (e.g. 20" All-Terrain / Dark).</p>
+                        <p class="rtg-field-description">Shown next to its tire size in the wheel guide.</p>
                         <input type="text" id="wheel_name" name="wheel_name" value="<?php echo esc_attr( $v['name'] ); ?>" required placeholder='e.g. 20" All-Terrain / Dark'>
                     </div>
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">
-                            <label class="rtg-field-label" for="stock_size">Stock Size <span class="rtg-badge-required">Required</span></label>
+                            <label class="rtg-field-label" for="stock_size">Stock size <span class="rtg-badge-required">Required</span></label>
                         </div>
                         <p class="rtg-field-description">The factory-default tire size for this wheel. For a third-party wheel, the size it is usually run with.</p>
                         <?php
@@ -92,10 +90,39 @@ $dd_sizes = RTG_Admin::get_dropdown_options( 'sizes' );
                     </div>
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">
-                            <label class="rtg-field-label" for="alt_sizes">Alternate Sizes</label>
+                            <label class="rtg-field-label" for="alt_sizes">Alternate sizes</label>
                         </div>
-                        <p class="rtg-field-description">Comma-separated list of alternative tire sizes (e.g. 275/60R20, 285/50R22).</p>
+                        <p class="rtg-field-description">Other sizes this wheel takes, separated by commas.</p>
                         <input type="text" id="alt_sizes" name="alt_sizes" value="<?php echo esc_attr( $v['alt_sizes'] ); ?>" class="rtg-input-wide" placeholder="e.g. 275/60R20, 285/50R22">
+                    </div>
+                    <div class="rtg-field-row">
+                        <div class="rtg-field-label-row">
+                            <label class="rtg-field-label" for="sort_order">Order</label>
+                        </div>
+                        <p class="rtg-field-description">When wheels share a tire size, the lowest number is listed first.</p>
+                        <input type="number" id="sort_order" name="sort_order" value="<?php echo esc_attr( $v['sort_order'] ); ?>" min="0" class="rtg-input-small">
+                    </div>
+                </div>
+            </div>
+
+            <div class="rtg-card">
+                <div class="rtg-card-header">
+                    <h2>Fit</h2>
+                </div>
+                <div class="rtg-card-body">
+                    <div class="rtg-field-row">
+                        <div class="rtg-field-label-row">
+                            <label class="rtg-field-label">Vehicles</label>
+                        </div>
+                        <p class="rtg-field-description">The Rivians this wheel fits.</p>
+                        <div class="rtg-choice-list is-inline">
+                            <?php foreach ( $vehicle_options as $vehicle ) : ?>
+                                <label class="rtg-checkbox-label">
+                                    <input type="checkbox" name="vehicles[]" value="<?php echo esc_attr( $vehicle ); ?>" <?php checked( in_array( $vehicle, $selected_vehicles, true ) ); ?>>
+                                    <?php echo esc_html( $vehicle ); ?>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">
@@ -117,50 +144,8 @@ $dd_sizes = RTG_Admin::get_dropdown_options( 'sizes' );
                         <div class="rtg-field-label-row">
                             <label class="rtg-field-label" for="fitment_note">Fitment note</label>
                         </div>
-                        <p class="rtg-field-description">One or two sentences, third-party wheels only. Shown under the tire page's third-party notice, in the card's info tooltip, and on the wheel guide card. For example: "Needs an 8.5-inch or wider wheel around ET35. Some owners report light rubbing at full lock."</p>
+                        <p class="rtg-field-description">One or two sentences, third-party wheels only. Shown under the tire page's third-party notice, in the card's info tooltip, and next to the size in the wheel guide. For example: "Needs an 8.5-inch or wider wheel around ET35. Some owners report light rubbing at full lock."</p>
                         <textarea id="fitment_note" name="fitment_note" rows="2" maxlength="255" class="rtg-input-wide"><?php echo esc_textarea( $v['fitment_note'] ); ?></textarea>
-                    </div>
-                    <div class="rtg-field-row">
-                        <div class="rtg-field-label-row">
-                            <label class="rtg-field-label" for="wheel_image">Image URL</label>
-                        </div>
-                        <p class="rtg-field-description">URL of the wheel image.</p>
-                        <input type="url" id="wheel_image" name="wheel_image" value="<?php echo esc_attr( $v['image'] ); ?>" class="rtg-input-wide">
-                        <?php if ( ! empty( $v['image'] ) ) : ?>
-                            <div class="rtg-image-preview">
-                                <img src="<?php echo esc_url( $v['image'] ); ?>" alt="Preview">
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Vehicle & Ordering -->
-            <div class="rtg-card">
-                <div class="rtg-card-header">
-                    <h2>Vehicles &amp; Ordering</h2>
-                </div>
-                <div class="rtg-card-body">
-                    <div class="rtg-field-row">
-                        <div class="rtg-field-label-row">
-                            <label class="rtg-field-label">Vehicles</label>
-                        </div>
-                        <p class="rtg-field-description">Select which Rivian vehicles use this wheel configuration.</p>
-                        <div class="rtg-choice-list is-inline">
-                            <?php foreach ( $vehicle_options as $vehicle ) : ?>
-                                <label class="rtg-checkbox-label">
-                                    <input type="checkbox" name="vehicles[]" value="<?php echo esc_attr( $vehicle ); ?>" <?php checked( in_array( $vehicle, $selected_vehicles, true ) ); ?>>
-                                    <?php echo esc_html( $vehicle ); ?>
-                                </label>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                    <div class="rtg-field-row">
-                        <div class="rtg-field-label-row">
-                            <label class="rtg-field-label" for="sort_order">Sort Order</label>
-                        </div>
-                        <p class="rtg-field-description">Lower numbers appear first (0 = default).</p>
-                        <input type="number" id="sort_order" name="sort_order" value="<?php echo esc_attr( $v['sort_order'] ); ?>" min="0" class="rtg-input-small">
                     </div>
                 </div>
             </div>

@@ -175,6 +175,28 @@ class Test_RTG_Fitment extends WP_UnitTestCase {
         $this->assertSame( array(), RTG_Database::build_wheel_size_guide( array() ) );
     }
 
+    public function test_admin_wheel_groups_keep_every_wheel() {
+        $wheels = array(
+            array( 'id' => 1, 'name' => '18" Aftermarket', 'stock_size' => '275/65R18', 'vehicles' => 'R2', 'source' => 'third_party' ),
+            array( 'id' => 2, 'name' => '21" Liquid Tungsten', 'stock_size' => '255/55R21', 'vehicles' => 'R2', 'source' => 'oem' ),
+            array( 'id' => 3, 'name' => '20" Bicolor Carbon', 'stock_size' => '255/60R20', 'vehicles' => 'R2', 'source' => 'oem' ),
+            array( 'id' => 4, 'name' => '20" Black Sand', 'stock_size' => '255/60R20', 'vehicles' => 'R2', 'source' => 'oem' ),
+            array( 'id' => 5, 'name' => '22" Range', 'stock_size' => '275/50R22', 'vehicles' => 'R1T, R1S', 'source' => 'oem' ),
+            array( 'id' => 6, 'name' => '22" Aftermarket', 'stock_size' => '275/50R22', 'vehicles' => 'R1T', 'source' => 'third_party' ),
+            array( 'id' => 7, 'name' => 'Loose', 'stock_size' => '255/65R19', 'vehicles' => '', 'source' => 'oem' ),
+        );
+        $groups = RTG_Database::group_wheels_by_vehicle( $wheels );
+
+        $this->assertSame( array( 'R1T and R1S', 'R2', 'No vehicle set' ), array_column( $groups, 'label' ) );
+        $this->assertSame( array( 3, 4, 2 ), array_column( $groups[1]['factory'], 'id' ), 'sorted by rim, a shared size keeps the sort order' );
+        $this->assertSame( array( 1 ), array_column( $groups[1]['aftermarket'], 'id' ) );
+        $this->assertSame( array( 6 ), array_column( $groups[0]['aftermarket'], 'id' ), 'an aftermarket wheel in a factory size still shows, so it can be edited' );
+        $this->assertSame( 'R1T only', $groups[0]['aftermarket'][0]['only'] );
+        $this->assertSame( '', $groups[0]['factory'][0]['only'] );
+        $this->assertSame( array( 7 ), array_column( $groups[2]['factory'], 'id' ) );
+        $this->assertSame( array(), RTG_Database::group_wheels_by_vehicle( array() ) );
+    }
+
     public function test_wheel_source_normalizes_to_two_values() {
         $this->assertSame( 'third_party', RTG_Database::normalize_wheel_source( 'third_party' ) );
         $this->assertSame( 'third_party', RTG_Database::normalize_wheel_source( ' Aftermarket ' ) );

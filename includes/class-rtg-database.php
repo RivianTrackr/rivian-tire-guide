@@ -1728,9 +1728,7 @@ class RTG_Database {
         }
 
         $by_rim = function ( $a, $b ) {
-            $rim_a = preg_match( '/R(\d+)/i', $a['size'], $m ) ? (int) $m[1] : 0;
-            $rim_b = preg_match( '/R(\d+)/i', $b['size'], $m ) ? (int) $m[1] : 0;
-            return $rim_a === $rim_b ? strcmp( $a['size'], $b['size'] ) : $rim_a - $rim_b;
+            return self::compare_sizes( $a['size'], $b['size'] );
         };
 
         $guide = array();
@@ -1740,13 +1738,8 @@ class RTG_Database {
             $aftermarket = array_values( $aftermarket );
             usort( $factory, $by_rim );
             usort( $aftermarket, $by_rim );
-            $names = array_keys( $data['vehicles'] );
-            sort( $names );
-            if ( array( 'R1S', 'R1T' ) === $names ) {
-                $names = array( 'R1T', 'R1S' );
-            }
             $guide[ $group ] = array(
-                'label'       => implode( ' and ', $names ),
+                'label'       => self::vehicle_group_label( array_keys( $data['vehicles'] ) ),
                 'factory'     => $factory,
                 'aftermarket' => $aftermarket,
             );
@@ -1754,6 +1747,93 @@ class RTG_Database {
         ksort( $guide );
 
         return $guide;
+    }
+
+    /**
+     * The Wheels admin screen's rows: every wheel, under the vehicles it fits.
+     *
+     * Reads like the wheel guide (same vehicle groups, factory before
+     * aftermarket, sorted by rim) but keeps one row per wheel and drops
+     * nothing, since this is where the rows are edited: an aftermarket wheel
+     * whose size a factory wheel also lists still shows, and a wheel with no
+     * vehicle gets its own group at the end. Wheels that share a size keep
+     * the order they came in, which is their sort order.
+     *
+     * @param array[] $wheels Wheel rows from get_all_wheels().
+     * @return array[] Groups of [ 'label' => string, 'factory' => rows, 'aftermarket' => rows ]. A row is the
+     *                 wheel plus 'only' => "R1T only" when it fits just part of its group, '' otherwise.
+     */
+    public static function group_wheels_by_vehicle( $wheels ) {
+        $groups     = array();
+        $unassigned = array( 'factory' => array(), 'aftermarket' => array() );
+
+        foreach ( (array) $wheels as $wheel ) {
+            $kind    = self::is_third_party_wheel( $wheel ) ? 'aftermarket' : 'factory';
+            $by_line = array();
+            foreach ( array_filter( array_map( 'trim', explode( ',', (string) ( $wheel['vehicles'] ?? '' ) ) ) ) as $vehicle ) {
+                $by_line[ ( strpos( $vehicle, 'R1' ) === 0 ) ? 'R1' : $vehicle ][] = $vehicle;
+            }
+            if ( ! $by_line ) {
+                $unassigned[ $kind ][] = $wheel + array( 'only' => '' );
+            }
+            foreach ( $by_line as $group => $vehicles ) {
+                if ( ! isset( $groups[ $group ] ) ) {
+                    $groups[ $group ] = array( 'vehicles' => array(), 'factory' => array(), 'aftermarket' => array() );
+                }
+                $groups[ $group ]['vehicles'] = array_values( array_unique( array_merge( $groups[ $group ]['vehicles'], $vehicles ) ) );
+                $groups[ $group ][ $kind ][]  = $wheel + array( 'fits' => array_values( array_unique( $vehicles ) ) );
+            }
+        }
+        ksort( $groups );
+
+        // The tie on position keeps the sort order: usort() only became stable in PHP 8.
+        $sort = function ( $rows ) {
+            $keys = array_keys( $rows );
+            usort( $keys, function ( $a, $b ) use ( $rows ) {
+                return self::compare_sizes( $rows[ $a ]['stock_size'] ?? '', $rows[ $b ]['stock_size'] ?? '' ) ?: $a - $b;
+            } );
+            return array_map( function ( $key ) use ( $rows ) {
+                return $rows[ $key ];
+            }, $keys );
+        };
+
+        $out = array();
+        foreach ( $groups as $data ) {
+            $row = array( 'label' => self::vehicle_group_label( $data['vehicles'] ) );
+            foreach ( array( 'factory', 'aftermarket' ) as $kind ) {
+                $row[ $kind ] = array();
+                foreach ( $data[ $kind ] as $wheel ) {
+                    $partial       = count( $wheel['fits'] ) < count( $data['vehicles'] );
+                    $wheel['only'] = $partial ? self::vehicle_group_label( $wheel['fits'] ) . ' only' : '';
+                    unset( $wheel['fits'] );
+                    $row[ $kind ][] = $wheel;
+                }
+                $row[ $kind ] = $sort( $row[ $kind ] );
+            }
+            $out[] = $row;
+        }
+        if ( $unassigned['factory'] || $unassigned['aftermarket'] ) {
+            $unassigned = array_map( $sort, $unassigned );
+            $out[] = array( 'label' => 'No vehicle set' ) + $unassigned;
+        }
+
+        return $out;
+    }
+
+    /** Sort order for two tire sizes: rim diameter first, then the size itself. */
+    private static function compare_sizes( $a, $b ) {
+        $rim_a = preg_match( '/R(\d+)/i', $a, $m ) ? (int) $m[1] : 0;
+        $rim_b = preg_match( '/R(\d+)/i', $b, $m ) ? (int) $m[1] : 0;
+        return $rim_a === $rim_b ? strcmp( $a, $b ) : $rim_a - $rim_b;
+    }
+
+    /** "R1T and R1S" for the vehicles in one group, R1T first. */
+    private static function vehicle_group_label( $vehicles ) {
+        sort( $vehicles );
+        if ( array( 'R1S', 'R1T' ) === $vehicles ) {
+            $vehicles = array( 'R1T', 'R1S' );
+        }
+        return implode( ' and ', $vehicles );
     }
 
     /**
