@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.5] - 2026-12-27
+
+### Changed
+- **Alternate sizes is now Rear size.** The only wheel that used the field was the 22" Super Sport, and its "alternate" 305/45R22 is the rear tire of a staggered set with 275/50R22 in front. The wheel form has one Rear size menu (default "Same as front") instead of a free-text list, and the Wheels screen says "Rear tires 305/45R22". The wheel guide shows the wheel as "(front)" on 275/50R22 and "(rear)" on 305/45R22 instead of "(alternate)". The value stays in the `alt_sizes` column and still counts toward the vehicle's sizes, so 305/45R22 tires keep their R1 fit.
+
 ## [2.22.4] - 2026-12-27
 
 ### Changed

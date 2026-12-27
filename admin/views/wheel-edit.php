@@ -90,10 +90,21 @@ $dd_sizes = RTG_Admin::get_dropdown_options( 'sizes' );
                     </div>
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">
-                            <label class="rtg-field-label" for="alt_sizes">Alternate sizes</label>
+                            <label class="rtg-field-label" for="rear_size">Rear size</label>
                         </div>
-                        <p class="rtg-field-description">Other sizes this wheel takes, separated by commas.</p>
-                        <input type="text" id="alt_sizes" name="alt_sizes" value="<?php echo esc_attr( $v['alt_sizes'] ); ?>" class="rtg-input-wide" placeholder="e.g. 275/60R20, 285/50R22">
+                        <p class="rtg-field-description">Only for a staggered wheel, where the rear tires are a different size. Stock size is then the front.</p>
+                        <?php
+                        $rear_size_options = $dd_sizes;
+                        if ( '' !== $v['alt_sizes'] && ! in_array( $v['alt_sizes'], $rear_size_options, true ) ) {
+                            $rear_size_options[] = $v['alt_sizes'];
+                        }
+                        ?>
+                        <select id="rear_size" name="rear_size">
+                            <option value="">Same as front</option>
+                            <?php foreach ( $rear_size_options as $opt ) : ?>
+                                <option value="<?php echo esc_attr( $opt ); ?>" <?php selected( $v['alt_sizes'], $opt ); ?>><?php echo esc_html( $opt ); ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     <div class="rtg-field-row">
                         <div class="rtg-field-label-row">

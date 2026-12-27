@@ -160,11 +160,11 @@ class Test_RTG_Fitment extends WP_UnitTestCase {
         $this->assertSame(
             array(
                 array( 'size' => '275/65R20', 'wheels' => array( '20" All-Terrain' ), 'note' => '' ),
-                array( 'size' => '275/50R22', 'wheels' => array( '22" Super Sport' ), 'note' => '' ),
-                array( 'size' => '305/45R22', 'wheels' => array( '22" Super Sport (alternate)' ), 'note' => '' ),
+                array( 'size' => '275/50R22', 'wheels' => array( '22" Super Sport (front)' ), 'note' => '' ),
+                array( 'size' => '305/45R22', 'wheels' => array( '22" Super Sport (rear)' ), 'note' => '' ),
             ),
             $guide['R1']['factory'],
-            'rows sort by rim, an alternate size is labeled, and a wheel listed for both R1s appears once'
+            'rows sort by rim, a staggered wheel shows its front and rear size, and a wheel listed for both R1s appears once'
         );
         $this->assertSame( array(), $guide['R1']['aftermarket'], 'a factory size wins over the same aftermarket size' );
         $this->assertSame( array( '20" Bicolor Carbon', '20" Black Sand' ), $guide['R2']['factory'][0]['wheels'] );

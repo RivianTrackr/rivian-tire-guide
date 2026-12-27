@@ -11,6 +11,10 @@ bullets that open with a bold lead sentence. Releases with nothing an owner
 would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.22.5 - 2026-12-27
+
+- **Front and rear sizes for the 22" Super Sport.** That wheel uses wider tires in the back, so "Not sure which tire fits your Rivian?" now says which size goes in front and which goes in the rear.
+
 ## 2.22.4 - 2026-12-27
 
 - **Fitment notes are easier to read.** In "Not sure which tire fits your Rivian?", the notes on aftermarket sizes now line up beside the size, each on its own line.

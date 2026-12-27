@@ -1624,10 +1624,17 @@ class RTG_Admin {
             ? array_map( 'sanitize_text_field', $post['vehicles'] )
             : array();
 
+        // The rear size of a staggered wheel, stored in alt_sizes. The same
+        // size front and rear isn't staggered.
+        $rear_size = sanitize_text_field( $post['rear_size'] ?? '' );
+        if ( sanitize_text_field( $post['stock_size'] ?? '' ) === $rear_size ) {
+            $rear_size = '';
+        }
+
         $data = array(
             'name'         => sanitize_text_field( $post['wheel_name'] ?? '' ),
             'stock_size'   => sanitize_text_field( $post['stock_size'] ?? '' ),
-            'alt_sizes'    => sanitize_text_field( $post['alt_sizes'] ?? '' ),
+            'alt_sizes'    => $rear_size,
             'vehicles'     => implode( ', ', $vehicles_arr ),
             // No image: the guide lists sizes, not wheel photos. The column
             // keeps whatever it had, since an update only writes these keys.

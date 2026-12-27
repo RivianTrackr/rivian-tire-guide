@@ -1679,8 +1679,9 @@ class RTG_Database {
      * Vehicles group the way the size filter does (R1T and R1S are "R1").
      * Factory sizes come first, sorted by rim diameter; a size only an
      * aftermarket wheel lists goes under "aftermarket", and a factory listing
-     * always wins, matching build_third_party_size_map(). An alternate size
-     * names its wheel with "(alternate)".
+     * always wins, matching build_third_party_size_map(). A staggered wheel
+     * has a rear size too, so it shows on both rows as "(front)" and "(rear)".
+     * The rear size lives in the alt_sizes column.
      *
      * @param array[] $wheels Wheel rows (name, stock_size, alt_sizes, vehicles, source, fitment_note).
      * @return array Group => [ 'label' => "R1T and R1S", 'factory' => rows, 'aftermarket' => rows ],
@@ -1698,11 +1699,11 @@ class RTG_Database {
             $note     = trim( (string) ( $wheel['fitment_note'] ?? '' ) );
             $sizes    = array();
             if ( '' !== $stock ) {
-                $sizes[ $stock ] = $name;
+                $sizes[ $stock ] = array_diff( $alts, array( $stock ) ) ? $name . ' (front)' : $name;
             }
             foreach ( $alts as $alt ) {
                 if ( ! isset( $sizes[ $alt ] ) ) {
-                    $sizes[ $alt ] = $name . ' (alternate)';
+                    $sizes[ $alt ] = $name . ' (rear)';
                 }
             }
 
