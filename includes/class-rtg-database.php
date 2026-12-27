@@ -1786,8 +1786,15 @@ class RTG_Database {
         }
         ksort( $groups );
 
-        $by_size = function ( $a, $b ) {
-            return self::compare_sizes( $a['stock_size'] ?? '', $b['stock_size'] ?? '' );
+        // The tie on position keeps the sort order: usort() only became stable in PHP 8.
+        $sort = function ( $rows ) {
+            $keys = array_keys( $rows );
+            usort( $keys, function ( $a, $b ) use ( $rows ) {
+                return self::compare_sizes( $rows[ $a ]['stock_size'] ?? '', $rows[ $b ]['stock_size'] ?? '' ) ?: $a - $b;
+            } );
+            return array_map( function ( $key ) use ( $rows ) {
+                return $rows[ $key ];
+            }, $keys );
         };
 
         $out = array();
@@ -1801,13 +1808,12 @@ class RTG_Database {
                     unset( $wheel['fits'] );
                     $row[ $kind ][] = $wheel;
                 }
-                usort( $row[ $kind ], $by_size );
+                $row[ $kind ] = $sort( $row[ $kind ] );
             }
             $out[] = $row;
         }
         if ( $unassigned['factory'] || $unassigned['aftermarket'] ) {
-            usort( $unassigned['factory'], $by_size );
-            usort( $unassigned['aftermarket'], $by_size );
+            $unassigned = array_map( $sort, $unassigned );
             $out[] = array( 'label' => 'No vehicle set' ) + $unassigned;
         }
 
