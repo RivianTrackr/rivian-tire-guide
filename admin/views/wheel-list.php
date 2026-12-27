@@ -79,7 +79,7 @@ $kinds   = array( 'factory' => 'Factory wheels', 'aftermarket' => 'Aftermarket s
                                             foreach ( $size_row['wheels'] as $wheel ) :
                                                 $alts = array_filter( array_map( 'trim', explode( ',', $wheel['alt_sizes'] ) ) );
                                                 $note = 'aftermarket' === $kind ? trim( (string) $wheel['fitment_note'] ) : '';
-                                                $meta = array_filter( array( $wheel['only'], $alts ? 'Also takes ' . implode( ', ', $alts ) : '' ) );
+                                                $meta = array_filter( array( $wheel['only'], $alts ? 'Rear tires ' . implode( ', ', $alts ) : '' ) );
                                                 ?>
                                                 <li>
                                                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-wheel-edit&id=' . $wheel['id'] ) ); ?>" class="rtg-row-title"><?php echo esc_html( $wheel['name'] ); ?></a>

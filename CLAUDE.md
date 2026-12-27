@@ -25,8 +25,10 @@ parts it can see.
 3. **`WHATS-NEW.md`**: the owner-facing note, written by the assistant as
    part of the release, never left for later. Plain language, no file or
    class names, no test counts: what a visitor to the guide would notice and
-   why it helps them. One `## version - date` heading, an optional intro
-   line, then bullets that open with a bold lead sentence. For a release
+   why it helps them. One `## version - date` heading per day, an optional
+   intro line, then bullets that open with a bold lead sentence. When a day
+   already has an entry, fold the new note into it and move its heading to
+   the new version, never add a second entry for the same date. For a release
    that is only polish or fixes, with nothing an owner would go looking for,
    the note is one bullet: **Bug fixes and improvements.** Only a release
    that truly changes nothing an owner could see skips the note, and then

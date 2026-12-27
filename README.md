@@ -6,7 +6,7 @@ A comprehensive WordPress plugin that provides an interactive tire catalog for R
 
 ### Tire Catalog
 - **Vehicle Filter** — Segmented toggle (All / R1 / R2) filters tires by Rivian vehicle. Vehicle-to-size compatibility is derived automatically from the wheels database — adding a wheel for a new vehicle makes it appear in the toggle with no extra configuration.
-- **Wheel Guide** — A "Not sure which tire fits your Rivian?" panel above the cards lists every wheel per vehicle with its stock and alternate sizes, split into Factory wheels and Aftermarket setups.
+- **Wheel Guide** — A "Not sure which tire fits your Rivian?" panel above the cards lists every tire size per vehicle with the wheels that take it (front and rear for a staggered wheel), split into Factory wheels and Aftermarket setups.
 - **Third-Party Wheel Sizes** — The guide can list a size Rivian never shipped (say, 18-inch tires on an R2) for owners running aftermarket wheels. A wheel marked *Third-party* in the admin makes its sizes "3rd-party wheels" sizes for that vehicle, unless a factory wheel also lists them. Those sizes are suffixed in the size menu, tire cards carry a lavender note with the wheel's fitment note in its tooltip, tire pages show a "Fits R2 · 3rd-party wheels" chip and a plain-language notice, the compare table and review page say it beside the size, and the advisor never recommends one unless the owner names that size.
 - **Load-Index Fitment** — Every card, tire page and compare column is judged against the vehicle's minimum load index (R1 116, R2 112, both settings) and warns in red when a tire falls short. The warning wins over the third-party note when a tire earns both.
 - **Filter Bar** — Search runs as you type. Below it, the vehicle switch and one pill per filter (Size, Brand, Category, Price, Warranty, 3PMS, OEM); a pill opens a popover with the options, or the slider with presets, and shows its value once set. On a phone the pill row scrolls sideways and any pill opens the full set as a bottom sheet with native pickers and a live "Show N tires" button.
@@ -59,7 +59,7 @@ A comprehensive WordPress plugin that provides an interactive tire catalog for R
 - **Reviews Management** — Pending/approved/rejected tabs with approve, reject, and delete actions.
 - **Affiliate Links Dashboard** — Centralized view of all purchase and review links with link classification (affiliate vs. direct), filter tabs, and inline AJAX editing.
 - **Tire Discovery** — Review queue for tires found in affiliate catalogs (see Tire Discovery section above), with its own settings for the daily check, the digest email, and the per-vehicle minimum load index and load range.
-- **Wheels** — Manage the wheel guide: name, stock and alternate sizes, image, vehicles, sort order, and whether the wheel is a Rivian factory wheel or a third-party setup with a one-sentence fitment note.
+- **Wheels** — Manage the wheel guide: name, stock size, rear size for a staggered wheel, vehicles, sort order, and whether the wheel is a Rivian factory wheel or a third-party setup with a one-sentence fitment note.
 - **Analytics** — Visual analytics with Chart.js (see Analytics section above).
 - **Settings** — Rows per page, compare slug, user reviews slug, server-side pagination toggle, theme colors (14 CSS custom properties), dropdown options (brands, sizes, categories, load ranges, speed ratings, size-to-diameter mapping, load index-to-lbs mapping), affiliate domains, and analytics retention.
 
@@ -156,9 +156,9 @@ For bulk operations, use **Tire Guide > Tools** to import tires via CSV.
 
 ### Wheel Guide and Third-Party Sizes
 
-**Tire Guide > Wheels** holds one row per wheel: a name, the stock tire size, alternate sizes, an image, the vehicles it fits, and a sort order. Every vehicle-to-size rule in the plugin is derived from these rows: the vehicle toggle, the size menu, the load-index fitment checks, the advisor's candidates, the discovery qualifier and the review page's vehicle switch. There is no separate size list to maintain.
+**Tire Guide > Wheels** holds one row per wheel: a name, the stock tire size, a rear size when the wheel is staggered, the vehicles it fits, and a sort order. Every vehicle-to-size rule in the plugin is derived from these rows: the vehicle toggle, the size menu, the load-index fitment checks, the advisor's candidates, the discovery qualifier and the review page's vehicle switch. There is no separate size list to maintain.
 
-To list a size Rivian never offered, add a wheel, set **Source** to *Third-party*, enter the size it is run with as its stock size (and any others as alternates), tick the vehicle, and write a **Fitment note** such as "Needs an 8.5-inch or wider wheel around ET35. Some owners report light rubbing at full lock." The note shows under the tire page's third-party notice, in the card's info tooltip, and on the wheel guide card. A size is treated as third-party for a vehicle only when no factory wheel for that vehicle lists it; a factory listing always wins. Add the size to the sizes list and the size-to-diameter map under **Settings > Dropdown Options** so the tire page can show its overall diameter.
+To list a size Rivian never offered, add a wheel, set **Source** to *Third-party*, enter the size it is run with as its stock size, tick the vehicle, and write a **Fitment note** such as "Needs an 8.5-inch or wider wheel around ET35. Some owners report light rubbing at full lock." The note shows under the tire page's third-party notice, in the card's info tooltip, and on the wheel guide card. A size is treated as third-party for a vehicle only when no factory wheel for that vehicle lists it; a factory listing always wins. Add the size to the sizes list and the size-to-diameter map under **Settings > Dropdown Options** so the tire page can show its overall diameter.
 
 ### Comparison Page
 
@@ -170,7 +170,7 @@ Settings → AI Tire Advisor. Add an Anthropic API key (or define `RTG_ANTHROPIC
 
 ### What's New Page
 
-The plugin registers `/tire-guide/whats-new/`, rendered inside the theme from `WHATS-NEW.md` at the plugin root. Write that file for owners, not developers: one `## version - date` heading per release, an optional intro line, then bullets that open with a bold lead sentence. Skip releases with nothing visible. It is parsed once per plugin version (or file edit) and also served at `GET /wp-json/rtg/v1/whats-new` for the guide's Changelog dialog.
+The plugin registers `/tire-guide/whats-new/`, rendered inside the theme from `WHATS-NEW.md` at the plugin root. Write that file for owners, not developers: one `## version - date` heading per day (a second release that day joins the same entry under the newer version), an optional intro line, then bullets that open with a bold lead sentence. Skip releases with nothing visible. It is parsed once per plugin version (or file edit) and also served at `GET /wp-json/rtg/v1/whats-new` for the guide's Changelog dialog.
 
 ### Settings
 

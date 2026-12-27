@@ -222,7 +222,8 @@
     } else if (move > 0) {
       priceNote = el('span', 'st-stat-note is-rise', '▲ ' + money(move) + ' since you saved it');
     } else {
-      priceNote = el('span', 'st-stat-note', price ? money(price * 4) + ' a set' : 'No price listed');
+      var rearOnly = (cfg.rearOnlySizes || []).indexOf(tire.size) !== -1;
+      priceNote = el('span', 'st-stat-note', price ? (rearOnly ? money(price * 2) + ' for 2 rear tires' : money(price * 4) + ' a set') : 'No price listed');
     }
     stats.appendChild(stat('Price', price ? money(price) : '—', price ? '' : 'is-muted', priceNote));
 

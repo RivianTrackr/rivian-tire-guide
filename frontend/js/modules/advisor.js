@@ -217,7 +217,7 @@ function renderPicks(container, data) {
     if (t.price > 0) {
       const price = el('div', 'rtg-adv-pick-price');
       price.appendChild(el('span', 'rtg-adv-pick-price-value', money(t.price)));
-      price.appendChild(el('span', 'rtg-adv-pick-price-sub', `per tire · ${money(t.set_price)} set`));
+      price.appendChild(el('span', 'rtg-adv-pick-price-sub', `per tire · ${money(t.set_price)} ${t.set_quantity === 2 ? 'for 2 rear' : 'set'}`));
       head.appendChild(price);
     }
     body.appendChild(head);

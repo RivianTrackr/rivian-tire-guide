@@ -14,6 +14,19 @@
 export const SET_QUANTITY = 4;
 
 /**
+ * How many of a size a shopper buys: two when it only goes on the rear of a
+ * staggered wheel (rtgData.settings.rearOnlySizes), four otherwise.
+ */
+export function setQuantity(size, rearOnlySizes) {
+  return Array.isArray(rearOnlySizes) && rearOnlySizes.includes(size) ? 2 : SET_QUANTITY;
+}
+
+/** What the set figure covers: "set of 4" or "2 rear tires". */
+export function setLabel(qty) {
+  return qty === SET_QUANTITY ? `set of ${SET_QUANTITY}` : `${qty} rear tires`;
+}
+
+/**
  * Days before "as of" is worth saying. Every card carrying the same
  * recent date was noise; the date earns its line once it's old enough
  * to matter to the shopper.

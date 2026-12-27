@@ -1605,6 +1605,31 @@ class RTG_Database {
     }
 
     /**
+     * The sizes that only go on the rear of a staggered wheel, so a buyer
+     * needs two of them and not four: a wheel's rear size that no wheel
+     * takes as its stock size.
+     *
+     * @return string[]
+     */
+    public static function get_rear_only_sizes() {
+        return self::build_rear_only_sizes( self::get_all_wheels() );
+    }
+
+    /**
+     * @param array[] $wheels Wheel rows (stock_size, alt_sizes).
+     * @return string[]
+     */
+    public static function build_rear_only_sizes( $wheels ) {
+        $stock = array();
+        $rear  = array();
+        foreach ( (array) $wheels as $wheel ) {
+            $stock[] = trim( (string) ( $wheel['stock_size'] ?? '' ) );
+            $rear    = array_merge( $rear, array_filter( array_map( 'trim', explode( ',', (string) ( $wheel['alt_sizes'] ?? '' ) ) ) ) );
+        }
+        return array_values( array_unique( array_diff( $rear, $stock ) ) );
+    }
+
+    /**
      * The sizes each vehicle takes only on third-party wheels.
      *
      * A companion to get_vehicle_size_map(), which lists every size a
@@ -1679,8 +1704,9 @@ class RTG_Database {
      * Vehicles group the way the size filter does (R1T and R1S are "R1").
      * Factory sizes come first, sorted by rim diameter; a size only an
      * aftermarket wheel lists goes under "aftermarket", and a factory listing
-     * always wins, matching build_third_party_size_map(). An alternate size
-     * names its wheel with "(alternate)".
+     * always wins, matching build_third_party_size_map(). A staggered wheel
+     * has a rear size too, so it shows on both rows as "(front)" and "(rear)".
+     * The rear size lives in the alt_sizes column.
      *
      * @param array[] $wheels Wheel rows (name, stock_size, alt_sizes, vehicles, source, fitment_note).
      * @return array Group => [ 'label' => "R1T and R1S", 'factory' => rows, 'aftermarket' => rows ],
@@ -1698,11 +1724,11 @@ class RTG_Database {
             $note     = trim( (string) ( $wheel['fitment_note'] ?? '' ) );
             $sizes    = array();
             if ( '' !== $stock ) {
-                $sizes[ $stock ] = $name;
+                $sizes[ $stock ] = array_diff( $alts, array( $stock ) ) ? $name . ' (front)' : $name;
             }
             foreach ( $alts as $alt ) {
                 if ( ! isset( $sizes[ $alt ] ) ) {
-                    $sizes[ $alt ] = $name . ' (alternate)';
+                    $sizes[ $alt ] = $name . ' (rear)';
                 }
             }
 

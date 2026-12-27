@@ -136,6 +136,8 @@ foreach ( $shipped as $rel ) {
 check( $ordered, 'the notes are newest first with no repeated version' );
 check( $all_have_items, 'every release has at least one bullet' );
 check( $dates_ok, 'every release date is a real date' );
+$dates = array_column( $shipped, 'date' );
+check( count( $dates ) === count( array_unique( $dates ) ), 'one entry per day: a second release the same day joins that day\'s entry' );
 
 $nerdy = 0;
 foreach ( $shipped as $rel ) {

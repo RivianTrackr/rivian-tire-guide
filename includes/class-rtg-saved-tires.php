@@ -102,6 +102,7 @@ class RTG_Saved_Tires {
         $settings = get_option( 'rtg_settings', array() );
 
         wp_localize_script( 'rtg-saved-tires', 'rtgSavedTires', array(
+            'rearOnlySizes' => RTG_Database::get_rear_only_sizes(),
             'ajaxurl'       => admin_url( 'admin-ajax.php' ),
             'nonce'         => wp_create_nonce( 'tire_rating_nonce' ),
             'isLoggedIn'    => is_user_logged_in(),

@@ -12,7 +12,7 @@ import { createRatingHTML } from './ratings.js';
 import { setupCompareCheckboxes } from './compare.js';
 import { openImageModal } from './image-modal.js';
 import { fitmentShortfalls, describeShortfalls, parseLoadIndex, loadIndexPair, describeLoadRange, thirdPartyFits, describeThirdPartyFits, thirdPartyEntry } from './fitment.js';
-import { formatSetPrice, formatWholePrice, priceFreshness, stockNote, SET_QUANTITY } from './pricing.js';
+import { formatSetPrice, formatWholePrice, priceFreshness, setLabel, setQuantity, stockNote } from './pricing.js';
 import { isLimitedSample } from './efficiency.js';
 import { createSaveTool } from './saved.js';
 
@@ -551,7 +551,8 @@ export function createSingleCard(row) {
       // actually comparing against a budget.
       const setLine = document.createElement('div');
       setLine.className = 'tire-card-stat-meta tire-card-price-set';
-      setLine.textContent = `${formatSetPrice(priceNum)} for a set of ${SET_QUANTITY}`;
+      const setQty = setQuantity(size, typeof rtgData !== 'undefined' && rtgData.settings ? rtgData.settings.rearOnlySizes : null);
+      setLine.textContent = `${formatSetPrice(priceNum, setQty)} for ${setQty === 2 ? 'the' : 'a'} ${setLabel(setQty)}`;
       priceStat.appendChild(setLine);
 
       // Out of stock takes the note's line over the price's age: whether
