@@ -1899,34 +1899,6 @@ a.rtg-stat-card:focus {
     color: #c41e3a;
 }
 
-/* Row links that are always visible, for tables short enough to not need the
-   hover reveal. Each link is a 40px tap area. */
-.rtg-table .rtg-row-links {
-    display: inline-flex;
-    gap: 4px;
-    margin: -8px 0;
-}
-
-.rtg-table .rtg-row-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 8px;
-    font-size: 13px;
-    color: var(--rtg-text-secondary);
-    text-decoration: none;
-}
-
-.rtg-table .rtg-row-links a:hover {
-    color: var(--rtg-action-text);
-    text-decoration: underline;
-}
-
-.rtg-table .rtg-row-links a.is-delete,
-.rtg-table .rtg-row-links a.is-delete:hover {
-    color: var(--rtg-error-text);
-}
-
 /* A labeled group of rows inside one table. */
 .rtg-table .rtg-row-group th {
     padding: 20px 16px 6px;
@@ -1949,8 +1921,37 @@ a.rtg-stat-card:focus {
     white-space: nowrap;
 }
 
-.rtg-wheel-table .column-actions {
-    width: 1%;
+.rtg-table.rtg-wheel-table tbody td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    vertical-align: top;
+}
+
+.rtg-wheel-table .column-size .rtg-mono,
+.rtg-wheel-names .rtg-row-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+}
+
+/* The wheels that take one size, one line each. */
+.rtg-wheel-names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rtg-wheel-names li {
+    margin: 0;
+}
+
+.rtg-wheel-names .rtg-row-meta,
+.rtg-wheel-names .rtg-row-note {
+    margin: -6px 0 8px;
+}
+
+.rtg-wheel-names .rtg-row-meta + .rtg-row-note {
+    margin-top: -4px;
 }
 
 .rtg-table td.rtg-mono,
@@ -2976,11 +2977,6 @@ a.rtg-stat-card:focus {
 
     .rtg-wheel-table .column-size {
         width: 1%;
-    }
-
-    /* The wheel name is the edit link, and it needs the room. */
-    .rtg-wheel-table .rtg-row-links a:not(.is-delete) {
-        display: none;
     }
 
     .rtg-search-box input[type="search"],

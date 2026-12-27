@@ -1005,6 +1005,9 @@ html[data-rt-theme="light"] .wheel-size-code {
 html[data-rt-theme="light"] .wheel-size-wheels {
     color: var(--rtg-text-muted)
 }
+html[data-rt-theme="light"] .wheel-size-note {
+    color: var(--rtc-muted, #686b71)
+}
 html[data-rt-theme="light"] .wheel-size-action {
     border: 1px solid var(--rtg-control);
     color: var(--rtg-text-heading)

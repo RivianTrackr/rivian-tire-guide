@@ -2737,7 +2737,6 @@ line-height: 1.1;
 .wheel-size-text {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
   gap: 6px 14px;
   min-width: 0;
 }
@@ -2760,6 +2759,15 @@ line-height: 1.1;
   line-height: 1.45;
   color: var(--rtg-text-muted);
   text-wrap: pretty;
+  min-width: 0;
+}
+/* An aftermarket size's fitment note, on its own line under the wheel. */
+.wheel-size-note {
+  display: block;
+  margin-top: 2px;
+  max-width: 70ch;
+  font-size: 13px;
+  color: var(--rtc-muted, #8f8c85);
 }
 /* Looks like the outline button; the row itself takes the tap. */
 .wheel-size-action {
