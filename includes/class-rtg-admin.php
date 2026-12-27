@@ -1628,8 +1628,9 @@ class RTG_Admin {
             'name'         => sanitize_text_field( $post['wheel_name'] ?? '' ),
             'stock_size'   => sanitize_text_field( $post['stock_size'] ?? '' ),
             'alt_sizes'    => sanitize_text_field( $post['alt_sizes'] ?? '' ),
-            'image'        => esc_url_raw( $post['wheel_image'] ?? '' ),
             'vehicles'     => implode( ', ', $vehicles_arr ),
+            // No image: the guide lists sizes, not wheel photos. The column
+            // keeps whatever it had, since an update only writes these keys.
             // Factory or third-party, and the one sentence shown beside a
             // third-party wheel's sizes. The column is 255 wide.
             'source'       => RTG_Database::normalize_wheel_source( $post['wheel_source'] ?? '' ),

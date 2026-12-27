@@ -11,7 +11,9 @@ $notices = array(
     'error'   => array( 'error', 'An error occurred.' ),
 );
 
-$wheels = RTG_Database::get_all_wheels();
+$groups = RTG_Database::group_wheels_by_vehicle( RTG_Database::get_all_wheels() );
+$add_url = admin_url( 'admin.php?page=rtg-wheel-edit' );
+$kinds   = array( 'factory' => 'Factory wheels', 'aftermarket' => 'Aftermarket setups' );
 ?>
 
 <div class="rtg-wrap">
@@ -26,99 +28,84 @@ $wheels = RTG_Database::get_all_wheels();
     <div class="rtg-page-header">
         <div class="rtg-page-heading">
             <h1 class="rtg-page-title">Wheels</h1>
-            <p class="rtg-page-subtitle">The wheels shown in the guide's wheel guide. Every vehicle-to-size rule in the plugin comes from these rows: the size menu, fitment checks, the advisor and discovery all read them.</p>
+            <p class="rtg-page-subtitle">The tire sizes each Rivian takes. The size menu, wheel guide, fitment checks and Tire Discovery all read this list.</p>
         </div>
         <div class="rtg-page-actions">
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-wheel-edit' ) ); ?>" class="rtg-btn rtg-btn-primary">
+            <a href="<?php echo esc_url( $add_url ); ?>" class="rtg-btn rtg-btn-primary">
                 <span class="dashicons dashicons-plus-alt2"></span> Add wheel
             </a>
         </div>
     </div>
 
-    <div class="rtg-card">
-        <div class="rtg-table-wrapper">
-            <table class="rtg-table">
-                <thead>
-                    <tr>
-                        <th class="column-image"><span class="screen-reader-text">Image</span></th>
-                        <th>Name</th>
-                        <th>Stock size</th>
-                        <th>Alternate sizes</th>
-                        <th>Vehicles</th>
-                        <th>Order</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if ( empty( $wheels ) ) : ?>
-                        <tr>
-                            <td colspan="6">
-                                <div class="rtg-empty-state">
-                                    <span class="dashicons dashicons-car"></span>
-                                    <h3>No wheels yet</h3>
-                                    <p>Without a wheel the guide has no sizes to offer. <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-wheel-edit' ) ); ?>">Add the first wheel</a>.</p>
-                                </div>
-                            </td>
-                        </tr>
-                    <?php else : ?>
-                        <?php foreach ( $wheels as $wheel ) : ?>
-                            <tr>
-                                <td class="column-image">
-                                    <?php if ( ! empty( $wheel['image'] ) ) : ?>
-                                        <img src="<?php echo esc_url( $wheel['image'] ); ?>" alt="" class="tire-thumb">
-                                    <?php else : ?>
-                                        <span class="tire-thumb-placeholder"></span>
-                                    <?php endif; ?>
-                                </td>
-                                <td class="column-primary">
-                                    <strong>
-                                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-wheel-edit&id=' . $wheel['id'] ) ); ?>">
-                                            <?php echo esc_html( $wheel['name'] ); ?>
-                                        </a>
-                                        <?php if ( RTG_Database::is_third_party_wheel( $wheel ) ) : ?>
-                                            <span class="rtg-badge rtg-badge-third-party" title="Not a Rivian wheel. Its sizes are labeled 3rd-party wheels in the guide.">3rd-party</span>
-                                        <?php endif; ?>
-                                    </strong>
-                                    <div class="row-actions">
-                                        <span class="edit">
-                                            <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-wheel-edit&id=' . $wheel['id'] ) ); ?>">Edit</a> |
-                                        </span>
-                                        <span class="delete">
-                                            <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=rtg-wheels&action=delete_wheel&wheel_id=' . $wheel['id'] ), 'rtg_delete_wheel_' . $wheel['id'] ) ); ?>" class="submitdelete" onclick="return confirm('Delete this wheel?');">Delete</a>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td><code><?php echo esc_html( $wheel['stock_size'] ); ?></code></td>
-                                <td>
-                                    <?php
-                                    $alts = array_filter( array_map( 'trim', explode( ',', $wheel['alt_sizes'] ) ) );
-                                    foreach ( $alts as $alt ) {
-                                        echo '<code>' . esc_html( $alt ) . '</code> ';
-                                    }
-                                    if ( empty( $alts ) ) {
-                                        echo '<span class="rtg-empty">&mdash;</span>';
-                                    }
-                                    ?>
-                                </td>
-                                <td>
-                                    <?php
-                                    $vehicles = array_filter( array_map( 'trim', explode( ',', $wheel['vehicles'] ) ) );
-                                    if ( empty( $vehicles ) ) {
-                                        echo '<span class="rtg-empty">&mdash;</span>';
-                                    } else {
-                                        echo '<span class="rtg-badge-list">';
-                                        foreach ( $vehicles as $vehicle ) {
-                                            echo '<span class="rtg-badge rtg-badge-info">' . esc_html( $vehicle ) . '</span>';
-                                        }
-                                        echo '</span>';
-                                    }
-                                    ?>
-                                </td>
-                                <td><?php echo esc_html( $wheel['sort_order'] ); ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+    <?php if ( ! $groups ) : ?>
+        <div class="rtg-card">
+            <div class="rtg-empty-state is-compact">
+                <h2>No wheels yet</h2>
+                <p>Without a wheel the guide has no sizes to offer.</p>
+                <a href="<?php echo esc_url( $add_url ); ?>" class="rtg-btn rtg-btn-secondary">Add the first wheel</a>
+            </div>
         </div>
-    </div>
+    <?php endif; ?>
+
+    <?php foreach ( $groups as $group ) : ?>
+        <div class="rtg-card">
+            <div class="rtg-card-header">
+                <h2><?php echo esc_html( $group['label'] ); ?></h2>
+            </div>
+            <div class="rtg-table-wrapper">
+                <table class="rtg-table rtg-wheel-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="column-size">Tire size</th>
+                            <th scope="col">Wheel</th>
+                            <th scope="col" class="column-actions"><span class="screen-reader-text">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <?php
+                    foreach ( $kinds as $kind => $kind_label ) :
+                        if ( ! $group[ $kind ] ) {
+                            continue;
+                        }
+                        ?>
+                        <tbody>
+                            <tr class="rtg-row-group">
+                                <th scope="rowgroup" colspan="3"><?php echo esc_html( $kind_label ); ?></th>
+                            </tr>
+                            <?php
+                            foreach ( $group[ $kind ] as $wheel ) :
+                                $edit_url   = admin_url( 'admin.php?page=rtg-wheel-edit&id=' . $wheel['id'] );
+                                $delete_url = wp_nonce_url( admin_url( 'admin.php?page=rtg-wheels&action=delete_wheel&wheel_id=' . $wheel['id'] ), 'rtg_delete_wheel_' . $wheel['id'] );
+                                $alts       = array_filter( array_map( 'trim', explode( ',', $wheel['alt_sizes'] ) ) );
+                                $note       = 'aftermarket' === $kind ? trim( (string) $wheel['fitment_note'] ) : '';
+                                ?>
+                                <tr>
+                                    <td class="column-size">
+                                        <span class="rtg-mono"><?php echo esc_html( $wheel['stock_size'] ); ?></span>
+                                        <?php if ( $alts ) : ?>
+                                            <span class="rtg-row-meta">Also <span class="rtg-mono"><?php echo esc_html( implode( ', ', $alts ) ); ?></span></span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <a href="<?php echo esc_url( $edit_url ); ?>" class="rtg-row-title"><?php echo esc_html( $wheel['name'] ); ?></a>
+                                        <?php if ( '' !== $wheel['only'] ) : ?>
+                                            <span class="rtg-row-meta"><?php echo esc_html( $wheel['only'] ); ?></span>
+                                        <?php endif; ?>
+                                        <?php if ( '' !== $note ) : ?>
+                                            <span class="rtg-row-note"><?php echo esc_html( $note ); ?></span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="column-actions is-right">
+                                        <span class="rtg-row-links">
+                                            <a href="<?php echo esc_url( $edit_url ); ?>" aria-label="<?php echo esc_attr( 'Edit ' . $wheel['name'] . ', ' . $wheel['stock_size'] ); ?>">Edit</a>
+                                            <a href="<?php echo esc_url( $delete_url ); ?>" class="is-delete" aria-label="<?php echo esc_attr( 'Delete ' . $wheel['name'] . ', ' . $wheel['stock_size'] ); ?>" onclick="return confirm('Delete this wheel? Its sizes stop being offered for the vehicles it fits.');">Delete</a>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    <?php endforeach; ?>
+                </table>
+            </div>
+        </div>
+    <?php endforeach; ?>
 </div>

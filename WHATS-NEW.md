@@ -11,6 +11,10 @@ bullets that open with a bold lead sentence. Releases with nothing an owner
 would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.22.3 - 2026-12-27
+
+- **Bug fixes and improvements.**
+
 ## 2.22.0 - 2026-12-23
 
 - **Find your tire size faster.** "Not sure which tire fits your Rivian?" now lists each tire size with the wheels that use it, so you can match your wheel and see its size at a glance.

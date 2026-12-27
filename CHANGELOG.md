@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.3] - 2026-12-27
+
+### Changed
+- **The Wheels admin screen is organized by vehicle, without photos.** The wheel guide stopped showing wheel photos in 2.22.0, so the thumbnail column was empty boxes for aftermarket wheels and unused pictures for the rest. The screen now has one table per vehicle ("R1T and R1S", "R2"), factory wheels before aftermarket setups, sorted by rim, with the tire size first. The vehicle chips, 3rd-party badge and Order column go, since the grouping says it. A wheel that fits only one of the R1s says so, and a wheel with no vehicle gets its own group instead of disappearing. Edit and Delete are always visible. New pure `RTG_Database::group_wheels_by_vehicle()`, test in `tests/test-fitment.php`.
+- **The wheel form drops Image URL.** `handle_wheel_save()` no longer writes the `image` column, so saving a wheel keeps the URL already stored. Vehicles, Source and Fitment note share one card, and labels are in sentence case.
+
 ## [2.22.2] - 2026-12-24
 
 ### Changed
