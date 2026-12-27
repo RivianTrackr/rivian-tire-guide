@@ -17,6 +17,10 @@ export const TOOLTIP_DATA = {
     title: 'Load range',
     content: 'How heavily the tire is built. SL (standard load), XL (extra load) and HL (high load) are passenger constructions; C, D, E and F are light-truck (LT) constructions with a stiffer, thicker casing, rated at 6, 8, 10 and 12 plies. The same model in the same size is often sold both ways: the LT build carries more and tows better, the passenger build usually rides softer and weighs less. Load index still decides whether the tire is safe on a Rivian; R2 owners also need XL or above.'
   },
+  'Speed Rating': {
+    title: 'Speed rating',
+    content: 'The top speed the tire is built to hold while carrying its rated load. The same model in the same size can be sold with different speed ratings, so match the letter when you buy.'
+  },
   '3rd-party wheels': {
     title: '3rd-party wheels',
     content: 'Rivian doesn\'t sell this vehicle with wheels in this size. The size fits only on aftermarket wheels, and whether it clears depends on the wheel\'s width and offset, so check with the wheel maker before buying. The load-index rule still applies.'
