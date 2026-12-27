@@ -404,4 +404,71 @@ class Test_RTG_Price_Sync extends WP_UnitTestCase {
 
         $this->assertSame( 'retailer_not_carrying', $decision['code'] );
     }
+
+    // --- Same model, two load ranges ---
+
+    private function terra_grappler( $overrides = array() ) {
+        return array_merge( array(
+            'link'         => 'https://www.anrdoezrs.net/click-101098512-13697786?url=https%3A%2F%2Fwww.tirerack.com%2Ftires%2Ftires.jsp%3Fpartnum%3D76TR0TEG3&cjsku=76TR0TEG3',
+            'load_index'   => '123',
+            'speed_rating' => 'T (118)',
+            'price'        => 336.00,
+        ), $overrides );
+    }
+
+    private function rated( $id, $price, $load, $speed, $seen = '2026-12-27 11:32:16' ) {
+        return array(
+            'advertiser_name' => 'The Tire Rack',
+            'external_id'     => $id,
+            'price'           => $price,
+            'load_index'      => $load,
+            'speed_rating'    => $speed,
+            'last_seen_at'    => $seen,
+        );
+    }
+
+    /**
+     * The XL listing is cheaper and matches on brand, model and size. The
+     * link names the load range E one, so that is the price.
+     */
+    public function test_prices_from_the_product_the_link_names() {
+        $decision = RTG_Price_Sync::decide(
+            $this->terra_grappler( array( 'price' => 304.00 ) ),
+            array( $this->rated( '76TR0TEG3XL', 304.00, '116', 'T' ), $this->rated( '76TR0TEG3', 336.00, '123/120', 'T' ) )
+        );
+
+        $this->assertTrue( $decision['update'] );
+        $this->assertSame( 336.00, $decision['price'] );
+    }
+
+    /**
+     * Tire Rack sells tires its feed leaves out. The sibling that is in the
+     * feed must not price them.
+     */
+    public function test_a_sibling_load_range_never_prices_an_unlisted_product() {
+        $decision = RTG_Price_Sync::decide(
+            $this->terra_grappler(),
+            array( $this->rated( '76TR0TEG3XL', 304.00, '116', 'T' ) )
+        );
+
+        $this->assertFalse( $decision['update'] );
+        $this->assertSame( 'retailer_not_carrying', $decision['code'] );
+    }
+
+    public function test_a_different_speed_rating_is_a_different_tire() {
+        $this->assertFalse( RTG_Price_Sync::same_rating( $this->terra_grappler(), $this->rated( 'X', 1, '123/120', 'S' ) ) );
+        $this->assertTrue( RTG_Price_Sync::same_rating( $this->terra_grappler(), $this->rated( 'X', 1, '', '' ) ) );
+    }
+
+    public function test_a_relisted_product_takes_over_once_the_old_id_goes_quiet() {
+        $decision = RTG_Price_Sync::decide(
+            $this->terra_grappler(),
+            array(
+                $this->rated( '76TR0TEG3', 310.00, '123/120', 'T', '2026-11-20 11:32:16' ),
+                $this->rated( '76TR0TEG3V2', 341.00, '123/120', 'T' ),
+            )
+        );
+
+        $this->assertSame( 341.00, $decision['price'] );
+    }
 }

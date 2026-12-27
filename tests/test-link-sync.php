@@ -330,4 +330,42 @@ class Test_RTG_Link_Sync extends WP_UnitTestCase {
             RTG_Link_Sync::classify( $stored['link'], RTG_Admin::get_affiliate_domains() )
         );
     }
+
+    // --- The product the link names ---
+
+    /**
+     * A closeout of the same tire left the feed weeks ago. The link names a
+     * product the feed never carried, so nothing was dropped.
+     */
+    public function test_a_product_the_catalog_never_carried_is_not_dropped() {
+        $tire     = $this->tire( 'https://www.anrdoezrs.net/click-101098512-13697786?url=https%3A%2F%2Fwww.tirerack.com%2Fx&cjsku=765QR0G003' );
+        $decision = RTG_Link_Sync::decide(
+            $tire,
+            array(
+                $this->listing( array( 'external_id' => '765QR0G003OS', 'last_seen_at' => gmdate( 'Y-m-d H:i:s', $this->now - 40 * DAY_IN_SECONDS ) ) ),
+                $this->listing( array( 'external_id' => '200', 'advertiser_name' => 'SimpleTire' ) ),
+            ),
+            array( 'anrdoezrs.net', 'tkqlhce.com' ),
+            $this->now,
+            $this->fitment_read()
+        );
+
+        $this->assertSame( 'already_affiliate', $decision['code'] );
+    }
+
+    /**
+     * A missing link is not filled with the same model in another load range.
+     */
+    public function test_a_sibling_load_range_does_not_fill_a_missing_link() {
+        $tire     = array_merge( $this->tire( '' ), array( 'load_index' => '126' ) );
+        $decision = RTG_Link_Sync::decide(
+            $tire,
+            array( $this->listing( array( 'load_index' => '116' ) ) ),
+            array( 'tkqlhce.com' ),
+            $this->now,
+            $this->fitment_read()
+        );
+
+        $this->assertFalse( $decision['update'] );
+    }
 }
