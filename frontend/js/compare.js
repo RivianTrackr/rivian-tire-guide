@@ -8,7 +8,7 @@
    ===================================================================== */
 
 import { fitmentShortfalls, describeShortfalls, parseLoadIndex, thirdPartyFits } from './modules/fitment.js';
-import { formatSetPrice, formatWholePrice, priceFreshness, SET_QUANTITY } from './modules/pricing.js';
+import { formatSetPrice, formatWholePrice, priceFreshness, setLabel, setQuantity } from './modules/pricing.js';
 import { rememberedVehicle } from './modules/vehicle-memory.js';
 import { sentenceCase } from './modules/helpers.js';
 
@@ -193,8 +193,9 @@ function renderPrice(tire) {
     settings().stalePriceDays
   );
 
+  const setQty = setQuantity(tire[COL.size], settings().rearOnlySizes);
   let html = escapeHTML(fmtPrice(n)) + ' <span class="cmp-price-unit">ea</span>';
-  html += `<br><span class="cmp-meta">${escapeHTML(formatSetPrice(n))} / set of ${SET_QUANTITY}</span>`;
+  html += `<br><span class="cmp-meta">${escapeHTML(formatSetPrice(n, setQty))} / ${setLabel(setQty)}</span>`;
   if (fresh.show) {
     html += `<br><span class="cmp-meta cmp-price-asof${fresh.stale ? ' is-stale' : ''}">${escapeHTML(fresh.label)}${fresh.stale ? ' · may be outdated' : ''}</span>`;
   }
@@ -461,7 +462,8 @@ function renderComparison(rows, tokens) {
     const model = page
       ? `<a class="cmp-tire-model-link" href="${escapeHTML(page)}">${escapeHTML(t[COL.model])}</a>`
       : escapeHTML(t[COL.model]);
-    const setPriceText = formatSetPrice(t[COL.price]);
+    const setQty = setQuantity(t[COL.size], settings().rearOnlySizes);
+    const setPriceText = formatSetPrice(t[COL.price], setQty);
 
     html += `<div class="cmp-tire-header" data-tire-id="${escapeHTML(String(t[COL.tireId]))}">
       <button type="button" class="cmp-tire-remove" data-remove="${escapeHTML(String(t[COL.tireId]))}" aria-label="Remove ${name} from the comparison" title="Remove from comparison">${rtgIcon('xmark', 14)}</button>
@@ -479,7 +481,7 @@ function renderComparison(rows, tokens) {
           <div class="cmp-tire-meta-item">
             <span class="cmp-tire-meta-label">Price</span>
             <span class="cmp-tire-meta-value">${fmtPrice(t[COL.price])}</span>
-            ${setPriceText ? `<span class="cmp-tire-meta-sub">${escapeHTML(setPriceText)} / set</span>` : ''}
+            ${setPriceText ? `<span class="cmp-tire-meta-sub">${escapeHTML(setPriceText)} / ${setQty === 2 ? '2 rear' : 'set'}</span>` : ''}
           </div>
           <div class="cmp-tire-meta-item">
             <span class="cmp-tire-meta-label">Weight</span>

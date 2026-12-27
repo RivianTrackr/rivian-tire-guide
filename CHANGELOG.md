@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - **Alternate sizes is now Rear size.** The only wheel that used the field was the 22" Super Sport, and its "alternate" 305/45R22 is the rear tire of a staggered set with 275/50R22 in front. The wheel form has one Rear size menu (default "Same as front") instead of a free-text list, and the Wheels screen says "Rear tires 305/45R22". The wheel guide shows the wheel as "(front)" on 275/50R22 and "(rear)" on 305/45R22 instead of "(alternate)". The value stays in the `alt_sizes` column and still counts toward the vehicle's sizes, so 305/45R22 tires keep their R1 fit.
+- **What's new has one entry per day.** `WHATS-NEW.md` had up to six entries for one date. Same-day releases are combined under that day's newest version, and "Bug fixes and improvements" is dropped where the day has something to say. `tests/contract/whats-new.php` now fails on two entries with the same date. This file still has one entry per version.
+
+### Fixed
+- **Rear-only sizes are priced as a pair.** 305/45R22 only goes on the rear of the 22" Super Sport, but every price said "set of 4". `RTG_Database::get_rear_only_sizes()` lists rear sizes that no wheel takes as its stock size. The cards, tire page (stat, intro sentence, buy bar), compare page, saved tires and Help me choose now multiply those by two and say "2 rear tires". Tests added for the PHP and JS rules.
 
 ## [2.22.4] - 2026-12-27
 

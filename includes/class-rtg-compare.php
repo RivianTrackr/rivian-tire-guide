@@ -72,6 +72,8 @@ class RTG_Compare {
                 'compareUrl'      => home_url( '/' . sanitize_title( $settings['compare_slug'] ?? 'tire-compare' ) . '/' ),
                 'vehicleSizeMap'  => RTG_Database::get_vehicle_size_map(),
                 'thirdPartySizes' => RTG_Database::get_third_party_size_map(),
+                // Rear sizes of staggered wheels: priced as a pair, not a set of four.
+                'rearOnlySizes'   => RTG_Database::get_rear_only_sizes(),
                 'loadIndexFloors' => RTG_Fitment::floors(),
                 'stalePriceDays'  => RTG_Stale_Prices::stale_days(),
                 // The "in plain words" paragraph; empty when the advisor has no key.

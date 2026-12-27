@@ -142,6 +142,16 @@ class Test_RTG_Fitment extends WP_UnitTestCase {
         $this->assertSame( array(), RTG_Database::build_third_party_size_map( array() ) );
     }
 
+    public function test_a_rear_size_no_wheel_takes_in_front_is_rear_only() {
+        $wheels = array(
+            array( 'stock_size' => '275/50R22', 'alt_sizes' => '305/45R22' ),
+            array( 'stock_size' => '255/60R20', 'alt_sizes' => '275/50R22' ),
+            array( 'stock_size' => '275/65R20' ),
+        );
+        $this->assertSame( array( '305/45R22' ), RTG_Database::build_rear_only_sizes( $wheels ), '275/50R22 is also a stock size, so it is bought in fours' );
+        $this->assertSame( array(), RTG_Database::build_rear_only_sizes( array() ) );
+    }
+
     public function test_wheel_size_guide_groups_wheels_by_size() {
         $wheels = array(
             array( 'name' => '21" Liquid Tungsten', 'stock_size' => '255/55R21', 'alt_sizes' => '', 'vehicles' => 'R2', 'source' => 'oem', 'fitment_note' => '' ),

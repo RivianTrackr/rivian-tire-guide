@@ -80,9 +80,12 @@ $rtg_tp_fit_fails   = array_values( array_filter( $rtg_tp_verdicts, function ( $
 $rtg_tp_fit_3p      = RTG_Fitment::third_party_fits( $tire, $rtg_tp_third_party );
 $rtg_tp_3p_names    = array_column( $rtg_tp_fit_3p, 'vehicle' );
 
-// Price presentation: the set-of-four figure and how fresh the price is.
+// Price presentation: the set figure (four tires, or two for a size that only
+// goes on the rear of a staggered wheel) and how fresh the price is.
 $rtg_tp_price     = (float) ( $tire['price'] ?? 0 );
-$rtg_tp_set_price = $rtg_tp_price > 0 ? (int) round( $rtg_tp_price * 4 ) : 0;
+$rtg_tp_rear_only = in_array( (string) ( $tire['size'] ?? '' ), RTG_Database::get_rear_only_sizes(), true );
+$rtg_tp_set_price = $rtg_tp_price > 0 ? (int) round( $rtg_tp_price * ( $rtg_tp_rear_only ? 2 : 4 ) ) : 0;
+$rtg_tp_set_label = $rtg_tp_rear_only ? '2 rear tires' : 'set of 4';
 $rtg_tp_freshness = RTG_Stale_Prices::freshness( $tire, current_time( 'timestamp' ), RTG_Stale_Prices::stale_days() );
 // The linked retailer's word on stock, when it is fresh and says the tire
 // cannot be bought; and the other retailer's in-stock listing, if any.
@@ -153,7 +156,7 @@ $rtg_tp_glance = '';
 
     $clauses = array();
     if ( $rtg_tp_price > 0 ) {
-        $clauses[] = 'around $' . number_format( $rtg_tp_price, 0 ) . ' per tire ($' . number_format( $rtg_tp_set_price ) . ' a set)';
+        $clauses[] = 'around $' . number_format( $rtg_tp_price, 0 ) . ' per tire ($' . number_format( $rtg_tp_set_price ) . ( $rtg_tp_rear_only ? ' for the two rear tires)' : ' a set)' );
     }
     if ( $roamer_eff > 0 ) {
         $eff = 'returning ' . number_format( $roamer_eff, 2 ) . ' mi/kWh';
@@ -335,7 +338,7 @@ $rtg_tp_tiles = array(
     array(
         'label'      => 'Average price',
         'value'      => $rtg_tp_price > 0 ? '$' . number_format( $rtg_tp_price, 0 ) : 'Not listed',
-        'meta'       => $rtg_tp_price > 0 ? 'per tire · $' . number_format( $rtg_tp_set_price ) . ' / set of 4' : 'check the retailer',
+        'meta'       => $rtg_tp_price > 0 ? 'per tire · $' . number_format( $rtg_tp_set_price ) . ' / ' . $rtg_tp_set_label : 'check the retailer',
         'class'      => $rtg_tp_price > 0 ? '' : 'is-empty',
         'note'       => $rtg_tp_price_note,
         'note_class' => $rtg_tp_price_note_class,
@@ -1137,7 +1140,7 @@ if ( ! function_exists( 'rtg_tire_page_related_row' ) ) {
     <div class="rtg-tp-buybar-price">
       <?php if ( $rtg_tp_price > 0 ) : ?>
       <strong>$<?php echo esc_html( number_format( $rtg_tp_price, 0 ) ); ?> <span>ea</span></strong>
-      <small>$<?php echo esc_html( number_format( $rtg_tp_set_price ) ); ?> / set of 4</small>
+      <small>$<?php echo esc_html( number_format( $rtg_tp_set_price ) ); ?> / <?php echo esc_html( $rtg_tp_set_label ); ?></small>
       <?php else : ?>
       <strong><?php echo esc_html( $h1_text ); ?></strong>
       <?php endif; ?>

@@ -341,7 +341,7 @@ class RTG_Advisor {
      * The fields the model sees for one tire: numbers, no links, no prose.
      * Also what the rules score on and what the picks carry back to the UI.
      */
-    public static function compact_tire( $tire, $size_map, $floors, $vehicle = '', $third_party = array() ) {
+    public static function compact_tire( $tire, $size_map, $floors, $vehicle = '', $third_party = array(), $rear_sizes = array() ) {
         $size     = (string) ( $tire['size'] ?? '' );
         $vehicles = array();
         foreach ( (array) $size_map as $v => $sizes ) {
@@ -358,6 +358,8 @@ class RTG_Advisor {
         $tags       = array_values( array_filter( array_map( 'trim', explode( ',', strtolower( (string) ( $tire['tags'] ?? '' ) ) ) ) ) );
         $price      = round( (float) ( $tire['price'] ?? 0 ) );
         $eff        = (float) ( $tire['roamer_efficiency'] ?? 0 );
+        // A rear size of a staggered wheel is bought as a pair.
+        $set_qty    = in_array( $size, (array) $rear_sizes, true ) ? 2 : 4;
 
         return array(
             'tire_id'          => (string) $tire['tire_id'],
@@ -366,7 +368,8 @@ class RTG_Advisor {
             'size'             => $size,
             'category'         => (string) ( $tire['category'] ?? '' ),
             'price'            => $price,
-            'set_price'        => $price * 4,
+            'set_quantity'     => $set_qty,
+            'set_price'        => $price * $set_qty,
             'load_index'       => $load_index,
             'load_range'       => (string) ( $tire['load_range'] ?? '' ),
             'fits'             => $fits,
@@ -432,7 +435,7 @@ class RTG_Advisor {
      * at CANDIDATE_LIMIT. Pure: the tires, the size map and the floors are
      * passed in.
      */
-    public static function candidates( $tires, $input, $size_map, $floors, $third_party = array() ) {
+    public static function candidates( $tires, $input, $size_map, $floors, $third_party = array(), $rear_sizes = array() ) {
         $vehicle = $input['vehicle'];
         if ( $vehicle && ! isset( $size_map[ $vehicle ] ) ) {
             $vehicle = '';
@@ -444,7 +447,7 @@ class RTG_Advisor {
             if ( ! empty( $tire['discontinued'] ) ) {
                 continue;
             }
-            $c = self::compact_tire( $tire, $size_map, $floors, $vehicle, $third_party );
+            $c = self::compact_tire( $tire, $size_map, $floors, $vehicle, $third_party, $rear_sizes );
             if ( $vehicle && ! $c['fits'] ) {
                 continue;
             }
@@ -551,7 +554,7 @@ class RTG_Advisor {
             $bits[] = number_format( $c['efficiency'], 2 ) . ' mi/kWh across ' . $c['efficiency_vehicles'] . ' owner vehicle' . ( 1 === $c['efficiency_vehicles'] ? '' : 's' ) . ( $c['efficiency_limited'] ? ' (a small sample)' : '' );
         }
         if ( $c['price'] > 0 ) {
-            $bits[] = '$' . number_format( $c['price'] ) . ' per tire, $' . number_format( $c['set_price'] ) . ' a set';
+            $bits[] = '$' . number_format( $c['price'] ) . ' per tire, $' . number_format( $c['set_price'] ) . ( 2 === $c['set_quantity'] ? ' for the two rear tires' : ' a set' );
         }
         if ( $c['mileage_warranty'] > 0 ) {
             $bits[] = number_format( $c['mileage_warranty'] ) . ' mile warranty';
@@ -606,7 +609,7 @@ class RTG_Advisor {
      */
     public static function build_advise_request( $input, $candidates, $floors, $vehicle_names ) {
         $system = "You are the Rivian Tire Guide's advisor on RivianTrackr, helping a Rivian owner choose tires. "
-            . "You will receive the owner's vehicle, what matters to them, their budget, optional notes, and a list of candidate tires from the guide's catalog with real numbers: price per tire, load index, mileage warranty, 3PMS snow rating, and real-world efficiency in mi/kWh measured by Rivian owners (with how many vehicles and miles are behind the number; a limited sample is less reliable). Candidates are pre-ranked by the guide's own rules as rules_rank.\n\n"
+            . "You will receive the owner's vehicle, what matters to them, their budget, optional notes, and a list of candidate tires from the guide's catalog with real numbers: price per tire, load index, mileage warranty, 3PMS snow rating, and real-world efficiency in mi/kWh measured by Rivian owners (with how many vehicles and miles are behind the number; a limited sample is less reliable). A set_quantity of 2 means the size only goes on the rear of a staggered wheel, so set_price covers two rear tires and the front takes another size. Candidates are pre-ranked by the guide's own rules as rules_rank.\n\n"
             . "Choose the best " . self::PICK_COUNT . " tires for this owner from the candidates only, by tire_id. Never invent a tire, a price or a number; use the values given and say the numbers. Write for an owner, not an engineer: plain, warm, direct, no jargon. Address the owner as \"you\" and never refer to yourself; there is no \"I\" in this advice. Say \"minimum load index\" rather than \"floor\", and \"owner-measured\" or \"real-world\" for the efficiency data. Each pick gets a headline of at most seven words, a reason of one or two sentences that cites the numbers behind it, and one honest trade-off sentence (what they give up by choosing it, or an empty string when there is none worth saying). Order the picks best first. Add a summary of one or two short sentences saying how the priorities were weighed. If the candidates are thin for what the owner wants, say so in the summary rather than overselling.";
 
         $payload = array(
@@ -715,6 +718,7 @@ class RTG_Advisor {
                 'category'   => $c['category'],
                 'price'      => $c['price'],
                 'set_price'  => $c['set_price'],
+                'set_quantity' => $c['set_quantity'],
                 'efficiency' => $c['efficiency'],
                 'efficiency_vehicles' => $c['efficiency_vehicles'],
                 'efficiency_limited'  => $c['efficiency_limited'],
@@ -740,7 +744,7 @@ class RTG_Advisor {
             $input['vehicle'] = '';
         }
 
-        $candidates = self::candidates( $tires, $input, $size_map, $floors, $third_party );
+        $candidates = self::candidates( $tires, $input, $size_map, $floors, $third_party, RTG_Database::get_rear_only_sizes() );
         if ( ! $candidates ) {
             return array(
                 'ok'      => true,
@@ -921,11 +925,11 @@ class RTG_Advisor {
     // In plain words (compare page)
     // ------------------------------------------------------------------
 
-    public static function build_compare_request( $tires, $size_map, $floors ) {
-        $system = "You compare tires for a Rivian owner on RivianTrackr's compare page. You will get two to four tires with their real numbers from the guide: price per tire, load index, mileage warranty, 3PMS snow rating, weight, and real-world efficiency in mi/kWh measured by Rivian owners (with the sample behind it; a limited sample is less reliable). Write one paragraph of at most ninety words that says where each tire wins and what you give up with it, citing the numbers. Neutral and plain, like a knowledgeable friend, not a salesperson. Never invent a number or a fact that is not in the data. Do not recommend a winner unless the numbers make it obvious.";
+    public static function build_compare_request( $tires, $size_map, $floors, $rear_sizes = array() ) {
+        $system = "You compare tires for a Rivian owner on RivianTrackr's compare page. You will get two to four tires with their real numbers from the guide: price per tire, load index, mileage warranty, 3PMS snow rating, weight, and real-world efficiency in mi/kWh measured by Rivian owners (with the sample behind it; a limited sample is less reliable). A set_quantity of 2 means the size only goes on the rear of a staggered wheel, so set_price covers two tires. Write one paragraph of at most ninety words that says where each tire wins and what you give up with it, citing the numbers. Neutral and plain, like a knowledgeable friend, not a salesperson. Never invent a number or a fact that is not in the data. Do not recommend a winner unless the numbers make it obvious.";
         $items  = array();
         foreach ( $tires as $tire ) {
-            $c = self::compact_tire( $tire, $size_map, $floors );
+            $c = self::compact_tire( $tire, $size_map, $floors, '', array(), $rear_sizes );
             unset( $c['slug'], $c['fits'], $c['tags'] );
             $items[] = $c;
         }
@@ -965,7 +969,7 @@ class RTG_Advisor {
             foreach ( $tires as $t ) {
                 $rows[] = $by_id[ (string) $t['tire_id'] ] ?? $t;
             }
-            $req  = self::build_compare_request( $rows, RTG_Database::get_vehicle_size_map(), RTG_Fitment::floors() );
+            $req  = self::build_compare_request( $rows, RTG_Database::get_vehicle_size_map(), RTG_Fitment::floors(), RTG_Database::get_rear_only_sizes() );
             $call = self::call( $req['system'], $req['user'], $req['schema'], 1024, 'low' );
             if ( ! $call['ok'] ) {
                 return array( 'ok' => false, 'error' => $call['error'] );

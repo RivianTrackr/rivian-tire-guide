@@ -5,7 +5,7 @@
  * Run with:  node tests/test-pricing.mjs
  */
 import assert from 'node:assert/strict';
-import { setPrice, formatSetPrice, formatWholePrice, parseMysqlDate, formatAsOf, priceFreshness, stockNote, SET_QUANTITY, AS_OF_MIN_DAYS, STOCK_FRESH_DAYS } from '../frontend/js/modules/pricing.js';
+import { setPrice, formatSetPrice, formatWholePrice, parseMysqlDate, formatAsOf, priceFreshness, setLabel, setQuantity, stockNote, SET_QUANTITY, AS_OF_MIN_DAYS, STOCK_FRESH_DAYS } from '../frontend/js/modules/pricing.js';
 
 let failures = 0;
 function test(name, fn) {
@@ -24,6 +24,15 @@ test('multiplies and rounds to the dollar', () => {
   assert.equal(setPrice('289'), 1156);
   assert.equal(setPrice(289.99), 1160);
   assert.equal(setPrice('289.24'), 1157);
+});
+test('a rear-only size is bought as a pair', () => {
+  const rear = ['305/45R22'];
+  assert.equal(setQuantity('305/45R22', rear), 2);
+  assert.equal(setQuantity('275/50R22', rear), 4);
+  assert.equal(setQuantity('305/45R22', undefined), 4);
+  assert.equal(formatSetPrice('611', setQuantity('305/45R22', rear)), '$1,222');
+  assert.equal(setLabel(2), '2 rear tires');
+  assert.equal(setLabel(4), 'set of 4');
 });
 test('no price, no set', () => {
   assert.equal(setPrice(''), 0);

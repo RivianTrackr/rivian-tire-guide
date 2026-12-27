@@ -230,6 +230,8 @@ class RTG_Frontend {
                 // aftermarket wheel in the guide takes: what the size menu
                 // suffixes and the card's "3rd-party wheels" note read.
                 'thirdPartySizes' => RTG_Database::get_third_party_size_map(),
+                // Rear sizes of staggered wheels: priced as a pair, not a set of four.
+                'rearOnlySizes'   => RTG_Database::get_rear_only_sizes(),
                 // The load-index floor per vehicle (Tire Discovery settings)
                 // and the stale-price threshold: what the card's fitment
                 // warning and "price as of" hint are judged against.

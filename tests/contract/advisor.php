@@ -177,6 +177,11 @@ $rev_user = json_decode( $rev['user'], true );
 check( 'Quiet and smooth.' === $rev_user['reviews'][0]['text'] && '2026-08' === $rev_user['reviews'][0]['when'], 'reviews go over as clean text with the month' );
 check( array( 'summary', 'pros', 'cons' ) === $rev['schema']['required'], 'the review schema asks for summary, pros and cons' );
 
+$pair = RTG_Advisor::compact_tire( tire( 'eff' ), $size_map, $floors, '', array(), array( tire( 'eff' )['size'] ) );
+check( 2 === $pair['set_quantity'] && 600.0 === $pair['set_price'], 'a rear-only size is priced as a pair' );
+$four = RTG_Advisor::compact_tire( tire( 'eff' ), $size_map, $floors );
+check( 4 === $four['set_quantity'] && 1200.0 === $four['set_price'], 'every other size is priced as a set of four' );
+
 $cmp = RTG_Advisor::build_compare_request( array( tire( 'eff' ), tire( 'cheap' ) ), $size_map, $floors );
 $cmp_user = json_decode( $cmp['user'], true );
 check( 2 === count( $cmp_user['tires'] ) && ! isset( $cmp_user['tires'][0]['slug'] ), 'the compare prompt carries the tires without slugs' );
