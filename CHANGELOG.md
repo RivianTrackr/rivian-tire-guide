@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - **The Wheels admin screen shows one row per tire size.** Wheels that share a stock size (20" All-Terrain, its Dark / Bright / Burnished Bronze version and 20" Dune, all 275/65R20) sit in one row instead of repeating the size. Each name still opens its own wheel. Edit and Delete leave the list, since a row can hold several wheels: the name is the edit link and Delete is on the wheel's page. `RTG_Database::group_wheels_by_vehicle()` now returns size rows, each with its wheels.
 
+### Fixed
+- **Fitment notes line up in the wheel guide.** A note too long for one line pushed the whole text under the size, so 285/55R22 looked different from the row above it. The text now always sits beside the size, and the note gets its own line under the wheel name (`.wheel-size-note` in `frontend/css/rivian-tires.css`, markup in `frontend/templates/tire-guide.php`). Same layout on phones.
+
 ## [2.22.3] - 2026-12-27
 
 ### Changed

@@ -310,7 +310,7 @@ $rtg_wheel_guide = RTG_Database::build_wheel_size_guide( $rtg_wheels );
           <button type="button" class="wheel-size-row" data-size="<?php echo esc_attr( $rtg_row['size'] ); ?>" data-vehicle="<?php echo esc_attr( $rtg_group ); ?>">
             <span class="wheel-size-text">
               <code class="wheel-size-code"><?php echo esc_html( $rtg_row['size'] ); ?></code>
-              <span class="wheel-size-wheels"><?php echo esc_html( implode( ', ', $rtg_row['wheels'] ) ); ?><?php echo '' !== $rtg_row['note'] ? '. ' . esc_html( $rtg_row['note'] ) : ''; ?></span>
+              <span class="wheel-size-wheels"><?php echo esc_html( implode( ', ', $rtg_row['wheels'] ) ); ?><?php if ( '' !== $rtg_row['note'] ) : ?><span class="wheel-size-note"><?php echo esc_html( $rtg_row['note'] ); ?></span><?php endif; ?></span>
             </span>
             <span class="wheel-size-action">Show tires</span>
           </button>

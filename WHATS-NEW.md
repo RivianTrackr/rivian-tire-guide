@@ -13,7 +13,7 @@ skipped. Keep it friendly: no file names, no class names, no test counts.
 
 ## 2.22.4 - 2026-12-27
 
-- **Bug fixes and improvements.**
+- **Fitment notes are easier to read.** In "Not sure which tire fits your Rivian?", the notes on aftermarket sizes now line up beside the size, each on its own line.
 
 ## 2.22.3 - 2026-12-27
 
