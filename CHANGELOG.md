@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.24.0] - 2026-12-27
+
+### Added
+- **Tire Rack comes first.** The nightly link sync now points a tire at Tire Rack whenever its catalog lists that exact tire in stock (same load index and speed rating), whichever retailer the link used before. New `RTG_Link_Sync::PREFERRED` and the `link_preferred` outcome, counted as "Moved to Tire Rack" on the Affiliate links screen. Closeouts of old stock (part numbers ending in OS) don't move a link. When Tire Rack stops listing a tire, the link still goes to the other retailer, and it now comes back when Tire Rack has it again.
+
+### Changed
+- When the sync moves a link to another retailer, it writes that retailer's price in the same step. The price sync's swing guard could otherwise leave the old retailer's price beside the new link. Tests added.
+
 ## [2.23.1] - 2026-12-27
 
 ### Fixed

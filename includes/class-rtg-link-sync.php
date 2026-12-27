@@ -15,8 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The rules are deliberately narrower than "always fill the link":
  *
- *  - A link the admin already made affiliate is never touched — with one
- *    exception it exists to catch: when the retailer it points to has dropped
+ *  - Tire Rack comes first. When it lists this exact tire in stock, the link
+ *    goes there, whatever retailer it pointed to before (see PREFERRED).
+ *  - Otherwise a link the admin already made affiliate is never touched — with
+ *    one exception it exists to catch: when the retailer it points to has dropped
  *    the tire from the catalog while another retailer still lists it, the
  *    link moves to the retailer that actually carries the product. A link to
  *    a delisted listing still resolves, and earns nothing.
@@ -47,6 +49,13 @@ class RTG_Link_Sync {
 
     /** Days since a listing was last seen before its link is too old to apply. */
     const FRESH_DAYS = 3;
+
+    /**
+     * The retailer that gets the link whenever it can sell the tire.
+     *
+     * @since 2.24.0
+     */
+    const PREFERRED = 'Tire Rack';
 
     /**
      * Classify a link the way the Affiliate Links page does.
@@ -90,6 +99,7 @@ class RTG_Link_Sync {
      *     @type bool   $update   Whether to write a new link.
      *     @type string $link     Link to write, when updating.
      *     @type string $retailer Advertiser the link belongs to.
+     *     @type float  $price    That listing's price, when the link changes retailer.
      *     @type string $code     Machine-readable outcome.
      *     @type string $label    Human-readable outcome.
      * }
@@ -115,6 +125,7 @@ class RTG_Link_Sync {
         // history is what tells a retailer who dropped this tire from one the
         // catalog never knew.
         $tracked        = array();
+        $preferred      = array();
         $untracked_only = false;
         $last_seen_by   = array();
 
@@ -161,6 +172,23 @@ class RTG_Link_Sync {
                 'retailer' => $name,
                 'price'    => floatval( $candidate['price'] ?? 0 ),
             );
+
+            if ( self::is_preferred_listing( $tire, $candidate ) ) {
+                $preferred[] = end( $tracked );
+            }
+        }
+
+        if ( ! empty( $preferred ) && RTG_Price_Sync::normalize_retailer( self::PREFERRED ) !== $linked_retailer ) {
+            $pick = self::cheapest( $preferred );
+
+            return array(
+                'update'   => true,
+                'link'     => $pick['link'],
+                'retailer' => $pick['retailer'],
+                'price'    => $pick['price'],
+                'code'     => 'link_preferred',
+                'label'    => sprintf( '%s has this tire in stock, so the link goes there', self::PREFERRED ),
+            );
         }
 
         // A link — affiliate included — pointing at a retailer that has since
@@ -199,6 +227,7 @@ class RTG_Link_Sync {
                         'update'   => true,
                         'link'     => $pick['link'],
                         'retailer' => $pick['retailer'],
+                        'price'    => $pick['price'],
                         'code'     => 'link_replaced',
                         'label'    => sprintf(
                             '%1$s stopped listing this tire — link moved to %2$s',
@@ -273,6 +302,37 @@ class RTG_Link_Sync {
     }
 
     /**
+     * Whether a listing is the preferred retailer selling this exact tire.
+     *
+     * Stricter than same_rating(): switching retailers on a rating nobody
+     * stated could land the reader on another load range. Tire Rack marks
+     * closeouts of old stock with a part number ending in OS. There are only a
+     * few left of each, so they don't move a link.
+     *
+     * @since 2.24.0
+     *
+     * @param array $tire      Guide tire.
+     * @param array $candidate Candidate row.
+     * @return bool
+     */
+    private static function is_preferred_listing( $tire, $candidate ) {
+        if ( RTG_Price_Sync::normalize_retailer( $candidate['advertiser_name'] ?? '' ) !== RTG_Price_Sync::normalize_retailer( self::PREFERRED ) ) {
+            return false;
+        }
+
+        foreach ( array( 'load_index', 'speed_rating' ) as $rating ) {
+            if ( '' === trim( (string) ( $tire[ $rating ] ?? '' ) ) || '' === trim( (string) ( $candidate[ $rating ] ?? '' ) ) ) {
+                return false;
+            }
+        }
+
+        return floatval( $candidate['price'] ?? 0 ) > 0
+            && RTG_Price_Sync::same_rating( $tire, $candidate )
+            && ! RTG_Candidates::is_out_of_stock( $candidate['availability'] ?? '' )
+            && ! preg_match( '/OS\d*$/', (string) ( $candidate['external_id'] ?? '' ) );
+    }
+
+    /**
      * The listing a reader would want picked for them. Unpriced listings sort
      * last — a known price beats a mystery.
      *
@@ -316,6 +376,7 @@ class RTG_Link_Sync {
             'set'      => 0,
             'upgraded' => 0,
             'replaced' => 0,
+            'moved'    => 0,
             'skipped'  => 0,
             'outcomes' => array(),
         );
@@ -339,9 +400,22 @@ class RTG_Link_Sync {
 
             if ( $decision['update'] ) {
                 // Flushed once after the loop, not per tire (see RTG_Price_Sync).
-                RTG_Database::update_tire( $tire_id, array( 'link' => $decision['link'] ), false );
+                $data = array( 'link' => $decision['link'] );
 
-                if ( 'link_set' === $decision['code'] ) {
+                // A new retailer brings its own price. Left to the price sync,
+                // a big gap between the two would trip its swing guard and
+                // leave the old retailer's price beside the new link.
+                if ( floatval( $decision['price'] ?? 0 ) > 0 ) {
+                    $data['price']           = $decision['price'];
+                    $data['price_source']    = RTG_Price_Sync::resolve_link_retailer( $decision['link'] );
+                    $data['price_synced_at'] = current_time( 'mysql' );
+                }
+
+                RTG_Database::update_tire( $tire_id, $data, false );
+
+                if ( 'link_preferred' === $decision['code'] ) {
+                    $results['moved']++;
+                } elseif ( 'link_set' === $decision['code'] ) {
                     $results['set']++;
                 } elseif ( 'link_replaced' === $decision['code'] ) {
                     $results['replaced']++;
@@ -362,7 +436,7 @@ class RTG_Link_Sync {
             );
         }
 
-        if ( $results['set'] + $results['upgraded'] + $results['replaced'] > 0 ) {
+        if ( $results['set'] + $results['upgraded'] + $results['replaced'] + $results['moved'] > 0 ) {
             RTG_Database::flush_cache();
         }
 

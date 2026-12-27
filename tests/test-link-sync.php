@@ -368,4 +368,72 @@ class Test_RTG_Link_Sync extends WP_UnitTestCase {
 
         $this->assertFalse( $decision['update'] );
     }
+
+    // --- Tire Rack first ---
+
+    private function simpletire_link() {
+        return array_merge(
+            $this->tire( 'https://www.tkqlhce.com/click-101098512-15638940?url=https%3A%2F%2Fsimpletire.com%2Fy&cjsku=200' ),
+            array( 'load_index' => '126', 'speed_rating' => 'S (112)' )
+        );
+    }
+
+    private function tire_rack( $overrides = array() ) {
+        return $this->listing( array_merge( array(
+            'external_id'  => '765SR0KO3',
+            'load_index'   => '126/123',
+            'speed_rating' => 'S',
+            'availability' => 'in stock',
+        ), $overrides ) );
+    }
+
+    /**
+     * Tire Rack is the preferred retailer, even when SimpleTire still sells
+     * the tire for less. The new price comes along with the link.
+     */
+    public function test_the_link_moves_to_tire_rack_when_it_has_the_tire() {
+        $decision = RTG_Link_Sync::decide(
+            $this->simpletire_link(),
+            array(
+                $this->tire_rack(),
+                $this->tire_rack( array( 'external_id' => '200', 'advertiser_name' => 'SimpleTire', 'price' => 300.00 ) ),
+            ),
+            $this->domains,
+            $this->now
+        );
+
+        $this->assertSame( 'link_preferred', $decision['code'] );
+        $this->assertStringContainsString( 'tirerack.com', $decision['link'] );
+        $this->assertSame( 350.00, $decision['price'] );
+    }
+
+    /**
+     * Another load range, a different speed rating, no stock, an old listing,
+     * a closeout or an unstated rating is no reason to move the link.
+     */
+    public function test_the_link_stays_when_tire_rack_cannot_sell_this_exact_tire() {
+        $not_it = array(
+            array( 'load_index' => '116' ),
+            array( 'speed_rating' => 'Q' ),
+            array( 'availability' => 'out of stock' ),
+            array( 'last_seen_at' => gmdate( 'Y-m-d H:i:s', $this->now - 10 * DAY_IN_SECONDS ) ),
+            array( 'external_id' => '765SR0KO3OS' ),
+            array( 'external_id' => '765SR0KO3OS2' ),
+            array( 'speed_rating' => '' ),
+        );
+
+        foreach ( $not_it as $overrides ) {
+            $decision = RTG_Link_Sync::decide( $this->simpletire_link(), array( $this->tire_rack( $overrides ) ), $this->domains, $this->now );
+            $this->assertFalse( $decision['update'], wp_json_encode( $overrides ) );
+        }
+    }
+
+    public function test_a_tire_rack_link_is_left_as_it_is() {
+        $tire         = $this->simpletire_link();
+        $tire['link'] = 'https://www.tkqlhce.com/click-101098512-13697786?url=https%3A%2F%2Fwww.tirerack.com%2Fx&cjsku=OTHER';
+
+        $decision = RTG_Link_Sync::decide( $tire, array( $this->tire_rack() ), $this->domains, $this->now );
+
+        $this->assertSame( 'already_affiliate', $decision['code'] );
+    }
 }
