@@ -84,6 +84,7 @@ class RTG_Stock_Sync {
         $in_stock     = false;
         $out_of_stock = false;
         $alternatives = array();
+        $linked       = RTG_Price_Sync::linked_listings( $tire, $candidates, $retailer );
 
         foreach ( (array) $candidates as $candidate ) {
             $seen = strtotime( (string) ( $candidate['last_seen_at'] ?? '' ) );
@@ -101,6 +102,10 @@ class RTG_Stock_Sync {
             $name     = trim( (string) ( $candidate['advertiser_name'] ?? '' ) );
 
             if ( RTG_Price_Sync::normalize_retailer( $name ) === $key ) {
+                if ( ! in_array( $candidate, $linked, true ) ) {
+                    // Another load range of the same model.
+                    continue;
+                }
                 if ( $sold_out ) {
                     $out_of_stock = true;
                 } else {
@@ -112,7 +117,7 @@ class RTG_Stock_Sync {
             // The other retailer only matters as somewhere to send the
             // reader instead, so it has to be sellable and earn the click.
             $alt_link = trim( (string) ( $candidate['link'] ?? '' ) );
-            if ( $sold_out || '' === $name || '' === $alt_link || 'affiliate' !== RTG_Link_Sync::classify( $alt_link, $domains ) ) {
+            if ( $sold_out || ! RTG_Price_Sync::same_rating( $tire, $candidate ) || '' === $name || '' === $alt_link || 'affiliate' !== RTG_Link_Sync::classify( $alt_link, $domains ) ) {
                 continue;
             }
 

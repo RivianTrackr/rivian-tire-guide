@@ -185,6 +185,93 @@ class RTG_Price_Sync {
     }
 
     /**
+     * The retailer's own product ID a CJ link names, or '' when it names none.
+     *
+     * @param string $link Purchase link.
+     * @return string
+     */
+    public static function linked_product_id( $link ) {
+        parse_str( (string) wp_parse_url( trim( (string) $link ), PHP_URL_QUERY ), $params );
+        $id = $params['cjsku'] ?? '';
+
+        return is_string( $id ) ? trim( $id ) : '';
+    }
+
+    /**
+     * The linked retailer's listings that are this tire, not a sibling.
+     *
+     * Candidates are matched on brand, model and size, so a tire sold in two
+     * load ranges collects both listings, and the cheaper one used to price
+     * whichever tire was asking. The product the link names settles it. When
+     * the feed doesn't carry that product, a listing counts only if its load
+     * index and speed rating don't contradict the tire's.
+     *
+     * @since 2.23.1
+     *
+     * @param array   $tire       Guide tire (link, load_index, speed_rating).
+     * @param array[] $candidates Candidate rows matched to this tire.
+     * @param string  $retailer   Retailer the link leads to.
+     * @return array[] That retailer's rows for this exact tire.
+     */
+    public static function linked_listings( $tire, $candidates, $retailer ) {
+        $key      = self::normalize_retailer( $retailer );
+        $product  = self::linked_product_id( $tire['link'] ?? '' );
+        $exact    = null;
+        $matching = array();
+        $newest   = 0;
+
+        foreach ( (array) $candidates as $candidate ) {
+            if ( self::normalize_retailer( $candidate['advertiser_name'] ?? '' ) !== $key ) {
+                continue;
+            }
+
+            if ( '' !== $product && 0 === strcasecmp( $product, (string) ( $candidate['external_id'] ?? '' ) ) ) {
+                $exact = $candidate;
+                continue;
+            }
+
+            if ( self::same_rating( $tire, $candidate ) ) {
+                $matching[] = $candidate;
+                $newest     = max( $newest, (int) strtotime( (string) ( $candidate['last_seen_at'] ?? '' ) ) );
+            }
+        }
+
+        // A retailer sometimes relists a tire under a new product ID. Once the
+        // linked one has gone quiet, the listing that replaced it speaks for it.
+        if ( null !== $exact ) {
+            $seen = (int) strtotime( (string) ( $exact['last_seen_at'] ?? '' ) );
+            if ( empty( $matching ) || $seen >= $newest - ( RTG_Link_Sync::FRESH_DAYS * DAY_IN_SECONDS ) ) {
+                return array( $exact );
+            }
+        }
+
+        return $matching;
+    }
+
+    /**
+     * Whether a listing's load index and speed rating fit the tire's.
+     *
+     * Only a rating known on both sides can disagree; a blank says nothing.
+     *
+     * @since 2.23.1
+     *
+     * @param array $tire      Guide tire.
+     * @param array $candidate Candidate row.
+     * @return bool
+     */
+    public static function same_rating( $tire, $candidate ) {
+        if ( RTG_Catalog_Sync::load_ratings_disagree( $candidate['load_index'] ?? '', $tire['load_index'] ?? '' ) ) {
+            return false;
+        }
+
+        // Stored as "T" or "T (118)"; the letter is the rating.
+        $listed = strtoupper( substr( trim( (string) ( $candidate['speed_rating'] ?? '' ) ), 0, 1 ) );
+        $guide  = strtoupper( substr( trim( (string) ( $tire['speed_rating'] ?? '' ) ), 0, 1 ) );
+
+        return '' === $listed || '' === $guide || $listed === $guide;
+    }
+
+    /**
      * Reduce a retailer name to a form two spellings of it can be compared in.
      *
      * A link resolves to the name this class knows a retailer by; a candidate
@@ -272,13 +359,7 @@ class RTG_Price_Sync {
         // can pay, so it is noted and passed over.
         $quote        = null;
         $out_of_stock = false;
-        foreach ( (array) $candidates as $candidate ) {
-            $advertiser = (string) ( $candidate['advertiser_name'] ?? '' );
-
-            if ( self::normalize_retailer( $advertiser ) !== self::normalize_retailer( $retailer ) ) {
-                continue;
-            }
-
+        foreach ( self::linked_listings( $tire, $candidates, $retailer ) as $candidate ) {
             $price = floatval( $candidate['price'] ?? 0 );
             if ( $price <= 0 ) {
                 continue;

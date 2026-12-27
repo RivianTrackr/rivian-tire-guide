@@ -12,13 +12,14 @@ to that day's entry and moves its heading to the new version. Releases with
 nothing an owner would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
-## 2.23.0 - 2026-12-27
+## 2.23.1 - 2026-12-27
 
 - **Speed rating on every tire card.** Some tires come in two versions that looked the same in the guide. Each card now shows the speed rating, so you can tell them apart.
 - **Notes on aftermarket sizes.** Under Aftermarket setups in "Not sure which tire fits your Rivian?", each size now says how it compares with the factory tires and what to check before you buy.
 - **A new aftermarket size for the R2.** 265/60R20 is now in the guide.
 - **Front and rear sizes for the 22" Super Sport.** That wheel uses wider tires in the back, so the wheel guide now says which size goes in front and which goes in the rear. Prices for the rear size, 305/45R22, now show the cost of two tires instead of four.
 - **Updates show up sooner.** New prices and store links now appear on tire pages and in the guide right after they change.
+- **More accurate prices.** Some tires come in two versions with the same name and size, and a few showed the price of the other version. Each tire now shows its own price.
 
 ## 2.22.0 - 2026-12-23
 

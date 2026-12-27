@@ -118,9 +118,24 @@ class RTG_Link_Sync {
         $untracked_only = false;
         $last_seen_by   = array();
 
+        $linked_id       = RTG_Price_Sync::linked_product_id( $current );
+        $linked_retailer = '' !== $current ? RTG_Price_Sync::normalize_retailer( RTG_Price_Sync::resolve_link_retailer( $current ) ) : '';
+        $linked_known    = '' === $linked_id;
+
         foreach ( (array) $candidates as $candidate ) {
             $seen = strtotime( (string) ( $candidate['last_seen_at'] ?? '' ) );
             $name = trim( (string) ( $candidate['advertiser_name'] ?? '' ) );
+
+            $is_linked = '' !== $linked_id
+                && 0 === strcasecmp( $linked_id, (string) ( $candidate['external_id'] ?? '' ) )
+                && RTG_Price_Sync::normalize_retailer( $name ) === $linked_retailer;
+
+            if ( $is_linked ) {
+                $linked_known = true;
+            } elseif ( ! RTG_Price_Sync::same_rating( $tire, $candidate ) ) {
+                // The same model in another load range is another tire.
+                continue;
+            }
 
             if ( $seen && '' !== $name ) {
                 $key                  = RTG_Price_Sync::normalize_retailer( $name );
@@ -161,7 +176,10 @@ class RTG_Link_Sync {
             $retailer_seen = $last_seen_by[ $retailer_key ] ?? 0;
             $size          = RTG_Tire_Qualifier::normalize_size( $tire['size'] ?? '' );
 
-            $dropped = $retailer_seen > 0
+            // A link to a product the catalog never carried can't have been
+            // dropped from it: Tire Rack sells tires its CJ feed leaves out.
+            $dropped = $linked_known
+                && $retailer_seen > 0
                 && ( $now - $retailer_seen ) > ( self::FRESH_DAYS * DAY_IN_SECONDS )
                 && '' !== $size
                 && ! empty( $read_sizes[ $size ] );

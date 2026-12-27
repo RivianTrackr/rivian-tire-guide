@@ -4,6 +4,12 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.23.1] - 2026-12-27
+
+### Fixed
+- **A tire is priced from its own listing.** Catalog listings are matched on brand, model and size, so a tire sold in two load ranges collected both listings and the nightly price sync took the cheaper one. The LT Michelin Defender LTX M/S2 in 275/50R22 showed the XL tire's $334.99 while Tire Rack sells it for $428.99. `RTG_Price_Sync::linked_listings()` now uses the product the link names (`cjsku`). When the feed doesn't carry that product, or the retailer relisted it under a new ID, a listing counts only if its load index and speed rating fit the tire (`same_rating()`). Run against the live catalog, this corrects 28 prices.
+- **Stock and link syncs follow the same rule.** Stock is read from the linked product, and neither the in-stock alternative nor a new link can come from another load range. A link to a product the feed never carried is no longer treated as dropped by the retailer: Tire Rack sells most LT tires without putting them in its CJ feed, and an old closeout listing was enough to move such a link to SimpleTire. Tests added.
+
 ## [2.23.0] - 2026-12-27
 
 ### Added
