@@ -1753,15 +1753,16 @@ class RTG_Database {
      * The Wheels admin screen's rows: every wheel, under the vehicles it fits.
      *
      * Reads like the wheel guide (same vehicle groups, factory before
-     * aftermarket, sorted by rim) but keeps one row per wheel and drops
-     * nothing, since this is where the rows are edited: an aftermarket wheel
-     * whose size a factory wheel also lists still shows, and a wheel with no
+     * aftermarket, one row per stock size, sorted by rim) but drops nothing,
+     * since this is where the wheels are edited: an aftermarket wheel whose
+     * size a factory wheel also lists still shows, and a wheel with no
      * vehicle gets its own group at the end. Wheels that share a size keep
      * the order they came in, which is their sort order.
      *
      * @param array[] $wheels Wheel rows from get_all_wheels().
-     * @return array[] Groups of [ 'label' => string, 'factory' => rows, 'aftermarket' => rows ]. A row is the
-     *                 wheel plus 'only' => "R1T only" when it fits just part of its group, '' otherwise.
+     * @return array[] Groups of [ 'label' => string, 'factory' => rows, 'aftermarket' => rows ]. A row is
+     *                 [ 'size' => string, 'wheels' => wheel rows ], each wheel plus 'only' => "R1T only"
+     *                 when it fits just part of its group, '' otherwise.
      */
     public static function group_wheels_by_vehicle( $wheels ) {
         $groups     = array();
@@ -1786,15 +1787,21 @@ class RTG_Database {
         }
         ksort( $groups );
 
-        // The tie on position keeps the sort order: usort() only became stable in PHP 8.
-        $sort = function ( $rows ) {
-            $keys = array_keys( $rows );
-            usort( $keys, function ( $a, $b ) use ( $rows ) {
-                return self::compare_sizes( $rows[ $a ]['stock_size'] ?? '', $rows[ $b ]['stock_size'] ?? '' ) ?: $a - $b;
+        // One row per size, its wheels in the order they came in.
+        $by_size = function ( $rows ) {
+            $sizes = array();
+            foreach ( $rows as $wheel ) {
+                $size = trim( (string) ( $wheel['stock_size'] ?? '' ) );
+                $key  = strtolower( $size );
+                if ( ! isset( $sizes[ $key ] ) ) {
+                    $sizes[ $key ] = array( 'size' => $size, 'wheels' => array() );
+                }
+                $sizes[ $key ]['wheels'][] = $wheel;
+            }
+            usort( $sizes, function ( $a, $b ) {
+                return self::compare_sizes( $a['size'], $b['size'] );
             } );
-            return array_map( function ( $key ) use ( $rows ) {
-                return $rows[ $key ];
-            }, $keys );
+            return $sizes;
         };
 
         $out = array();
@@ -1808,12 +1815,12 @@ class RTG_Database {
                     unset( $wheel['fits'] );
                     $row[ $kind ][] = $wheel;
                 }
-                $row[ $kind ] = $sort( $row[ $kind ] );
+                $row[ $kind ] = $by_size( $row[ $kind ] );
             }
             $out[] = $row;
         }
         if ( $unassigned['factory'] || $unassigned['aftermarket'] ) {
-            $unassigned = array_map( $sort, $unassigned );
+            $unassigned = array_map( $by_size, $unassigned );
             $out[] = array( 'label' => 'No vehicle set' ) + $unassigned;
         }
 

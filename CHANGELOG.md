@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.4] - 2026-12-27
+
+### Changed
+- **The Wheels admin screen shows one row per tire size.** Wheels that share a stock size (20" All-Terrain, its Dark / Bright / Burnished Bronze version and 20" Dune, all 275/65R20) sit in one row instead of repeating the size. Each name still opens its own wheel. Edit and Delete leave the list, since a row can hold several wheels: the name is the edit link and Delete is on the wheel's page. `RTG_Database::group_wheels_by_vehicle()` now returns size rows, each with its wheels.
+
 ## [2.22.3] - 2026-12-27
 
 ### Changed

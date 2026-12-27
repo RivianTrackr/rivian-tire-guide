@@ -188,12 +188,18 @@ class Test_RTG_Fitment extends WP_UnitTestCase {
         $groups = RTG_Database::group_wheels_by_vehicle( $wheels );
 
         $this->assertSame( array( 'R1T and R1S', 'R2', 'No vehicle set' ), array_column( $groups, 'label' ) );
-        $this->assertSame( array( 3, 4, 2 ), array_column( $groups[1]['factory'], 'id' ), 'sorted by rim, a shared size keeps the sort order' );
-        $this->assertSame( array( 1 ), array_column( $groups[1]['aftermarket'], 'id' ) );
-        $this->assertSame( array( 6 ), array_column( $groups[0]['aftermarket'], 'id' ), 'an aftermarket wheel in a factory size still shows, so it can be edited' );
-        $this->assertSame( 'R1T only', $groups[0]['aftermarket'][0]['only'] );
-        $this->assertSame( '', $groups[0]['factory'][0]['only'] );
-        $this->assertSame( array( 7 ), array_column( $groups[2]['factory'], 'id' ) );
+        $ids = function ( $rows ) {
+            return array_map( function ( $row ) {
+                return array_column( $row['wheels'], 'id' );
+            }, $rows );
+        };
+        $this->assertSame( array( '255/60R20', '255/55R21' ), array_column( $groups[1]['factory'], 'size' ), 'one row per size, sorted by rim' );
+        $this->assertSame( array( array( 3, 4 ), array( 2 ) ), $ids( $groups[1]['factory'] ), 'wheels in one size keep the sort order' );
+        $this->assertSame( array( array( 1 ) ), $ids( $groups[1]['aftermarket'] ) );
+        $this->assertSame( array( array( 6 ) ), $ids( $groups[0]['aftermarket'] ), 'an aftermarket wheel in a factory size still shows, so it can be edited' );
+        $this->assertSame( 'R1T only', $groups[0]['aftermarket'][0]['wheels'][0]['only'] );
+        $this->assertSame( '', $groups[0]['factory'][0]['wheels'][0]['only'] );
+        $this->assertSame( array( array( 7 ) ), $ids( $groups[2]['factory'] ) );
         $this->assertSame( array(), RTG_Database::group_wheels_by_vehicle( array() ) );
     }
 
