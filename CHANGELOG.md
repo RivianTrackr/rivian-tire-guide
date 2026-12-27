@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.22.6] - 2026-12-27
+
+### Fixed
+- **Saving a tire or a wheel refreshes the pages that show it.** Cloudflare caches whole pages and its plugin only purges when a post is saved, but a tire is a table row, so a new store link stayed invisible until the cache was cleared by hand. `RTG_Page_Cache` queues the tire's page (old and new address), the guide and the compare page on every tire write in `RTG_Database`, plus every tire in a wheel's sizes on a wheel write, and asks the Cloudflare plugin for one purge at the end of the request. The nightly price and link syncs go through the same write, so changed prices show up too. The five-minute Roamer sync and the nightly stock check are left out on purpose, since purging the guide that often would leave it uncached. Does nothing without the Cloudflare plugin.
+
 ## [2.22.5] - 2026-12-27
 
 ### Changed

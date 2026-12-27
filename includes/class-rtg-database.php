@@ -71,6 +71,27 @@ class RTG_Database {
     // --- Tire slugs (individual tire pages) ---
 
     /**
+     * The slugs of these tires and of every tire in these sizes.
+     *
+     * @param string[] $tire_ids Tire identifiers.
+     * @param string[] $sizes    Tire sizes.
+     * @return string[]
+     */
+    public static function get_tire_slugs( $tire_ids, $sizes ) {
+        global $wpdb;
+        $table = self::tires_table();
+        $slugs = array();
+        foreach ( array( 'tire_id' => $tire_ids, 'size' => $sizes ) as $column => $values ) {
+            if ( $values ) {
+                $in = implode( ', ', array_fill( 0, count( $values ), '%s' ) );
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table and column are ours, $in is placeholders.
+                $slugs = array_merge( $slugs, $wpdb->get_col( $wpdb->prepare( "SELECT slug FROM {$table} WHERE {$column} IN ({$in})", ...$values ) ) );
+            }
+        }
+        return $slugs;
+    }
+
+    /**
      * Build a URL slug base from a tire's brand, model, and size.
      * Deterministic; uniqueness is enforced separately by sync_tire_slug().
      *
@@ -173,6 +194,7 @@ class RTG_Database {
             return '';
         }
 
+        RTG_Page_Cache::tire( $tire_id );
         $slug    = sanitize_title( $requested );
         $current = (string) ( $tire['slug'] ?? '' );
         if ( '' === $slug || $slug === $current ) {
@@ -632,6 +654,7 @@ class RTG_Database {
         if ( $result !== false ) {
             self::sync_tire_slug( $data['tire_id'] );
             self::flush_cache();
+            RTG_Page_Cache::tire( $data['tire_id'] );
             return $wpdb->insert_id;
         }
         return false;
@@ -651,6 +674,8 @@ class RTG_Database {
     public static function update_tire( $tire_id, $data, $flush = true ) {
         global $wpdb;
         $table = self::tires_table();
+
+        RTG_Page_Cache::tire( $tire_id );
 
         // Remove fields that shouldn't be updated directly.
         unset( $data['id'], $data['created_at'], $data['updated_at'] );
@@ -829,6 +854,7 @@ class RTG_Database {
     public static function mark_price_checked( $tire_id ) {
         global $wpdb;
         $table = self::tires_table();
+        RTG_Page_Cache::tire( $tire_id );
 
         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from tires_table().
         $result = $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET updated_at = CURRENT_TIMESTAMP WHERE tire_id = %s", $tire_id ) );
@@ -846,6 +872,8 @@ class RTG_Database {
         global $wpdb;
         $table = self::tires_table();
         $ratings = self::ratings_table();
+
+        RTG_Page_Cache::tire( $tire_id );
 
         // Remove associated ratings first.
         $wpdb->delete( $ratings, array( 'tire_id' => $tire_id ), array( '%s' ) );
@@ -871,6 +899,7 @@ class RTG_Database {
             return 0;
         }
 
+        array_map( array( 'RTG_Page_Cache', 'tire' ), $tire_ids );
         $placeholders = implode( ', ', array_fill( 0, count( $tire_ids ), '%s' ) );
 
         // Remove associated ratings first.
@@ -1914,8 +1943,10 @@ class RTG_Database {
         }
 
         $result = $wpdb->insert( $table, $data, $formats );
+        $new_id = $result !== false ? $wpdb->insert_id : false;
+        RTG_Page_Cache::wheel( $data );
 
-        return $result !== false ? $wpdb->insert_id : false;
+        return $new_id;
     }
 
     /**
@@ -1933,6 +1964,9 @@ class RTG_Database {
         if ( array_key_exists( 'source', $data ) ) {
             $data['source'] = self::normalize_wheel_source( $data['source'] );
         }
+        // The sizes it had and the sizes it gets.
+        RTG_Page_Cache::wheel( self::get_wheel( $id ) );
+        RTG_Page_Cache::wheel( $data );
 
         $formats = array();
         foreach ( $data as $key => $value ) {
@@ -1951,6 +1985,7 @@ class RTG_Database {
     public static function delete_wheel( $id ) {
         global $wpdb;
         $table = self::wheels_table();
+        RTG_Page_Cache::wheel( self::get_wheel( $id ) );
         return $wpdb->delete( $table, array( 'id' => $id ), array( '%d' ) );
     }
 
@@ -2761,6 +2796,7 @@ class RTG_Database {
     public static function update_tire_links( $tire_id, $link, $bundle_link, $review_link ) {
         global $wpdb;
         $table = self::tires_table();
+        RTG_Page_Cache::tire( $tire_id );
 
         $result = $wpdb->update(
             $table,
