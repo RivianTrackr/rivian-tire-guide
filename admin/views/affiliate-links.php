@@ -158,7 +158,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
             <div class="rtg-card-header is-split">
                 <div>
                     <h2>Link sync</h2>
-                    <p>The daily run fills missing links and upgrades plain retailer links to tracked ones. Its rules live in <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-tire-discovery#tab-settings' ) ); ?>">Tire Discovery settings</a>.</p>
+                    <p>The daily run moves a link to Tire Rack when it has the exact tire in stock, fills missing links and upgrades plain retailer links to tracked ones. Its rules live in <a href="<?php echo esc_url( admin_url( 'admin.php?page=rtg-tire-discovery#tab-settings' ) ); ?>">Tire Discovery settings</a>.</p>
                 </div>
                 <span class="rtg-muted rtg-small">Last run <?php echo esc_html( $link_sync_results['time'] ?? '' ); ?></span>
             </div>
@@ -166,6 +166,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
                 <div class="rtg-kv-grid">
                     <div><span class="rtg-kv-label">Set</span><div class="rtg-kv-value is-success"><?php echo intval( $link_sync_results['set'] ?? 0 ); ?></div></div>
                     <div><span class="rtg-kv-label">Upgraded</span><div class="rtg-kv-value is-success"><?php echo intval( $link_sync_results['upgraded'] ?? 0 ); ?></div></div>
+                    <div><span class="rtg-kv-label">Moved to Tire Rack</span><div class="rtg-kv-value is-success"><?php echo intval( $link_sync_results['moved'] ?? 0 ); ?></div></div>
                     <div><span class="rtg-kv-label">Moved off delisted</span><div class="rtg-kv-value is-success"><?php echo intval( $link_sync_results['replaced'] ?? 0 ); ?></div></div>
                     <div><span class="rtg-kv-label">Skipped with a reason</span><div class="rtg-kv-value is-muted"><?php echo intval( $link_sync_results['skipped'] ?? 0 ); ?></div></div>
                 </div>
@@ -173,7 +174,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
                 <?php
                 $link_sync_pending = array();
                 foreach ( (array) $link_sync_results['outcomes'] as $outcome_tire_id => $outcome ) {
-                    if ( ! in_array( $outcome['code'], array( 'link_set', 'link_upgraded', 'link_replaced' ), true ) ) {
+                    if ( ! in_array( $outcome['code'], array( 'link_set', 'link_upgraded', 'link_replaced', 'link_preferred' ), true ) ) {
                         $link_sync_pending[ $outcome_tire_id ] = $outcome;
                     }
                 }

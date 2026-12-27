@@ -12,7 +12,7 @@ to that day's entry and moves its heading to the new version. Releases with
 nothing an owner would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
-## 2.23.1 - 2026-12-27
+## 2.24.0 - 2026-12-27
 
 - **Speed rating on every tire card.** Some tires come in two versions that looked the same in the guide. Each card now shows the speed rating, so you can tell them apart.
 - **Notes on aftermarket sizes.** Under Aftermarket setups in "Not sure which tire fits your Rivian?", each size now says how it compares with the factory tires and what to check before you buy.
