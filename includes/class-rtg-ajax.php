@@ -1475,6 +1475,7 @@ class RTG_Ajax {
 
         // Roamer columns only — must not bump updated_at (that column tracks
         // human edits, and the stale-price report reads it).
+        RTG_Page_Cache::tire( $tire_id );
         $result = RTG_Database::update_roamer_data( $tire_id, $update );
         RTG_Database::flush_cache();
 
@@ -1526,6 +1527,7 @@ class RTG_Ajax {
             wp_send_json_error( 'Missing tire_id.' );
         }
 
+        RTG_Page_Cache::tire( $tire_id );
         $result = RTG_Database::update_roamer_data( $tire_id, array(
             'roamer_tire_id'            => '',
             'roamer_efficiency'         => 0,
