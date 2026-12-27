@@ -10,7 +10,7 @@
  * Run with:  node tests/test-fitment.mjs
  */
 import assert from 'node:assert/strict';
-import { parseLoadIndex, loadIndexPair, describeLoadRange, fitmentShortfalls, describeShortfalls, thirdPartyEntry, thirdPartyFits, rimInches, describeThirdPartyFits } from '../frontend/js/modules/fitment.js';
+import { parseLoadIndex, loadIndexPair, describeLoadRange, describeSpeedRating, fitmentShortfalls, describeShortfalls, thirdPartyEntry, thirdPartyFits, rimInches, describeThirdPartyFits } from '../frontend/js/modules/fitment.js';
 
 let failures = 0;
 function test(name, fn) {
@@ -165,6 +165,20 @@ test('a blank or unknown range says nothing', () => {
   assert.deepEqual(describeLoadRange(''), { code: '', note: '', isLT: false });
   assert.deepEqual(describeLoadRange(null), { code: '', note: '', isLT: false });
   assert.deepEqual(describeLoadRange('LT'), { code: '', note: '', isLT: false });
+});
+
+console.log('describeSpeedRating');
+test('a bare letter and a letter with its speed read the same', () => {
+  assert.deepEqual(describeSpeedRating('H'), { code: 'H', mph: 130 });
+  assert.deepEqual(describeSpeedRating('H (130)'), { code: 'H', mph: 130 });
+});
+test('every rating in the catalog has a speed', () => {
+  const speeds = { P: 93, Q: 100, R: 106, S: 112, T: 118, H: 130, V: 149, W: 168, Y: 186 };
+  Object.keys(speeds).forEach(code => assert.equal(describeSpeedRating(code).mph, speeds[code]));
+});
+test('case and whitespace are forgiven', () => assert.equal(describeSpeedRating(' t ').code, 'T'));
+test('a blank or unknown rating says nothing', () => {
+  ['', null, undefined, '118', 'n/a', 'None'].forEach(v => assert.deepEqual(describeSpeedRating(v), { code: '', mph: 0 }));
 });
 
 if (failures > 0) {

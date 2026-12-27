@@ -227,3 +227,22 @@ export function describeLoadRange(raw) {
   if (!entry) return { code: '', note: '', isLT: false };
   return { code, note: entry.note, isLT: entry.isLT };
 }
+
+/**
+ * A speed rating letter and the top speed it stands for.
+ *
+ * Stored values come as "H" or "H (130)" depending on who added the tire,
+ * so only the letter is read and the speed always comes from this table.
+ *
+ * @param {*} raw The stored speed_rating value.
+ * @return {{code: string, mph: number}} Empty code when unknown.
+ */
+export function describeSpeedRating(raw) {
+  const SPEEDS = {
+    L: 75, M: 81, N: 87, P: 93, Q: 100, R: 106, S: 112, T: 118,
+    U: 124, H: 130, V: 149, W: 168, Y: 186,
+  };
+  const match = String(raw === null || raw === undefined ? '' : raw).trim().toUpperCase().match(/^([A-Z])(?=$|[\s(])/);
+  const code = match ? match[1] : '';
+  return SPEEDS[code] ? { code, mph: SPEEDS[code] } : { code: '', mph: 0 };
+}

@@ -4,6 +4,11 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.23.0] - 2026-12-27
+
+### Added
+- **Speed rating on the tire cards.** Visitors couldn't tell apart two cards for the same model and size. Load range (2.11.0) separates most of those pairs, but the two Michelin Primacy A/S 255/60R20 listings share size, load index and load range. What separates them is the speed rating, V or Y, with a small difference in weight and warranty. Every card now has a Speed rating row after Load range, "V · 149 mph", with an info button. New `describeSpeedRating()` in `frontend/js/modules/fitment.js` reads the letter from either stored form ("H" or "H (130)") and takes the speed from its own table. Tests added.
+
 ## [2.22.6] - 2026-12-27
 
 ### Fixed

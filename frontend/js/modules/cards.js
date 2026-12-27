@@ -11,7 +11,7 @@ import { TOOLTIP_DATA, createInfoTooltip } from './tooltips.js';
 import { createRatingHTML } from './ratings.js';
 import { setupCompareCheckboxes } from './compare.js';
 import { openImageModal } from './image-modal.js';
-import { fitmentShortfalls, describeShortfalls, parseLoadIndex, loadIndexPair, describeLoadRange, thirdPartyFits, describeThirdPartyFits, thirdPartyEntry } from './fitment.js';
+import { fitmentShortfalls, describeShortfalls, parseLoadIndex, loadIndexPair, describeLoadRange, describeSpeedRating, thirdPartyFits, describeThirdPartyFits, thirdPartyEntry } from './fitment.js';
 import { formatSetPrice, formatWholePrice, priceFreshness, setLabel, setQuantity, stockNote } from './pricing.js';
 import { isLimitedSample } from './efficiency.js';
 import { createSaveTool } from './saved.js';
@@ -713,7 +713,7 @@ export function createSingleCard(row) {
   specsContainer.className = 'tire-card-specs';
 
   // Specs shown on the default card view — only the decision drivers.
-  // Category, Speed Rating, UTQG, tread depth, max load and max PSI are
+  // Category, UTQG, tread depth, max load and max PSI are
   // intentionally not on the card: they're secondary or cryptic when
   // scanning a grid, and the full spec sheet lives one click away on the
   // individual tire page (plus the compare page, admin form, and CSV
@@ -728,6 +728,8 @@ export function createSingleCard(row) {
   // The size is stored without its LT prefix (normalize_size() strips it),
   // so a light-truck range tags the size LT, and the load index shows both
   // figures of an LT pair as the sidewall does.
+  // Speed rating joined it (2.23.0) for the same reason: two builds can
+  // share a size, load index and load range and carry different letters.
   // Note: row values are strings, so "0" is truthy — compare the parsed
   // number instead, or missing data renders as "0 miles" / "0 lb".
   const warrantyNum = Number(validateNumeric(warranty, NUMERIC_BOUNDS.warranty, 0));
@@ -735,6 +737,7 @@ export function createSingleCard(row) {
   // 3PMS is not on the card: the tire page shows it as a chip.
   const loadPair = loadIndexPair(loadIndex);
   const range = describeLoadRange(loadRange);
+  const speedRating = describeSpeedRating(speed);
 
   // A value is a string, or a list of [text, muted] parts when one piece of
   // it should step back: the dual figure of an LT pair, the ply note.
@@ -747,6 +750,7 @@ export function createSingleCard(row) {
       ? (loadPair.dual > 0 ? [[String(loadPair.single), false], [` / ${loadPair.dual} dual`, true]] : String(loadPair.single))
       : 'Not listed', '', 'Load Index'],
     ['Load range', range.code ? [[range.code, false], [` \u00b7 ${range.note}`, true]] : 'Not listed', '', 'Load Range'],
+    ['Speed rating', speedRating.code ? [[speedRating.code, false], [` \u00b7 ${speedRating.mph} mph`, true]] : 'Not listed', '', 'Speed Rating'],
     ['Mileage warranty', warrantyNum > 0 ? `${warrantyNum.toLocaleString()} miles` : 'Not listed'],
     ['Weight', weightNum > 0 ? `${weightNum} lb` : 'Not listed']
   ];
