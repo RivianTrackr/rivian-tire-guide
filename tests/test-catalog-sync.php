@@ -14,6 +14,8 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
     public function setUp(): void {
         parent::setUp();
         RTG_Activator::activate();
+        // The rows are rolled back between tests; what the class remembers isn't.
+        RTG_Candidates::forget_matched_by_tire();
     }
 
     /**
@@ -573,7 +575,7 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
      */
     public function test_bulk_dismiss_moves_only_the_filtered_brand() {
         $this->seed_candidate();
-        $this->seed_candidate();
+        $this->seed_candidate( array( 'model' => 'KF888' ) );
         $keep = $this->seed_candidate( array( 'brand' => 'Michelin', 'model' => 'Defender' ) );
 
         $changed = RTG_Candidates::bulk_set_status(
@@ -628,7 +630,7 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
      */
     public function test_bulk_dismiss_and_restore_respect_stock() {
         $sold_out = $this->seed_candidate( array( 'availability' => 'out of stock' ) );
-        $in_stock = $this->seed_candidate();
+        $in_stock = $this->seed_candidate( array( 'model' => 'KF888' ) );
         $this->assertSame( RTG_Candidates::STATUS_SOLD_OUT, $sold_out['status'] );
 
         $dismissed = RTG_Candidates::bulk_set_status(
@@ -655,13 +657,93 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
      */
     public function test_brand_counts_reflect_the_queue() {
         $this->seed_candidate();
-        $this->seed_candidate();
+        $this->seed_candidate( array( 'model' => 'KF888' ) );
         $this->seed_candidate( array( 'brand' => 'Michelin', 'model' => 'Defender' ) );
 
         $counts = RTG_Candidates::get_brand_counts( RTG_Candidates::STATUS_NEW );
 
         $this->assertSame( 2, $counts['Winrun'] );
         $this->assertSame( 1, $counts['Michelin'] );
+    }
+
+    // --- One row per tire ---
+
+    /** The same tire at both retailers; SimpleTire leaves the load range out. */
+    private function seed_both_retailers( $overrides = array() ) {
+        $tire = array( 'brand' => 'Hankook', 'size' => '275/65R18', 'load_index' => '123', 'speed_rating' => 'S' );
+
+        return array(
+            'simpletire' => $this->seed_candidate( array_merge( $tire, array(
+                'advertiser_id'   => '2',
+                'advertiser_name' => 'SimpleTire',
+                'model'           => 'Dynapro AT2 Xtreme (RF12)',
+                'price'           => 299.99,
+                'warnings'        => array( array( 'code' => 'load_range_unknown', 'label' => 'confirm it' ) ),
+            ), $overrides ) ),
+            'tire_rack'  => $this->seed_candidate( array_merge( $tire, array(
+                'model'      => 'Dynapro AT2 Xtreme',
+                'load_range' => 'E',
+                'price'      => 303.99,
+            ), $overrides ) ),
+        );
+    }
+
+    public function test_a_tire_at_two_retailers_is_one_entry_everywhere() {
+        $rows = $this->seed_both_retailers();
+
+        $queue = RTG_Candidates::query( array( 'status' => RTG_Candidates::STATUS_NEW ) );
+        $this->assertCount( 1, $queue );
+        $this->assertEquals( $rows['tire_rack']['id'], $queue[0]['id'], 'Tire Rack leads' );
+        $this->assertCount( 2, $queue[0]['listings'] );
+        $this->assertSame( 'E', $queue[0]['load_range'] );
+
+        $this->assertSame( 1, RTG_Candidates::get_counts()[ RTG_Candidates::STATUS_NEW ] );
+        $this->assertSame( 1, RTG_Candidates::count_matching( array( 'status' => RTG_Candidates::STATUS_NEW ) ) );
+        $this->assertSame( 1, RTG_Candidates::get_brand_counts( RTG_Candidates::STATUS_NEW )['Hankook'] );
+
+        $tire = RTG_Candidates::get_tire( $rows['simpletire']['id'] );
+        $this->assertSame( 'E', $tire['load_range'] );
+        $this->assertSame( array(), $tire['warnings'] );
+    }
+
+    public function test_bulk_dismiss_covers_every_listing_and_counts_the_tire_once() {
+        $rows = $this->seed_both_retailers();
+
+        $this->assertSame( 1, RTG_Candidates::bulk_set_status(
+            array( 'status' => RTG_Candidates::STATUS_NEW ),
+            RTG_Candidates::STATUS_DISMISSED
+        ) );
+
+        foreach ( $rows as $row ) {
+            $this->assertSame( RTG_Candidates::STATUS_DISMISSED, RTG_Candidates::get( $row['id'] )['status'] );
+        }
+    }
+
+    public function test_a_tire_is_sold_out_only_when_no_retailer_has_it() {
+        $rows = $this->seed_both_retailers( array( 'availability' => 'out of stock' ) );
+        $this->assertSame( 1, RTG_Candidates::get_counts()[ RTG_Candidates::STATUS_SOLD_OUT ] );
+
+        RTG_Candidates::set_status( $rows['simpletire']['id'], RTG_Candidates::STATUS_NEW );
+
+        $counts = RTG_Candidates::get_counts();
+        $this->assertSame( 1, $counts[ RTG_Candidates::STATUS_NEW ] );
+        $this->assertSame( 0, $counts[ RTG_Candidates::STATUS_SOLD_OUT ] );
+    }
+
+    public function test_only_a_tire_not_already_waiting_is_news() {
+        $rows  = $this->seed_both_retailers();
+        $first = array( 'id' => $rows['simpletire']['id'] );
+        $later = array( 'id' => $rows['tire_rack']['id'] );
+
+        $this->assertCount( 1, RTG_Candidates::only_new_tires( array( $first, $later ) ) );
+        $this->assertSame( array(), RTG_Candidates::only_new_tires( array( $later ) ) );
+    }
+
+    public function test_listings_of_a_dismissed_tire_are_separate_from_the_queue() {
+        $rows = $this->seed_both_retailers();
+        RTG_Candidates::set_status( $rows['simpletire']['id'], RTG_Candidates::STATUS_DISMISSED );
+
+        $this->assertSame( array( intval( $rows['tire_rack']['id'] ) ), RTG_Candidates::get_listing_ids( $rows['tire_rack']['id'] ) );
     }
 
     // --- An alias carrying the brand, and load ratings that disagree ---
@@ -1132,7 +1214,7 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
      */
     public function test_count_matching_mirrors_query_filters() {
         RTG_Candidates::upsert( $this->candidate( array( 'external_id' => 'CNT-1', 'qualifies' => true ) ) );
-        RTG_Candidates::upsert( $this->candidate( array( 'external_id' => 'CNT-2', 'qualifies' => true ) ) );
+        RTG_Candidates::upsert( $this->candidate( array( 'external_id' => 'CNT-2', 'qualifies' => true, 'model' => 'Another Tire' ) ) );
         RTG_Candidates::upsert( $this->candidate( array( 'external_id' => 'CNT-3', 'qualifies' => true, 'size' => '275/50R22' ) ) );
 
         $all = RTG_Candidates::count_matching( array( 'status' => RTG_Candidates::STATUS_NEW ) );

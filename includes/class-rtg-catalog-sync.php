@@ -259,7 +259,6 @@ class RTG_Catalog_Sync {
                 }
 
                 if ( $result['newly_surfaced'] ) {
-                    $stats['newly_surfaced']++;
                     $source_stats['newly_surfaced']++;
 
                     $surfaced[] = array(
@@ -301,6 +300,11 @@ class RTG_Catalog_Sync {
         if ( RTG_Tire_Qualifier::BRAND_POLICY_HIDE === ( $context['brand_policy'] ?? '' ) && ! empty( $context['brands'] ) ) {
             $stats['pruned']['uncovered_brand'] = RTG_Candidates::purge_uncovered_brands( $context['brands'] );
         }
+
+        // Sources report listings; people review tires. Settled last, once
+        // matching and pruning have had their say on every row.
+        $surfaced                = RTG_Candidates::only_new_tires( $surfaced );
+        $stats['newly_surfaced'] = count( $surfaced );
 
         if ( ! empty( $stats['errors'] ) && 0 === $stats['fetched'] ) {
             $stats['status']  = 'error';

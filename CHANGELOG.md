@@ -4,6 +4,17 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.25.0] - 2026-12-27
+
+Nothing visible to owners: this is an admin change.
+
+### Changed
+- **Tire Discovery shows one row per tire.** The queue listed every retailer's listing, so a tire sold by both Tire Rack and SimpleTire was two rows to read and two decisions to make: 350 rows waiting for review were 227 tires. A row is now a tire. It reads like the listing to act on (in stock first, then Tire Rack, then the lowest price), with the other listings and their prices under Retailer. The tab counts, menu badge, dashboard, brand and vehicle counts, "showing N of M" and the new-tires email count tires too. The email also no longer announces a tire that is already waiting when a second retailer picks it up.
+- **A decision covers every listing of the tire.** Dismiss, Restore, the bulk button and Add to guide apply to all of them.
+- **A load range one retailer leaves out is filled in from the other.** SimpleTire never states it, so its rows always asked to confirm it. When Tire Rack lists the same tire, the row and the Add tire form use that value.
+
+New `RTG_Candidate_Groups` decides which listings are one tire. Brand, size and load index must match, and speed rating and load range must agree when both retailers give them. Names match after dropping punctuation and the maker's pattern codes ("Dynapro AT2 Xtreme (RF12)", "Road Venture RT51"), but a different generation or a "Plus" stays a separate tire. A tire is sold out only when no retailer has it. Storage is unchanged: `rtg_tire_candidates` still holds one row per listing. New `tests/contract/candidate-groups.php`; tests added and updated in `tests/test-catalog-sync.php`.
+
 ## [2.24.0] - 2026-12-27
 
 ### Added

@@ -253,125 +253,70 @@ class RTG_Candidates {
     }
 
     /**
-     * List candidates for the admin queue.
+     * List the admin queue, one entry per tire.
+     *
+     * A tire two retailers sell is one entry. It reads like the listing to
+     * act on (the preferred retailer's when it has stock), with every listing
+     * under 'listings'.
      *
      * @param array $args {
-     *     @type string $status  Status to filter on, or 'all'. Default 'new'.
+     *     @type string $status  Status to filter on. Default 'new'.
      *     @type string $size    Canonical size to filter on. Default '' (any).
      *     @type string $source  Source slug to filter on. Default '' (any).
+     *     @type string $brand   Brand to filter on. Default '' (any).
      *     @type string $vehicle Vehicle the tire must be legal on (e.g. 'R1'). Default '' (any).
-     *     @type int    $limit   Maximum rows. Default 200.
-     *     @type int    $offset  Rows to skip. Default 0.
+     *     @type int    $limit   Maximum tires. Default 200.
+     *     @type int    $offset  Tires to skip. Default 0.
      * }
-     * @return array[] Candidate rows, newest first.
+     * @return array[] Tires, newest first.
      */
     public static function query( $args = array() ) {
-        global $wpdb;
-        $table = self::table();
-
         $args = wp_parse_args( $args, array(
-            'status'  => self::STATUS_NEW,
-            'size'    => '',
-            'source'  => '',
-            'brand'   => '',
-            'vehicle' => '',
-            'limit'   => 200,
-            'offset'  => 0,
+            'limit'  => 200,
+            'offset' => 0,
         ) );
 
-        $where  = array( '1=1' );
-        $params = array();
+        $groups = array_slice(
+            self::matching_groups( $args ),
+            max( 0, intval( $args['offset'] ) ),
+            max( 1, min( 500, intval( $args['limit'] ) ) )
+        );
 
-        if ( '' !== $args['status'] && 'all' !== $args['status'] ) {
-            $where[]  = 'status = %s';
-            $params[] = $args['status'];
-        }
-        if ( '' !== $args['size'] ) {
-            $where[]  = 'size = %s';
-            $params[] = $args['size'];
-        }
-        if ( '' !== $args['source'] ) {
-            $where[]  = 'source = %s';
-            $params[] = $args['source'];
-        }
-        if ( '' !== ( $args['brand'] ?? '' ) ) {
-            $where[]  = 'brand = %s';
-            $params[] = $args['brand'];
-        }
-        if ( '' !== $args['vehicle'] ) {
-            $where[]  = 'FIND_IN_SET( %s, fits_vehicles )';
-            $params[] = $args['vehicle'];
+        $full = self::get_many( self::listing_ids( $groups ) );
+
+        $tires = array();
+        foreach ( $groups as $group ) {
+            $listings = array();
+            foreach ( $group as $row ) {
+                if ( isset( $full[ $row['id'] ] ) ) {
+                    $listings[] = $full[ $row['id'] ];
+                }
+            }
+            if ( ! empty( $listings ) ) {
+                $tires[] = self::as_tire( $listings );
+            }
         }
 
-        $params[] = max( 1, min( 500, intval( $args['limit'] ) ) );
-        $params[] = max( 0, intval( $args['offset'] ) );
-
-        $sql = 'SELECT * FROM ' . $table
-            . ' WHERE ' . implode( ' AND ', $where )
-            . ' ORDER BY first_seen_at DESC, id DESC LIMIT %d OFFSET %d';
-
-        $rows = $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
-
-        return array_map( array( __CLASS__, 'hydrate' ), $rows ?: array() );
+        return $tires;
     }
 
     /**
-     * How many rows match a query() filter set, ignoring its limit — so a
+     * How many tires match a query() filter set, ignoring its limit — so a
      * capped listing can say "showing N of M" instead of silently truncating.
      *
      * @param array $args Same filter keys as query(); limit/offset ignored.
-     * @return int Matching row count.
+     * @return int Matching tire count.
      */
     public static function count_matching( $args = array() ) {
-        global $wpdb;
-        $table = self::table();
-
-        $args = wp_parse_args( $args, array(
-            'status'  => self::STATUS_NEW,
-            'size'    => '',
-            'source'  => '',
-            'brand'   => '',
-            'vehicle' => '',
-        ) );
-
-        $where  = array( '1=1' );
-        $params = array();
-
-        if ( '' !== $args['status'] && 'all' !== $args['status'] ) {
-            $where[]  = 'status = %s';
-            $params[] = $args['status'];
-        }
-        if ( '' !== $args['size'] ) {
-            $where[]  = 'size = %s';
-            $params[] = $args['size'];
-        }
-        if ( '' !== $args['source'] ) {
-            $where[]  = 'source = %s';
-            $params[] = $args['source'];
-        }
-        if ( '' !== ( $args['brand'] ?? '' ) ) {
-            $where[]  = 'brand = %s';
-            $params[] = $args['brand'];
-        }
-        if ( '' !== $args['vehicle'] ) {
-            $where[]  = 'FIND_IN_SET( %s, fits_vehicles )';
-            $params[] = $args['vehicle'];
-        }
-
-        $sql = 'SELECT COUNT(*) FROM ' . $table . ' WHERE ' . implode( ' AND ', $where );
-
-        return intval( $wpdb->get_var( $params ? $wpdb->prepare( $sql, $params ) : $sql ) );
+        return count( self::matching_groups( $args ) );
     }
 
     /**
-     * Count candidates grouped by status.
+     * Count tires grouped by status.
      *
      * @return array Status slug => count, with every known status present.
      */
     public static function get_counts() {
-        global $wpdb;
-        $table = self::table();
-
         // Read on every admin screen for the menu badge, so it is cached and
         // forgotten by every candidate write (see forget_matched_by_tire).
         $cached = get_transient( self::COUNTS_CACHE );
@@ -379,20 +324,7 @@ class RTG_Candidates {
             return $cached;
         }
 
-        $counts = array(
-            self::STATUS_NEW       => 0,
-            self::STATUS_SOLD_OUT  => 0,
-            self::STATUS_REJECTED  => 0,
-            self::STATUS_EXISTING  => 0,
-            self::STATUS_DISMISSED => 0,
-            self::STATUS_IMPORTED  => 0,
-        );
-
-        $rows = $wpdb->get_results( "SELECT status, COUNT(*) AS total FROM {$table} GROUP BY status", ARRAY_A );
-
-        foreach ( $rows ?: array() as $row ) {
-            $counts[ $row['status'] ] = intval( $row['total'] );
-        }
+        $counts = array_map( 'count', self::groups_by_status() );
 
         set_transient( self::COUNTS_CACHE, $counts, 5 * MINUTE_IN_SECONDS );
 
@@ -400,7 +332,7 @@ class RTG_Candidates {
     }
 
     /**
-     * Count candidates awaiting review, grouped by the vehicle they fit.
+     * Count tires awaiting review, grouped by the vehicle they fit.
      *
      * A tire legal on both platforms counts once for each, so the totals
      * deliberately overlap rather than partitioning the queue.
@@ -409,16 +341,9 @@ class RTG_Candidates {
      * @return array Vehicle => count, for vehicles with at least one match.
      */
     public static function get_vehicle_counts( $status = self::STATUS_NEW ) {
-        global $wpdb;
-        $table = self::table();
-
-        $rows = $wpdb->get_col(
-            $wpdb->prepare( "SELECT fits_vehicles FROM {$table} WHERE status = %s", $status )
-        );
-
         $counts = array();
-        foreach ( $rows ?: array() as $value ) {
-            foreach ( array_filter( array_map( 'trim', explode( ',', (string) $value ) ), 'strlen' ) as $vehicle ) {
+        foreach ( self::matching_groups( array( 'status' => $status ) ) as $group ) {
+            foreach ( self::group_vehicles( $group ) as $vehicle ) {
                 $counts[ $vehicle ] = ( $counts[ $vehicle ] ?? 0 ) + 1;
             }
         }
@@ -426,6 +351,198 @@ class RTG_Candidates {
         ksort( $counts );
 
         return $counts;
+    }
+
+    /** Request-level memo for groups_by_status(); null = not computed. */
+    private static $groups_memo = null;
+
+    /**
+     * Every candidate, as tires, filed under the status the tire has.
+     *
+     * New and sold out are decided together: a tire is sold out only when no
+     * retailer has it, so one in-stock listing puts it in the queue with its
+     * sold-out listing beside it. Every other status groups on its own.
+     *
+     * Only the columns grouping reads are selected; the rows also hold a copy
+     * of the source product, which would cost megabytes here.
+     *
+     * @return array Status => list of groups of rows, newest first.
+     */
+    private static function groups_by_status() {
+        if ( null !== self::$groups_memo ) {
+            return self::$groups_memo;
+        }
+
+        global $wpdb;
+        $table = self::table();
+
+        $rows = $wpdb->get_results(
+            "SELECT id, status, source, advertiser_name, brand, model, size, load_index, load_range,
+                    speed_rating, price, availability, fits_vehicles, matched_tire_id
+             FROM {$table} ORDER BY first_seen_at DESC, id DESC",
+            ARRAY_A
+        );
+
+        $by_status = array_fill_keys( array(
+            self::STATUS_NEW,
+            self::STATUS_SOLD_OUT,
+            self::STATUS_REJECTED,
+            self::STATUS_EXISTING,
+            self::STATUS_DISMISSED,
+            self::STATUS_IMPORTED,
+        ), array() );
+
+        $filed = array();
+        foreach ( $rows ?: array() as $row ) {
+            $pile = self::STATUS_SOLD_OUT === $row['status'] ? self::STATUS_NEW : $row['status'];
+
+            // Listings of two guide tires are two entries however alike they read.
+            $filed[ $pile ][ (string) $row['matched_tire_id'] ][] = $row;
+        }
+
+        foreach ( $filed as $pile => $by_match ) {
+            $groups = array();
+            foreach ( $by_match as $listings ) {
+                $groups = array_merge( $groups, RTG_Candidate_Groups::group( $listings ) );
+            }
+
+            foreach ( $groups as $group ) {
+                $statuses               = array_column( $group, 'status' );
+                $status                 = in_array( $pile, $statuses, true ) ? $pile : $statuses[0];
+                $by_status[ $status ][] = $group;
+            }
+        }
+
+        self::$groups_memo = $by_status;
+
+        return $by_status;
+    }
+
+    /**
+     * The tires a filter set matches.
+     *
+     * @param array $args Filter keys as query() takes them.
+     * @return array[] Groups of rows, newest first.
+     */
+    private static function matching_groups( $args ) {
+        $args = wp_parse_args( $args, array(
+            'status'  => self::STATUS_NEW,
+            'size'    => '',
+            'source'  => '',
+            'brand'   => '',
+            'vehicle' => '',
+        ) );
+
+        $brand  = RTG_Tire_Qualifier::normalize_brand( $args['brand'] );
+        $groups = self::groups_by_status()[ $args['status'] ] ?? array();
+
+        return array_values( array_filter( $groups, function ( $group ) use ( $args, $brand ) {
+            return ( '' === $args['size'] || $args['size'] === $group[0]['size'] )
+                && ( '' === $brand || RTG_Tire_Qualifier::normalize_brand( $group[0]['brand'] ) === $brand )
+                && ( '' === $args['source'] || in_array( $args['source'], array_column( $group, 'source' ), true ) )
+                && ( '' === $args['vehicle'] || in_array( $args['vehicle'], self::group_vehicles( $group ), true ) );
+        } ) );
+    }
+
+    /**
+     * @param array[] $group Rows for one tire.
+     * @return string[] Vehicles any of its listings fits.
+     */
+    private static function group_vehicles( $group ) {
+        $vehicles = array();
+        foreach ( $group as $row ) {
+            $vehicles = array_merge( $vehicles, array_map( 'trim', explode( ',', (string) $row['fits_vehicles'] ) ) );
+        }
+
+        return array_values( array_unique( array_filter( $vehicles, 'strlen' ) ) );
+    }
+
+    /**
+     * @param array[] $groups Groups of rows.
+     * @return int[] Every row ID in them.
+     */
+    private static function listing_ids( $groups ) {
+        $ids = array();
+        foreach ( $groups as $group ) {
+            foreach ( $group as $row ) {
+                $ids[] = intval( $row['id'] );
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Every listing of the tire one listing belongs to, itself included.
+     *
+     * What a decision on a tire applies to. Only listings filed with it
+     * count: dismissing a tire in the queue leaves an "already in guide"
+     * listing alone.
+     *
+     * @param int $id Row ID.
+     * @return int[] Row IDs.
+     */
+    public static function get_listing_ids( $id ) {
+        $id = intval( $id );
+
+        foreach ( self::groups_by_status() as $groups ) {
+            foreach ( $groups as $group ) {
+                $ids = self::listing_ids( array( $group ) );
+                if ( in_array( $id, $ids, true ) ) {
+                    return $ids;
+                }
+            }
+        }
+
+        return array( $id );
+    }
+
+    /**
+     * The tire one listing belongs to, as query() returns it.
+     *
+     * @param int $id Row ID.
+     * @return array|null Tire, or null when the listing is gone.
+     */
+    public static function get_tire( $id ) {
+        $listings = array();
+        $ids      = self::get_listing_ids( $id );
+        $full     = self::get_many( $ids );
+        foreach ( $ids as $listing_id ) {
+            if ( isset( $full[ $listing_id ] ) ) {
+                $listings[] = $full[ $listing_id ];
+            }
+        }
+
+        return empty( $listings ) ? null : self::as_tire( $listings );
+    }
+
+    /**
+     * Of the listings a sweep just surfaced, the ones that are news.
+     *
+     * One per tire, and none for a tire already waiting for review: a second
+     * retailer picking it up gives nobody anything new to decide.
+     *
+     * @param array[] $surfaced Listings, each with an 'id'.
+     * @return array[] One listing per new tire, in the order given.
+     */
+    public static function only_new_tires( $surfaced ) {
+        $by_id = array_column( (array) $surfaced, null, 'id' );
+        $keep  = array();
+
+        foreach ( self::matching_groups( array( 'status' => self::STATUS_NEW ) ) as $group ) {
+            $waiting = array();
+            foreach ( $group as $row ) {
+                if ( self::STATUS_NEW === $row['status'] ) {
+                    $waiting[] = intval( $row['id'] );
+                }
+            }
+
+            if ( ! empty( $waiting ) && array() === array_diff( $waiting, array_keys( $by_id ) ) ) {
+                $keep[ $waiting[0] ] = true;
+            }
+        }
+
+        return array_values( array_intersect_key( $by_id, $keep ) );
     }
 
     /**
@@ -577,6 +694,7 @@ class RTG_Candidates {
      */
     public static function forget_matched_by_tire() {
         self::$matched_by_tire_memo = null;
+        self::$groups_memo          = null;
         delete_transient( self::COUNTS_CACHE );
     }
 
@@ -887,7 +1005,7 @@ class RTG_Candidates {
     }
 
     /**
-     * Count candidates in one status, grouped by brand.
+     * Count tires in one status, grouped by brand.
      *
      * The review queue's practical problem is volume, and volume clusters by
      * brand — a page of Winruns is one decision, not sixty. Counts make that
@@ -897,27 +1015,27 @@ class RTG_Candidates {
      * @return array Brand => count, largest first.
      */
     public static function get_brand_counts( $status = self::STATUS_NEW ) {
-        global $wpdb;
-        $table = self::table();
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT brand, COUNT(*) AS total FROM {$table} WHERE status = %s GROUP BY brand ORDER BY total DESC",
-                $status
-            ),
-            ARRAY_A
-        );
-
         $counts = array();
-        foreach ( $rows ?: array() as $row ) {
-            $counts[ (string) $row['brand'] ] = intval( $row['total'] );
+        $names  = array();
+        foreach ( self::matching_groups( array( 'status' => $status ) ) as $group ) {
+            // "Bfgoodrich" and "BFGoodrich" are one brand; the first spelling names it.
+            $key            = RTG_Tire_Qualifier::normalize_brand( $group[0]['brand'] );
+            $names[ $key ]  = $names[ $key ] ?? (string) $group[0]['brand'];
+            $counts[ $key ] = ( $counts[ $key ] ?? 0 ) + 1;
         }
 
-        return $counts;
+        arsort( $counts );
+
+        $by_name = array();
+        foreach ( $counts as $key => $total ) {
+            $by_name[ $names[ $key ] ] = $total;
+        }
+
+        return $by_name;
     }
 
     /**
-     * Apply one decision to every row a filter matches.
+     * Apply one decision to every tire a filter matches, all listings included.
      *
      * Acts on the database query, not the visible page — "dismiss all
      * Winrun" means all of them, not the 200 the screen happened to show.
@@ -929,10 +1047,9 @@ class RTG_Candidates {
      *
      * @param array  $filter { status, brand, size, vehicle } — status required.
      * @param string $to     STATUS_DISMISSED or STATUS_NEW.
-     * @return int Rows changed.
+     * @return int Tires changed.
      */
     public static function bulk_set_status( $filter, $to ) {
-        self::forget_matched_by_tire();
         global $wpdb;
         $table = self::table();
 
@@ -961,30 +1078,22 @@ class RTG_Candidates {
             $set_params = array( $to );
         }
 
-        $where  = array( 'status = %s' );
-        $params = array( $from );
+        $groups = self::matching_groups( $filter );
+        $ids    = self::listing_ids( $groups );
+        self::forget_matched_by_tire();
 
-        if ( '' !== ( $filter['brand'] ?? '' ) ) {
-            $where[]  = 'brand = %s';
-            $params[] = $filter['brand'];
+        foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+            $marks   = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+            $changed = $wpdb->query( $wpdb->prepare(
+                "UPDATE {$table} SET {$set}, reviewed_at = %s WHERE id IN ( {$marks} )",
+                array_merge( $set_params, array( current_time( 'mysql' ) ), $chunk )
+            ) );
+            if ( false === $changed ) {
+                return 0;
+            }
         }
-        if ( '' !== ( $filter['size'] ?? '' ) ) {
-            $where[]  = 'size = %s';
-            $params[] = $filter['size'];
-        }
-        if ( '' !== ( $filter['vehicle'] ?? '' ) ) {
-            $where[]  = 'FIND_IN_SET( %s, fits_vehicles )';
-            $params[] = $filter['vehicle'];
-        }
 
-        $params = array_merge( $set_params, array( current_time( 'mysql' ) ), $params );
-
-        $changed = $wpdb->query( $wpdb->prepare(
-            "UPDATE {$table} SET {$set}, reviewed_at = %s WHERE " . implode( ' AND ', $where ),
-            $params
-        ) );
-
-        return false === $changed ? 0 : intval( $changed );
+        return count( $groups );
     }
 
     /**
@@ -1035,6 +1144,58 @@ class RTG_Candidates {
         );
 
         return false !== $updated;
+    }
+
+    /**
+     * Full rows by ID, in one query.
+     *
+     * @param int[] $ids Row IDs.
+     * @return array Row ID => hydrated row.
+     */
+    private static function get_many( $ids ) {
+        if ( empty( $ids ) ) {
+            return array();
+        }
+
+        global $wpdb;
+        $marks = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+        $rows  = $wpdb->get_results(
+            $wpdb->prepare( 'SELECT * FROM ' . self::table() . " WHERE id IN ( {$marks} )", $ids ),
+            ARRAY_A
+        );
+
+        $by_id = array();
+        foreach ( $rows ?: array() as $row ) {
+            $by_id[ $row['id'] ] = self::hydrate( $row );
+        }
+
+        return $by_id;
+    }
+
+    /**
+     * One tire from its listings: the first listing, with what the others add.
+     *
+     * A retailer that omits the load range raises a "confirm it" warning.
+     * When another retailer states it, there is nothing left to confirm.
+     *
+     * @param array[] $listings Hydrated rows, the one to act on first.
+     * @return array The tire, with 'listings'.
+     */
+    private static function as_tire( $listings ) {
+        $tire                  = $listings[0];
+        $tire['listings']      = $listings;
+        $tire['load_range']    = RTG_Candidate_Groups::value( $listings, 'load_range' );
+        $tire['speed_rating']  = RTG_Candidate_Groups::value( $listings, 'speed_rating' );
+        $tire['first_seen_at'] = min( array_column( $listings, 'first_seen_at' ) );
+        $tire['fits_vehicles'] = array_values( array_unique( array_merge( ...array_column( $listings, 'fits_vehicles' ) ) ) );
+
+        if ( '' !== $tire['load_range'] ) {
+            $tire['warnings'] = array_values( array_filter( $tire['warnings'], function ( $warning ) {
+                return 'load_range_unknown' !== ( $warning['code'] ?? '' );
+            } ) );
+        }
+
+        return $tire;
     }
 
     /**
