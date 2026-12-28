@@ -122,14 +122,13 @@ class RTG_Link_Checker {
 
         // A rotating run only re-judged its own slice: keep the previous
         // verdicts for links outside it (as long as those tires still carry
-        // a link), replace verdicts inside it.
-        $batch_ids    = wp_list_pluck( $batch, 'tire_id' );
-        $linkable_ids = wp_list_pluck( $linkable, 'tire_id' );
-        $previous     = get_option( self::RESULTS_OPTION, array() );
-        $kept         = array();
+        // the same link), replace verdicts inside it.
+        $batch_ids = wp_list_pluck( $batch, 'tire_id' );
+        $previous  = get_option( self::RESULTS_OPTION, array() );
+        $kept      = array();
         if ( ! empty( $previous['broken'] ) && is_array( $previous['broken'] ) ) {
-            foreach ( $previous['broken'] as $entry ) {
-                if ( ! in_array( $entry['tire_id'], $batch_ids, true ) && in_array( $entry['tire_id'], $linkable_ids, true ) ) {
+            foreach ( self::still_current( $previous['broken'], $linkable ) as $entry ) {
+                if ( ! in_array( $entry['tire_id'], $batch_ids, true ) ) {
                     $kept[] = $entry;
                 }
             }
@@ -241,11 +240,11 @@ class RTG_Link_Checker {
      * @return array {status, reason, http_code}
      */
     public static function check_single_link( $url ) {
-        // Amazon short links (amzn.to) are excluded from broken link
-        // detection — they frequently time out or return misleading
+        // Amazon short links (amzn.to, link.amazon) are excluded from broken
+        // link detection — they frequently time out or return misleading
         // status codes, producing false positives.
         $parsed_host = wp_parse_url( $url, PHP_URL_HOST );
-        if ( $parsed_host && 'amzn.to' === strtolower( $parsed_host ) ) {
+        if ( $parsed_host && in_array( strtolower( $parsed_host ), array( 'amzn.to', 'link.amazon' ), true ) ) {
             return array(
                 'status'    => 'ok',
                 'reason'    => '',
@@ -271,6 +270,16 @@ class RTG_Link_Checker {
         }
 
         $http_code = wp_remote_retrieve_response_code( $response );
+
+        // The store is turning the checker away for now. That says nothing
+        // about whether the page works for a visitor.
+        if ( 429 === (int) $http_code || 503 === (int) $http_code ) {
+            return array(
+                'status'    => 'ok',
+                'reason'    => '',
+                'http_code' => $http_code,
+            );
+        }
 
         // Server errors or not-found.
         if ( $http_code >= 400 ) {
@@ -388,14 +397,30 @@ class RTG_Link_Checker {
      */
     public static function get_broken_tire_ids() {
         $results = self::get_results();
-        if ( empty( $results['broken'] ) ) {
+        if ( empty( $results['broken'] ) || ! is_array( $results['broken'] ) ) {
             return array();
         }
 
         $map = array();
-        foreach ( $results['broken'] as $entry ) {
+        foreach ( self::still_current( $results['broken'], self::get_linkable_tires() ) as $entry ) {
             $map[ $entry['tire_id'] ] = $entry['reason'];
         }
         return $map;
+    }
+
+    /**
+     * Drop verdicts about a link the tire no longer has: it was replaced or
+     * removed since the check, or the tire was discontinued.
+     *
+     * @param array[] $broken   Broken entries (tire_id, url, ...).
+     * @param array[] $linkable Output of get_linkable_tires().
+     * @return array[]
+     */
+    private static function still_current( $broken, $linkable ) {
+        $links = wp_list_pluck( $linkable, 'link', 'tire_id' );
+        return array_values( array_filter( $broken, function ( $entry ) use ( $links ) {
+            // A manual check stores the URL after esc_url_raw(), so compare both that way.
+            return isset( $links[ $entry['tire_id'] ] ) && esc_url_raw( $links[ $entry['tire_id'] ] ) === esc_url_raw( $entry['url'] ?? '' );
+        } ) );
     }
 }

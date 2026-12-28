@@ -35,4 +35,29 @@ class Test_RTG_Link_Checker extends WP_UnitTestCase {
         $this->assertNotContains( 'lc-gone', $ids );
         $this->assertNotContains( 'lc-nolink', $ids );
     }
+
+    public function test_a_replaced_link_drops_its_old_verdict() {
+        RTG_Database::insert_tire( $this->tire( 'lc-same' ) );
+        RTG_Database::insert_tire( $this->tire( 'lc-changed' ) );
+        RTG_Database::flush_cache();
+        update_option( RTG_Link_Checker::RESULTS_OPTION, array( 'broken' => array(
+            array( 'tire_id' => 'lc-same', 'url' => 'https://example.com/lc-same', 'reason' => 'HTTP 404' ),
+            array( 'tire_id' => 'lc-changed', 'url' => 'https://example.com/old', 'reason' => 'HTTP 404' ),
+            array( 'tire_id' => 'lc-deleted', 'url' => 'https://example.com/x', 'reason' => 'HTTP 404' ),
+        ) ) );
+
+        $this->assertSame( array( 'lc-same' => 'HTTP 404' ), RTG_Link_Checker::get_broken_tire_ids() );
+    }
+
+    public function test_only_a_dead_page_counts_as_broken() {
+        $code = 200;
+        add_filter( 'pre_http_request', function () use ( &$code ) {
+            return array( 'headers' => array(), 'body' => '', 'response' => array( 'code' => $code, 'message' => '' ), 'cookies' => array() );
+        } );
+        foreach ( array( 200 => 'ok', 429 => 'ok', 503 => 'ok', 404 => 'http_error', 500 => 'http_error' ) as $code => $expected ) {
+            $this->assertSame( $expected, RTG_Link_Checker::check_single_link( 'https://example.com/tire' )['status'], "HTTP $code" );
+        }
+        $code = 500;
+        $this->assertSame( 'ok', RTG_Link_Checker::check_single_link( 'https://link.amazon/B000' )['status'] );
+    }
 }
