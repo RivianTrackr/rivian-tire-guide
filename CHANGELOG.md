@@ -4,6 +4,14 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.25.1] - 2026-12-28
+
+Nothing visible to owners: this is an admin fix.
+
+### Fixed
+- **A broken link warning goes away once the link is changed.** The dashboard and Affiliate links page kept counting the old link until that tire was checked again, which could take weeks.
+- **Stores that turn the checker away aren't counted as broken.** A 429 or 503 only means the store won't answer the checker right now. `link.amazon` short links are left out, like `amzn.to`.
+
 ## [2.25.0] - 2026-12-27
 
 Nothing visible to owners: this is an admin change.

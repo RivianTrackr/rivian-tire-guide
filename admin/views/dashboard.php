@@ -122,7 +122,7 @@ if ( $broken_link_count > 0 ) {
         'level'  => 'error',
         'icon'   => 'dashicons-admin-links',
         'title'  => sprintf( '%d broken affiliate link%s', $broken_link_count, 1 === $broken_link_count ? '' : 's' ),
-        'text'   => 'Links that land on a retailer homepage instead of the product.',
+        'text'   => 'Links that no longer open the product page.',
         'action' => array( 'Fix links', admin_url( 'admin.php?page=rtg-affiliate-links&link_filter=broken' ) ),
     );
 }
