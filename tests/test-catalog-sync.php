@@ -14,6 +14,8 @@ class Test_RTG_Catalog_Sync extends WP_UnitTestCase {
     public function setUp(): void {
         parent::setUp();
         RTG_Activator::activate();
+        // The rows are rolled back between tests; what the class remembers isn't.
+        RTG_Candidates::forget_matched_by_tire();
     }
 
     /**
