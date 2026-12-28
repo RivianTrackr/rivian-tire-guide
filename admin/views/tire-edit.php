@@ -51,7 +51,9 @@ $v = $tire ? wp_parse_args( $tire, $defaults ) : $defaults;
 $from_candidate       = ( ! $is_edit && isset( $_GET['from_candidate'] ) ) ? intval( $_GET['from_candidate'] ) : 0;
 $from_candidate_image = '';
 if ( $from_candidate > 0 ) {
-    $candidate = RTG_Candidates::get( $from_candidate );
+    // The tire rather than the one listing: a load range only the other
+    // retailer states is filled in too.
+    $candidate = RTG_Candidates::get_tire( $from_candidate );
     if ( $candidate ) {
         $from_candidate_image = trim( (string) $candidate['image'] );
         $v['brand']        = $candidate['brand'];

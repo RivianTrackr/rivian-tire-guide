@@ -543,7 +543,7 @@ $price_outcomes  = ( $price_results && ! empty( $price_results['outcomes'] ) ) ?
                         <?php if ( RTG_Candidates::STATUS_NEW === $status_filter ) : ?>
                             No tires are waiting for review. New arrivals show up here after a discovery run.
                         <?php else : ?>
-                            No candidates match this view.
+                            No tires match this view.
                         <?php endif; ?>
                     </p>
                 </div>
@@ -551,7 +551,7 @@ $price_outcomes  = ( $price_results && ! empty( $price_results['outcomes'] ) ) ?
                 <?php if ( $candidate_total > count( $candidates ) ) : ?>
                     <div class="rtg-table-note">
                         Showing the <?php echo esc_html( count( $candidates ) ); ?> most recent of
-                        <?php echo esc_html( $candidate_total ); ?> rows in this view.
+                        <?php echo esc_html( $candidate_total ); ?> tires in this view.
                         Narrow with the size, vehicle, or brand filters to reach the rest.
                     </div>
                 <?php endif; ?>
@@ -749,6 +749,24 @@ $price_outcomes  = ( $price_results && ! empty( $price_results['outcomes'] ) ) ?
                                 ?>
                                     <span class="rtg-badge rtg-badge-muted rtg-badge-sm">out of stock</span>
                                 <?php endif; ?>
+                                <?php
+                                // The tire's other listings, each with its own price.
+                                foreach ( array_slice( $candidate['listings'], 1 ) as $listing ) :
+                                    $listing_url   = RTG_Price_Sync::destination_url( $listing['link'] ?? '' );
+                                    $listing_label = ( $listing['advertiser_name'] ?: $listing['source'] )
+                                        . ( $listing['price'] > 0 ? ' $' . number_format( $listing['price'], 2 ) : '' );
+                                    ?>
+                                    <span class="rtg-row-note">
+                                        <?php if ( '' !== $listing_url ) : ?>
+                                            <a href="<?php echo esc_url( $listing_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $listing_label ); ?></a>
+                                        <?php else : ?>
+                                            <?php echo esc_html( $listing_label ); ?>
+                                        <?php endif; ?>
+                                        <?php if ( RTG_Candidates::is_out_of_stock( $listing['availability'] ?? '' ) ) : ?>
+                                            (out of stock)
+                                        <?php endif; ?>
+                                    </span>
+                                <?php endforeach; ?>
                             </td>
                             <td title="<?php echo esc_attr( $candidate['first_seen_at'] ); ?>">
                                 <?php echo esc_html( human_time_diff( strtotime( $candidate['first_seen_at'] ), current_time( 'timestamp' ) ) ); ?> ago
@@ -757,10 +775,12 @@ $price_outcomes  = ( $price_results && ! empty( $price_results['outcomes'] ) ) ?
                                 <td class="rtg-muted rtg-small">
                                     <?php
                                     $labels = array();
-                                    foreach ( (array) $candidate['fail_reasons'] as $reason ) {
-                                        $labels[] = $reason['label'] ?? '';
+                                    foreach ( $candidate['listings'] as $listing ) {
+                                        foreach ( (array) $listing['fail_reasons'] as $reason ) {
+                                            $labels[] = $reason['label'] ?? '';
+                                        }
                                     }
-                                    echo esc_html( implode( '; ', array_filter( $labels ) ) );
+                                    echo esc_html( implode( '; ', array_unique( array_filter( $labels ) ) ) );
                                     ?>
                                 </td>
                             <?php endif; ?>

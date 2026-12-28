@@ -1169,7 +1169,7 @@ class RTG_Ajax {
     }
 
     /**
-     * Apply one decision to every candidate the current filter matches.
+     * Apply one decision to every tire the current filter matches.
      *
      * The confirmation of scope happens client-side; the server enforces the
      * real limits — bulk writes only dismissed or new, over queue or
@@ -1197,8 +1197,9 @@ class RTG_Ajax {
         wp_send_json_success( array(
             'changed' => $changed,
             'message' => sprintf(
-                '%s candidate(s) %s.',
+                '%s %s %s.',
                 number_format( $changed ),
+                1 === $changed ? 'tire' : 'tires',
                 RTG_Candidates::STATUS_DISMISSED === $to ? 'dismissed' : 'restored to the queue'
             ),
         ) );
@@ -1325,20 +1326,32 @@ class RTG_Ajax {
             wp_send_json_error( 'Candidate not found.' );
         }
 
-        // Restoring puts a candidate back only if it would still qualify today;
-        // otherwise it belongs in the rejected view, not the review queue, and
-        // one the retailer lists as out of stock belongs in the sold-out tab.
-        if ( RTG_Candidates::STATUS_NEW === $status ) {
-            $status = RTG_Candidates::compute_status( '', ! empty( $candidate['qualifies'] ), (string) ( $candidate['availability'] ?? '' ) );
-        }
+        // The row is a tire, so the decision covers every retailer's listing
+        // of it. Restoring puts a listing back only if it would still qualify
+        // today; otherwise it belongs in the rejected view, not the review
+        // queue, and one out of stock belongs in the sold-out tab.
+        $applied = $status;
+        foreach ( RTG_Candidates::get_listing_ids( $id ) as $listing_id ) {
+            $listing = RTG_Candidates::get( $listing_id );
+            if ( ! $listing ) {
+                continue;
+            }
 
-        if ( ! RTG_Candidates::set_status( $id, $status ) ) {
-            wp_send_json_error( 'Could not update the candidate.' );
+            $listing_status = RTG_Candidates::STATUS_NEW === $status
+                ? RTG_Candidates::compute_status( '', ! empty( $listing['qualifies'] ), (string) ( $listing['availability'] ?? '' ) )
+                : $status;
+
+            if ( ! RTG_Candidates::set_status( $listing_id, $listing_status ) ) {
+                wp_send_json_error( 'Could not update the tire.' );
+            }
+            if ( $listing_id === $id ) {
+                $applied = $listing_status;
+            }
         }
 
         wp_send_json_success( array(
             'id'     => $id,
-            'status' => $status,
+            'status' => $applied,
             'counts' => RTG_Candidates::get_counts(),
         ) );
     }

@@ -180,9 +180,9 @@
     if ($btn.data('size')) { scope.push('size ' + $btn.data('size')); }
     if ($btn.data('vehicle')) { scope.push($btn.data('vehicle')); }
 
-    var what = scope.length ? scope.join(', ') : 'EVERY candidate in this tab';
+    var what = scope.length ? scope.join(', ') : 'EVERY tire in this tab';
     if (!confirm(
-      (to === 'dismissed' ? 'Dismiss' : 'Restore') + ' all candidates matching: ' + what +
+      (to === 'dismissed' ? 'Dismiss' : 'Restore') + ' all tires matching: ' + what +
       '?\n\nThis applies to everything the filter matches in the database, not only the rows shown. ' +
       'It is reversible from the ' + (to === 'dismissed' ? 'Dismissed' : 'Awaiting Review') + ' tab.'
     )) {
@@ -303,12 +303,12 @@
         window.alert(
           (response.data && typeof response.data === 'string')
             ? response.data
-            : 'Could not update that candidate.'
+            : 'Could not update that tire.'
         );
       }
     }).fail(function () {
       $btn.prop('disabled', false);
-      window.alert('Network error while updating the candidate.');
+      window.alert('Network error while updating the tire.');
     });
   });
 })(jQuery);

@@ -1062,11 +1062,14 @@ class RTG_Admin {
             if ( $from_candidate > 0 ) {
                 // Recording which tire it became is what lets the listing come
                 // back to the queue if that tire is ever deleted.
-                RTG_Candidates::set_status(
-                    $from_candidate,
-                    RTG_Candidates::STATUS_IMPORTED,
-                    $data['tire_id']
-                );
+                // Every retailer's listing of the tire goes with it.
+                foreach ( RTG_Candidates::get_listing_ids( $from_candidate ) as $listing_id ) {
+                    RTG_Candidates::set_status(
+                        $listing_id,
+                        RTG_Candidates::STATUS_IMPORTED,
+                        $data['tire_id']
+                    );
+                }
             }
 
             wp_redirect( admin_url( 'admin.php?page=rtg-tires&message=added' . ( $image_fallback ? '&image_fallback=1' : '' ) ) );
