@@ -55,6 +55,15 @@ export function getDOMElement(id) {
   return state.domCache[id];
 }
 
+// The results count: the number in bold, the word beside it.
+export function setTireCount(total) {
+  const el = getDOMElement('tireCount');
+  if (!el) return;
+  const num = document.createElement('b');
+  num.textContent = String(total);
+  el.replaceChildren(num, ` tire${total === 1 ? '' : 's'}`);
+}
+
 // Debounce utility
 export function debounce(fn, delay) {
   let timeout;

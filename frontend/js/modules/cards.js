@@ -666,8 +666,9 @@ export function createSingleCard(row) {
     extraParts.forEach(part => {
       const line = document.createElement('div');
       line.className = 'tire-card-stat-meta';
-      // Non-breaking spaces keep "1 vehicle" whole in a narrow box.
-      line.textContent = part.replace(/ /g, '\u00a0');
+      // Non-breaking spaces keep "1 vehicle" whole in a narrow box. A long
+      // mileage may still wrap before "tracked", or it splits mid-word.
+      line.textContent = part.replace(/ (?!tracked)/g, '\u00a0');
       roamerStat.appendChild(line);
       lastMetaLine = line;
     });

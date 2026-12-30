@@ -5,7 +5,7 @@
  */
 
 import { state, filterIndexes, ROWS_PER_PAGE } from './state.js';
-import { rtgIcon, safeString, getDOMElement, debounce, updateSliderBackground, styleButton, escapeHTML } from './helpers.js';
+import { rtgIcon, safeString, getDOMElement, setTireCount, debounce, updateSliderBackground, styleButton, escapeHTML } from './helpers.js';
 import { VALIDATION_PATTERNS, NUMERIC_BOUNDS, ALLOWED_SORT_OPTIONS, sanitizeInput, validateNumeric } from './validation.js';
 import { RTG_ANALYTICS } from './analytics.js';
 import { renderCards, preloadNextPageImages } from './cards.js';
@@ -572,10 +572,7 @@ function applySorting(sortOption) {
 }
 
 function finishFilterAndRender() {
-  const tireCountEl = getDOMElement("tireCount");
-  if (tireCountEl) {
-    tireCountEl.textContent = `${state.filteredRows.length} tire${state.filteredRows.length === 1 ? "" : "s"}`;
-  }
+  setTireCount(state.filteredRows.length);
   if (!state.initialRenderDone || state.restoringFromURL) {
     // Initial load and browser navigation restore the page number from the
     // URL — clamp it, don't reset it.
