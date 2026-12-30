@@ -4,6 +4,19 @@ All notable changes to the Rivian Tire Guide plugin will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.26.0] - 2026-12-29
+
+### Changed
+- **The search and filters sit straight on the page.** They had a card around them, which no other guide on the site has. The results line moved below the wheel guide, so the count and Sort sit right above the tires, and the first tire starts higher on a phone.
+- **One gold control in the filter area.** The R1 and R2 switch keeps it. Help me choose is an outline button, and an active filter uses the tinted chip from the design system. Chips are 36px, 40px on a phone, with a 40px tap area.
+- **Write a review sits next to Help me choose** and always shows its label. It was an unlabeled pen icon in the results line on phones.
+- **Sort is the same control as the accessory guide's:** a label, then a 40px select with a down arrow you can see. The arrow in the phone filter sheet's selects is full size again too (the theme was shrinking it to 8px).
+- **Tire photos run edge to edge** with a hairline under them. They stay 200px tall. The OEM label is a dark chip in light mode too.
+
+### Fixed
+- **"1,843,607 mi tracked" no longer splits in the middle of a word** in the efficiency box on tablets.
+- Cards no longer run past the right edge on 320px screens.
+
 ## [2.25.1] - 2026-12-28
 
 Nothing visible to owners: this is an admin fix.

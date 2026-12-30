@@ -12,6 +12,12 @@ to that day's entry and moves its heading to the new version. Releases with
 nothing an owner would notice are simply left out. Everything above the first heading is
 skipped. Keep it friendly: no file names, no class names, no test counts.
 
+## 2.26.0 - 2026-12-29
+
+- **A simpler search and filter area.** The box around it is gone, and the tire count and Sort now sit right above the tires.
+- **Write a review is easier to find.** It's now a button next to "Help me choose".
+- **Bigger tire photos on the cards.** They now run edge to edge.
+
 ## 2.24.0 - 2026-12-27
 
 - **Speed rating on every tire card.** Some tires come in two versions that looked the same in the guide. Each card now shows the speed rating, so you can tell them apart.

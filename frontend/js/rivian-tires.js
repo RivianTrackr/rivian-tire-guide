@@ -9,7 +9,7 @@
  */
 
 import { state, ROWS_PER_PAGE } from './modules/state.js';
-import { getDOMElement, debounce, rtgIcon } from './modules/helpers.js';
+import { getDOMElement, setTireCount, debounce, rtgIcon } from './modules/helpers.js';
 import { VALIDATION_PATTERNS, validateAndSanitizeCSVRow } from './modules/validation.js';
 import { RTG_ANALYTICS } from './modules/analytics.js';
 import { showTooltipModal } from './modules/tooltips.js';
@@ -251,10 +251,7 @@ function initializeUI() {
       filterAndRender();
     }
 
-    const countDisplay = getDOMElement("tireCount");
-    if (countDisplay) {
-      countDisplay.textContent = `${state.filteredRows.length} tire${state.filteredRows.length !== 1 ? "s" : ""}`;
-    }
+    setTireCount(state.filteredRows.length);
   }
 }
 

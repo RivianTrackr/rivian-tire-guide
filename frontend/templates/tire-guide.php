@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-// The review page, for the header's Write a Review button.
+// The review page, for the Write a review button beside the search field.
 $rtg_guide_settings   = get_option( 'rtg_settings', array() );
 $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tire_review_slug'] ?? 'tire-review' ) . '/' );
 ?>
@@ -21,13 +21,13 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
         Help me choose
       </button>
       <?php endif; ?>
+      <a class="rtg-write-review-btn" href="<?php echo esc_url( $rtg_write_review_url ); ?>">Write a review</a>
     </div>
 
     <div class="rtg-filter-row">
       <div id="vehicleToggle" class="rtg-vehicle-toggle" role="radiogroup" aria-label="Filter by vehicle">
         <button type="button" class="rtg-vehicle-btn active" data-vehicle="" aria-pressed="true">All</button>
       </div>
-      <span class="rtg-filter-divider" aria-hidden="true"></span>
 
       <div class="rtg-filter-chips" id="rtgFilterChips">
         <div class="rtg-sheet-head rtg-dialog-header">
@@ -218,38 +218,8 @@ $rtg_write_review_url = home_url( '/' . sanitize_title( $rtg_guide_settings['tir
       <div class="rtg-sheet-backdrop" id="rtgSheetBackdrop" hidden></div>
     </div>
 
-    <div class="sort-wrapper">
-      <div class="rtg-results-summary">
-        <span id="tireCount" class="tire-count" aria-live="polite">0 tires</span>
-        <span id="rtgFilterTally" class="rtg-filter-tally" hidden></span>
-        <button type="button" id="rtgClearAll" class="rtg-clear-filters-btn" data-clear-all hidden>
-          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Clear all
-        </button>
-      </div>
-      <div class="rtg-sort-actions">
-        <a class="rtg-write-review-btn" href="<?php echo esc_url( $rtg_write_review_url ); ?>" aria-label="Write a review">
-          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span class="rtg-write-review-label">Write a review</span>
-        </a>
-        <div class="rtg-sort">
-          <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
-          <label for="sortBy" class="rtg-sort-label">Sort</label>
-          <select id="sortBy" aria-label="Sort tires by">
-            <option value="roamer-efficiency" selected>Real-world efficiency</option>
-            <option value="most-reviewed">Most reviewed</option>
-            <option value="newest">Newest added</option>
-            <option value="price-asc">Price, low to high</option>
-            <option value="price-desc">Price, high to low</option>
-            <option value="rating-desc">Highest rated</option>
-            <option value="warranty-desc">Longest warranty</option>
-            <option value="weight-asc">Lightest first</option>
-          </select>
-          <i class="fa-solid fa-chevron-down rtg-sort-caret" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
     <div id="rtgFilterNotice" class="rtg-filter-notice" role="status" aria-live="polite"></div>
   </div>
-</div>
 <?php
 $rtg_wheels = RTG_Database::get_all_wheels();
 if ( ! empty( $rtg_wheels ) ) :
@@ -323,6 +293,31 @@ $rtg_wheel_guide = RTG_Database::build_wheel_size_guide( $rtg_wheels );
   </div>
 </div>
 <?php endif; ?>
+
+  <?php // Last in the bar, right above the cards: the count and Sort belong to the list. ?>
+  <div class="sort-wrapper">
+    <div class="rtg-results-summary">
+      <span id="tireCount" class="tire-count" aria-live="polite">0 tires</span>
+      <span id="rtgFilterTally" class="rtg-filter-tally" hidden></span>
+      <button type="button" id="rtgClearAll" class="rtg-clear-filters-btn" data-clear-all hidden>
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Clear all
+      </button>
+    </div>
+    <div class="rtg-sort">
+      <label for="sortBy" class="rtg-sort-label">Sort</label>
+      <select id="sortBy" aria-label="Sort tires by">
+        <option value="roamer-efficiency" selected>Real-world efficiency</option>
+        <option value="most-reviewed">Most reviewed</option>
+        <option value="newest">Newest added</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="rating-desc">Highest rated</option>
+        <option value="warranty-desc">Longest warranty</option>
+        <option value="weight-asc">Lightest first</option>
+      </select>
+    </div>
+  </div>
+</div>
 <div id="tireSection">
   <div id="tireCards"></div>
 </div>

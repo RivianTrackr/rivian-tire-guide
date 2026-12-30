@@ -5,7 +5,7 @@
  */
 
 import { state, ROWS_PER_PAGE } from './state.js';
-import { rtgColor, getDOMElement, debounce, styleButton } from './helpers.js';
+import { rtgColor, getDOMElement, setTireCount, debounce, styleButton } from './helpers.js';
 import { validateAndSanitizeCSVRow } from './validation.js';
 import { RTG_ANALYTICS } from './analytics.js';
 import { renderCards } from './cards.js';
@@ -97,9 +97,7 @@ export function fetchTiresFromServer(page) {
     state.serverSideTotal = json.data.total || 0;
     state.currentPage = json.data.page || 1;
 
-    if (tireCountEl) {
-      tireCountEl.textContent = `${state.serverSideTotal} tire${state.serverSideTotal === 1 ? '' : 's'}`;
-    }
+    setTireCount(state.serverSideTotal);
     syncFilterBar(state.serverSideTotal);
 
     renderCards(state.filteredRows);
